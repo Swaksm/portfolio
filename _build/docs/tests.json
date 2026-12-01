@@ -1,0 +1,174 @@
+{
+ "en": {
+  "nav": "Tests",
+  "title": "Testing Kleaner: unit, Rust, end-to-end",
+  "description": "Run the Kleaner test suites: Vitest, cargo test and clippy, the end-to-end test on the real exe, and measurements on a real machine.",
+  "h1": "Tests",
+  "lead": "Every change goes through the same checks as the CI. Run them before opening a pull request.",
+  "sections": [
+   {
+    "h": "Before every commit",
+    "blocks": [
+     {
+      "code": "npm test\nnpm run lint\ncargo test --manifest-path src-tauri/Cargo.toml\ncargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
+      "lang": "powershell"
+     },
+     {
+      "p": "The CI (`.github/workflows/ci.yml`, on `windows-latest`) runs the same commands on every push and pull request. Some guard tests (symbolic links) need admin rights: they are skipped locally without them, and run in the CI."
+     }
+    ]
+   },
+   {
+    "h": "Run part of the tests",
+    "blocks": [
+     {
+      "code": "cargo test --manifest-path src-tauri/Cargo.toml {{filter}}",
+      "lang": "powershell",
+      "ph": {
+       "filter": "module or test name, e.g. `guard`, `knowledge`, `catalog`"
+      }
+     }
+    ]
+   },
+   {
+    "h": "End-to-end test",
+    "blocks": [
+     {
+      "p": "`e2e/run.mjs` drives the real exe through WebDriver (`tauri-driver` + `msedgedriver`). The driver version must match your WebView2 version."
+     },
+     {
+      "code": "cargo install tauri-driver\nnpm run tauri build -- --debug --no-bundle\nnode e2e/run.mjs {{exe}} {{driver}}",
+      "lang": "powershell",
+      "ph": {
+       "exe": "path to the debug exe, e.g. `src-tauri\\target\\debug\\kleaner.exe`",
+       "driver": "path to `msedgedriver.exe`, same version as WebView2"
+      }
+     },
+     {
+      "note": "The E2E workflow (`e2e.yml`) is manual for now: WebView2 does not open its debugging port on GitHub machines.",
+      "kind": "tip"
+     }
+    ]
+   },
+   {
+    "h": "Measurements on a real machine",
+    "blocks": [
+     {
+      "p": "Some tests are `#[ignore]`: they read the real disk and print numbers. Run them in release mode, from an admin terminal for the MFT one:"
+     },
+     {
+      "code": "cargo test --manifest-path src-tauri/Cargo.toml --release {{test}} -- --ignored --nocapture",
+      "lang": "powershell",
+      "ph": {
+       "test": "`scan::tests::bench`, `catalog::tests::estimate_real`, `knowledge::tests::real`, `duplicates::real`, `leftovers::tests::real`, `system::tests::real`, `mft::tests::real`"
+      }
+     },
+     {
+      "p": "To list the verdicts of your own paths (one per line, `%VAR%` expanded) and find unknown ones before writing rules:"
+     },
+     {
+      "code": "$env:KLEANER_PATHS = \"{{file}}\"\ncargo test --manifest-path src-tauri/Cargo.toml --release knowledge::tests::explain_list -- --ignored --nocapture",
+      "lang": "powershell",
+      "ph": {
+       "file": "text file with one path per line"
+      }
+     }
+    ]
+   },
+   {
+    "h": "Manual checks before a release",
+    "blocks": [
+     {
+      "p": "Cleanups that touch Windows itself (Windows.old, DISM, hibernation, CompactOS) are checked by hand on Windows 10 and 11 virtual machines, following `docs/release-checklist.md`."
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Tests",
+  "title": "Tester Kleaner : unitaires, Rust, bout en bout",
+  "description": "Lancer les tests de Kleaner : Vitest, cargo test et clippy, test de bout en bout sur le vrai exe, et mesures sur une vraie machine.",
+  "h1": "Tests",
+  "lead": "Chaque changement passe par les mêmes vérifications que la CI. Lancez-les avant d'ouvrir une pull request.",
+  "sections": [
+   {
+    "h": "Avant chaque commit",
+    "blocks": [
+     {
+      "code": "npm test\nnpm run lint\ncargo test --manifest-path src-tauri/Cargo.toml\ncargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
+      "lang": "powershell"
+     },
+     {
+      "p": "La CI (`.github/workflows/ci.yml`, sur `windows-latest`) lance les mêmes commandes à chaque push et pull request. Certains tests de la garde (liens symboliques) demandent les droits admin : sautés en local sans eux, ils tournent dans la CI."
+     }
+    ]
+   },
+   {
+    "h": "Lancer une partie des tests",
+    "blocks": [
+     {
+      "code": "cargo test --manifest-path src-tauri/Cargo.toml {{filtre}}",
+      "lang": "powershell",
+      "ph": {
+       "filtre": "nom de module ou de test, par ex. `guard`, `knowledge`, `catalog`"
+      }
+     }
+    ]
+   },
+   {
+    "h": "Test de bout en bout",
+    "blocks": [
+     {
+      "p": "`e2e/run.mjs` pilote le vrai exe par WebDriver (`tauri-driver` + `msedgedriver`). La version du pilote doit correspondre à celle de WebView2."
+     },
+     {
+      "code": "cargo install tauri-driver\nnpm run tauri build -- --debug --no-bundle\nnode e2e/run.mjs {{exe}} {{pilote}}",
+      "lang": "powershell",
+      "ph": {
+       "exe": "chemin de l'exe debug, par ex. `src-tauri\\target\\debug\\kleaner.exe`",
+       "pilote": "chemin de `msedgedriver.exe`, même version que WebView2"
+      }
+     },
+     {
+      "note": "Le workflow E2E (`e2e.yml`) se lance à la main pour l'instant : WebView2 n'ouvre pas son port de débogage sur les machines GitHub.",
+      "kind": "tip"
+     }
+    ]
+   },
+   {
+    "h": "Mesures sur une vraie machine",
+    "blocks": [
+     {
+      "p": "Certains tests sont `#[ignore]` : ils lisent le vrai disque et affichent des chiffres. À lancer en release, depuis un terminal admin pour celui de la MFT :"
+     },
+     {
+      "code": "cargo test --manifest-path src-tauri/Cargo.toml --release {{test}} -- --ignored --nocapture",
+      "lang": "powershell",
+      "ph": {
+       "test": "`scan::tests::bench`, `catalog::tests::estimate_real`, `knowledge::tests::real`, `duplicates::real`, `leftovers::tests::real`, `system::tests::real`, `mft::tests::real`"
+      }
+     },
+     {
+      "p": "Pour lister les verdicts de vos propres chemins (un par ligne, `%VAR%` développés) et trouver les inconnus avant d'écrire des règles :"
+     },
+     {
+      "code": "$env:KLEANER_PATHS = \"{{fichier}}\"\ncargo test --manifest-path src-tauri/Cargo.toml --release knowledge::tests::explain_list -- --ignored --nocapture",
+      "lang": "powershell",
+      "ph": {
+       "fichier": "fichier texte avec un chemin par ligne"
+      }
+     }
+    ]
+   },
+   {
+    "h": "Vérifications manuelles avant une release",
+    "blocks": [
+     {
+      "p": "Les nettoyages qui touchent Windows lui-même (Windows.old, DISM, hibernation, CompactOS) sont vérifiés à la main sur des machines virtuelles Windows 10 et 11, en suivant `docs/release-checklist.md`."
+     }
+    ]
+   }
+  ]
+ }
+}

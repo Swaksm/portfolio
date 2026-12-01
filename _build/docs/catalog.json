@@ -1,0 +1,188 @@
+{
+ "en": {
+  "nav": "Cleanup catalog",
+  "title": "Kleaner cleanup catalog (cleaners.json)",
+  "description": "Reference of cleaners.json, the 46 built-in cleanup items, and the filtered Winapp2 community catalog: fields, modes, levels, tests.",
+  "h1": "Cleanup catalog",
+  "lead": "What Kleaner may delete for good is a public list: 46 items in `cleaners.json`, plus about 1,100 from the filtered community catalog `winapp2.json`.",
+  "sections": [
+   {
+    "h": "Format of an item",
+    "blocks": [
+     {
+      "code": "{\n  \"id\": \"browser-chrome\",\n  \"group\": \"browsers\",\n  \"label\":  { \"en\": \"Google Chrome: cache\", \"fr\": \"Google Chrome : cache\" },\n  \"what\":   { \"en\": \"Local copies of pages, scripts and shaders already loaded.\", \"fr\": \"Copies locales des pages, scripts et shaders déjà chargés.\" },\n  \"why\":    { \"en\": \"Chrome downloads them again when needed. Cookies, passwords and history are untouched.\", \"fr\": \"Chrome les retélécharge au besoin. Cookies, mots de passe et historique ne sont pas touchés.\" },\n  \"effect\": { \"en\": \"You stay logged in. Sites load a little slower the first time.\", \"fr\": \"Tu restes connecté. Sites un peu plus lents au premier chargement.\" },\n  \"paths\": [\n    \"%LOCALAPPDATA%\\\\Google\\\\Chrome\\\\User Data\\\\*\\\\Cache\",\n    \"%LOCALAPPDATA%\\\\Google\\\\Chrome\\\\User Data\\\\*\\\\Code Cache\"\n  ],\n  \"close\": [\"chrome.exe\"],\n  \"mode\": \"delete\",\n  \"level\": \"safe\"\n}",
+      "lang": "json"
+     },
+     {
+      "table": [
+       [
+        "Field",
+        "Description"
+       ],
+       [
+        "`id`, `group`",
+        "Identifier; group: `windows`, `browsers`, `apps`, `dev`, `system`, `heavy`."
+       ],
+       [
+        "`label`, `what`, `why`, `effect`",
+        "Texts shown to the user (en and fr; other languages in `src-tauri/texts/`)."
+       ],
+       [
+        "`mode`",
+        "`delete` (files inside `paths`) or `command` (a Windows tool or API, given in `command`)."
+       ],
+       [
+        "`level`",
+        "`safe` (rebuilds itself) or `heavy` (changes Windows; restore point first, never ticked in bulk)."
+       ],
+       [
+        "`paths`",
+        "Folders whose content is deleted. Only these folders can ever be deleted for good."
+       ],
+       [
+        "`only`",
+        "Restrict to file patterns, e.g. `thumbcache_*.db`."
+       ],
+       [
+        "`older_than_hours`",
+        "Keep recent files (e.g. 24 h for `%TEMP%`)."
+       ],
+       [
+        "`close`",
+        "Processes that must be closed first (“Close first: chrome.exe”)."
+       ],
+       [
+        "`admin`",
+        "`true` if the item needs the full (admin) scan."
+       ],
+       [
+        "`ask`",
+        "`true` to never tick it automatically (e.g. the Maven repository)."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Community catalog",
+    "blocks": [
+     {
+      "p": "`src-tauri/winapp2.json` is derived from [Winapp2](https://github.com/MoscaDotTo/Winapp2) (CC BY-SA 4.0), converted and filtered by `winapp2.rs` (`entry_ok`): entries that would touch personal data, the registry or risky places are dropped. It currently holds 1,165 entries. See `WINAPP2-NOTICE.md`."
+     }
+    ]
+   },
+   {
+    "h": "Add or change an item",
+    "blocks": [
+     {
+      "ol": [
+       "Open an issue with the cache folder and a source showing it is safe to delete.",
+       "Add the item to `cleaners.json` with English and French texts.",
+       "Run the catalog tests, then update `docs/catalog.md` and `docs/catalog.fr.md`."
+      ]
+     },
+     {
+      "code": "cargo test --manifest-path src-tauri/Cargo.toml catalog",
+      "lang": "powershell"
+     },
+     {
+      "p": "A test fails the build if a browser or app item targets anything other than a cache folder (`Cache`, `Code Cache`, `GPUCache`, `cache2`…)."
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Catalogue de nettoyage",
+  "title": "Catalogue de nettoyage de Kleaner (cleaners.json)",
+  "description": "Référence de cleaners.json, des 46 nettoyages intégrés et du catalogue communautaire Winapp2 filtré : champs, modes, niveaux, tests.",
+  "h1": "Catalogue de nettoyage",
+  "lead": "Ce que Kleaner peut supprimer définitivement est une liste publique : 46 éléments dans `cleaners.json`, plus environ 1 100 du catalogue communautaire filtré `winapp2.json`.",
+  "sections": [
+   {
+    "h": "Format d'un élément",
+    "blocks": [
+     {
+      "code": "{\n  \"id\": \"browser-chrome\",\n  \"group\": \"browsers\",\n  \"label\":  { \"en\": \"Google Chrome: cache\", \"fr\": \"Google Chrome : cache\" },\n  \"what\":   { \"en\": \"Local copies of pages, scripts and shaders already loaded.\", \"fr\": \"Copies locales des pages, scripts et shaders déjà chargés.\" },\n  \"why\":    { \"en\": \"Chrome downloads them again when needed. Cookies, passwords and history are untouched.\", \"fr\": \"Chrome les retélécharge au besoin. Cookies, mots de passe et historique ne sont pas touchés.\" },\n  \"effect\": { \"en\": \"You stay logged in. Sites load a little slower the first time.\", \"fr\": \"Tu restes connecté. Sites un peu plus lents au premier chargement.\" },\n  \"paths\": [\n    \"%LOCALAPPDATA%\\\\Google\\\\Chrome\\\\User Data\\\\*\\\\Cache\",\n    \"%LOCALAPPDATA%\\\\Google\\\\Chrome\\\\User Data\\\\*\\\\Code Cache\"\n  ],\n  \"close\": [\"chrome.exe\"],\n  \"mode\": \"delete\",\n  \"level\": \"safe\"\n}",
+      "lang": "json"
+     },
+     {
+      "table": [
+       [
+        "Champ",
+        "Description"
+       ],
+       [
+        "`id`, `group`",
+        "Identifiant ; groupe : `windows`, `browsers`, `apps`, `dev`, `system`, `heavy`."
+       ],
+       [
+        "`label`, `what`, `why`, `effect`",
+        "Textes affichés (en et fr ; autres langues dans `src-tauri/texts/`)."
+       ],
+       [
+        "`mode`",
+        "`delete` (fichiers dans `paths`) ou `command` (un outil ou une API de Windows, indiqué dans `command`)."
+       ],
+       [
+        "`level`",
+        "`safe` (se recrée) ou `heavy` (modifie Windows ; point de restauration avant, jamais coché en masse)."
+       ],
+       [
+        "`paths`",
+        "Dossiers dont le contenu est supprimé. Seuls ces dossiers peuvent être supprimés définitivement."
+       ],
+       [
+        "`only`",
+        "Limiter à des motifs de fichiers, par ex. `thumbcache_*.db`."
+       ],
+       [
+        "`older_than_hours`",
+        "Garder les fichiers récents (par ex. 24 h pour `%TEMP%`)."
+       ],
+       [
+        "`close`",
+        "Processus à fermer d'abord (« Ferme d'abord : chrome.exe »)."
+       ],
+       [
+        "`admin`",
+        "`true` si l'élément demande l'analyse complète (admin)."
+       ],
+       [
+        "`ask`",
+        "`true` pour ne jamais le cocher automatiquement (par ex. le dépôt Maven)."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Catalogue communautaire",
+    "blocks": [
+     {
+      "p": "`src-tauri/winapp2.json` est dérivé de [Winapp2](https://github.com/MoscaDotTo/Winapp2) (CC BY-SA 4.0), converti et filtré par `winapp2.rs` (`entry_ok`) : les entrées qui toucheraient des données personnelles, le registre ou des emplacements risqués sont écartées. Il contient aujourd'hui 1 165 entrées. Voir `WINAPP2-NOTICE.md`."
+     }
+    ]
+   },
+   {
+    "h": "Ajouter ou modifier un élément",
+    "blocks": [
+     {
+      "ol": [
+       "Ouvrez une issue avec le dossier de cache et une source qui montre qu'il se supprime sans risque.",
+       "Ajoutez l'élément à `cleaners.json` avec ses textes anglais et français.",
+       "Lancez les tests du catalogue, puis mettez à jour `docs/catalog.md` et `docs/catalog.fr.md`."
+      ]
+     },
+     {
+      "code": "cargo test --manifest-path src-tauri/Cargo.toml catalog",
+      "lang": "powershell"
+     },
+     {
+      "p": "Un test fait échouer le build si un élément de navigateur ou d'appli vise autre chose qu'un dossier de cache (`Cache`, `Code Cache`, `GPUCache`, `cache2`…)."
+     }
+    ]
+   }
+  ]
+ }
+}

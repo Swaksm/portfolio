@@ -1,0 +1,194 @@
+{
+ "en": {
+  "nav": "First steps",
+  "title": "First steps with Kleaner: scan and navigate",
+  "description": "Run your first scan with Kleaner, read the Home page, use the full admin scan and the keyboard shortcuts.",
+  "h1": "First steps",
+  "lead": "Five minutes to understand what takes up space on your PC, without deleting anything yet.",
+  "sections": [
+   {
+    "h": "Home",
+    "blocks": [
+     {
+      "p": "**Home** shows your drives, their free space and what Kleaner can free right away. Two ways to start:"
+     },
+     {
+      "ul": [
+       "**Clean risk-free**: ticks the risk-free items (caches, temporary files) and shows you the list. Nothing is deleted before you confirm.",
+       "**Scan**: looks at a whole drive and explains what takes up the space."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Run a scan",
+    "blocks": [
+     {
+      "ol": [
+       "Open **Scan** and choose one or more drives.",
+       "Start the scan. Progress is shown and **Cancel** stops it at any time.",
+       "Read the result: free space, largest files and folders, breakdown by type and the disk map.",
+       "Sort by size, name or date; filter by name, verdict or age.",
+       "Click a verdict to see what the item is, what happens if you delete it and how to free the space properly. See [Verdicts](doc:verdicts)."
+      ]
+     },
+     {
+      "p": "From the lists of large files, Kleaner only explains and opens the item in Explorer (**Open**): it never deletes from there."
+     }
+    ]
+   },
+   {
+    "h": "Full scan (admin)",
+    "blocks": [
+     {
+      "p": "By default Kleaner runs without administrator rights and skips the protected system folders. **Full scan (admin)** relaunches it as administrator (UAC prompt) to include them."
+     },
+     {
+      "ul": [
+       "On NTFS drives, the admin scan reads the file table directly, read-only: about 4 to 10 times faster (2 s instead of 8 to 21 s on a 420 GB system drive).",
+       "Some cleanup items (Windows temporary files, Windows Update cache…) and the last launch date of programs need it.",
+       "If you refuse the UAC prompt, Kleaner stays open in normal mode."
+      ]
+     },
+     {
+      "note": "Kleaner never asks for admin rights on its own: only when you click **Full scan (admin)**.",
+      "kind": "tip"
+     }
+    ]
+   },
+   {
+    "h": "Navigation",
+    "blocks": [
+     {
+      "p": "The side bar holds the essential pages (Home, Scan, Cleanup, Programs, Log…); the other tools are under **More tools**; settings are behind the gear. A guided tour is offered at the end of the first-launch wizard and can be replayed from **Settings**."
+     },
+     {
+      "table": [
+       [
+        "Shortcut",
+        "Action"
+       ],
+       [
+        "`Ctrl` + `1` … `8`",
+        "Go to one of the main pages"
+       ],
+       [
+        "`F5` or `Ctrl` + `R`",
+        "Run the scan again"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Settings",
+    "blocks": [
+     {
+      "ul": [
+       "Language: English, French, Spanish, German, Italian, Portuguese, Russian, Chinese.",
+       "Light or dark theme (Mica effect on Windows 11).",
+       "Update check (off by default) and start with Windows.",
+       "Start with Windows: Kleaner waits in the notification area and warns you when a drive has less than 10 % free; at most once a month it can remind you how much a risk-free cleanup would free."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Premiers pas",
+  "title": "Premiers pas avec Kleaner : analyser, naviguer",
+  "description": "Lancer sa première analyse avec Kleaner, lire l'accueil, utiliser l'analyse complète en admin et les raccourcis clavier.",
+  "h1": "Premiers pas",
+  "lead": "Cinq minutes pour comprendre ce qui prend la place sur votre PC, sans rien supprimer pour l'instant.",
+  "sections": [
+   {
+    "h": "Accueil",
+    "blocks": [
+     {
+      "p": "L'**Accueil** montre vos disques, leur espace libre et ce que Kleaner peut libérer tout de suite. Deux façons de commencer :"
+     },
+     {
+      "ul": [
+       "**Nettoyer sans risque** : coche les éléments sans risque (caches, fichiers temporaires) et vous montre la liste. Rien n'est supprimé avant votre confirmation.",
+       "**Analyse** : parcourt un disque entier et explique ce qui prend la place."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Lancer une analyse",
+    "blocks": [
+     {
+      "ol": [
+       "Ouvrez **Analyse** et choisissez un ou plusieurs disques.",
+       "Lancez l'analyse. La progression s'affiche et **Annuler** l'arrête à tout moment.",
+       "Lisez le résultat : espace libre, plus gros fichiers et dossiers, répartition par type et carte du disque.",
+       "Triez par taille, nom ou date ; filtrez par nom, verdict ou ancienneté.",
+       "Cliquez sur un verdict pour voir ce qu'est l'élément, ce qui se passe si on le supprime et comment libérer la place proprement. Voir [Verdicts](doc:verdicts)."
+      ]
+     },
+     {
+      "p": "Depuis les listes de gros fichiers, Kleaner explique et ouvre l'élément dans l'Explorateur (**Ouvrir**) : il ne supprime jamais depuis là."
+     }
+    ]
+   },
+   {
+    "h": "Analyse complète (admin)",
+    "blocks": [
+     {
+      "p": "Par défaut, Kleaner tourne sans droits administrateur et saute les dossiers système protégés. **Analyse complète (admin)** le relance en administrateur (fenêtre UAC) pour les inclure."
+     },
+     {
+      "ul": [
+       "Sur les disques NTFS, l'analyse admin lit directement la table des fichiers, en lecture seule : environ 4 à 10 fois plus vite (2 s au lieu de 8 à 21 s sur un disque système de 420 Go).",
+       "Certains nettoyages (fichiers temporaires de Windows, cache de Windows Update…) et la date du dernier lancement des programmes en ont besoin.",
+       "Si vous refusez la fenêtre UAC, Kleaner reste ouvert en mode normal."
+      ]
+     },
+     {
+      "note": "Kleaner ne demande jamais les droits admin de lui-même : seulement quand vous cliquez sur **Analyse complète (admin)**.",
+      "kind": "tip"
+     }
+    ]
+   },
+   {
+    "h": "Navigation",
+    "blocks": [
+     {
+      "p": "La barre latérale contient les pages essentielles (Accueil, Analyse, Nettoyage, Programmes, Journal…) ; les autres outils sont sous **Plus d'outils** ; les paramètres derrière l'engrenage. Une visite guidée est proposée à la fin de l'assistant de premier lancement et se relance depuis **Paramètres**."
+     },
+     {
+      "table": [
+       [
+        "Raccourci",
+        "Action"
+       ],
+       [
+        "`Ctrl` + `1` … `8`",
+        "Aller à une des pages principales"
+       ],
+       [
+        "`F5` ou `Ctrl` + `R`",
+        "Relancer l'analyse"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Paramètres",
+    "blocks": [
+     {
+      "ul": [
+       "Langue : français, anglais, espagnol, allemand, italien, portugais, russe, chinois.",
+       "Thème clair ou sombre (effet Mica sous Windows 11).",
+       "Vérification des mises à jour (désactivée par défaut) et démarrage avec Windows.",
+       "Démarrage avec Windows : Kleaner attend dans la zone de notification et prévient quand un disque a moins de 10 % libre ; au plus une fois par mois, il peut rappeler combien libérerait un nettoyage sans risque."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

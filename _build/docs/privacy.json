@@ -1,0 +1,196 @@
+{
+ "en": {
+  "nav": "Safety and privacy",
+  "title": "Kleaner safety and privacy guarantees",
+  "description": "What Kleaner never does, what it deletes for good, what it stores on your PC and its only network access: the optional update check.",
+  "h1": "Safety and privacy",
+  "lead": "Kleaner is built so that a wrong click cannot cost you your files, and so that nothing leaves your PC.",
+  "sections": [
+   {
+    "h": "What Kleaner never does",
+    "blocks": [
+     {
+      "ul": [
+       "Act without your confirmation. Nothing is ticked in advance.",
+       "Touch your passwords, cookies, sessions or browsing history.",
+       "Clean or “repair” the registry. It writes there only on your request, and only two things: the on/off switch of a startup item, and the removal of a ghost program entry (saved to a `.reg` file first).",
+       "Connect to the Internet: no telemetry, no automatic updates.",
+       "Ask for admin rights unless you click **Full scan (admin)**.",
+       "Permanently delete anything outside the public cache list. Personal files only ever go to the Recycle Bin.",
+       "Follow links or junctions, or touch system files."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "How deletion is limited",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Kind of item",
+        "Where it goes",
+        "Checked by"
+       ],
+       [
+        "Caches and temporary files of the catalog",
+        "Deleted for good",
+        "`guard::check_delete`"
+       ],
+       [
+        "Regenerable folders of old projects",
+        "Deleted for good",
+        "Only those found by the last scan"
+       ],
+       [
+        "Your files, duplicates, media, leftovers, shortcuts",
+        "Recycle Bin",
+        "`guard::check_trash`"
+       ],
+       [
+        "Large personal folder to move",
+        "Other drive, copy verified first",
+        "`guard::check_move`"
+       ]
+      ]
+     },
+     {
+      "p": "The interface can only ask to delete items that Kleaner itself found in its last scan, never a free path. These checks live in the Rust code ([guard.rs](https://github.com/Swaksm/Kleaner/blob/main/src-tauri/src/guard.rs)) and are covered by tests: links, junctions, `\\\\?\\` paths, NTFS streams, short names… See [Architecture](doc:architecture)."
+     }
+    ]
+   },
+   {
+    "h": "Network",
+    "blocks": [
+     {
+      "p": "Kleaner has **no telemetry and no account**. Its only automatic network access is the **update check**, off by default, which reads the public list of releases on `api.github.com`. Windows Update, winget and **Install the update** only go online when you click them."
+     },
+     {
+      "p": "**Propose a rule**, **Report a problem** and the AI report only prepare text or open your browser: you decide whether to send anything. Full policy: [privacy policy](/kleaner/privacy/)."
+     }
+    ]
+   },
+   {
+    "h": "What Kleaner stores on your PC",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Location",
+        "Content"
+       ],
+       [
+        "`%LOCALAPPDATA%\\Kleaner`",
+        "The Log (`journal.log`), `.reg` backups of ghost entries, cleanup previews (`rapports\\`), the monthly reminder date."
+       ],
+       [
+        "`%LOCALAPPDATA%\\com.swaksm.kleaner`",
+        "Interface data (WebView2): language, theme, guided tour state."
+       ]
+      ]
+     },
+     {
+      "p": "**Settings → Remove Kleaner** deletes both folders."
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Sécurité et vie privée",
+  "title": "Kleaner : sécurité et vie privée",
+  "description": "Ce que Kleaner ne fait jamais, ce qu'il supprime définitivement, ce qu'il garde sur votre PC et son seul accès réseau : la vérification des mises à jour.",
+  "h1": "Sécurité et vie privée",
+  "lead": "Kleaner est conçu pour qu'un mauvais clic ne vous coûte pas vos fichiers, et pour que rien ne quitte votre PC.",
+  "sections": [
+   {
+    "h": "Ce que Kleaner ne fait jamais",
+    "blocks": [
+     {
+      "ul": [
+       "Agir sans votre confirmation. Rien n'est coché d'avance.",
+       "Toucher à vos mots de passe, cookies, sessions ou historique.",
+       "Nettoyer ou « réparer » le registre. Il n'y écrit que sur votre demande, et seulement deux choses : l'interrupteur d'un élément de démarrage, et le retrait d'une entrée fantôme de programme (sauvegardée d'abord dans un fichier `.reg`).",
+       "Se connecter à Internet : pas de télémétrie, pas de mise à jour automatique.",
+       "Demander les droits admin sans que vous cliquiez sur **Analyse complète (admin)**.",
+       "Supprimer définitivement quoi que ce soit hors de la liste publique de caches. Les fichiers personnels ne vont qu'à la Corbeille.",
+       "Suivre les liens ou jonctions, ou toucher aux fichiers système."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Comment la suppression est limitée",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Type d'élément",
+        "Destination",
+        "Vérifié par"
+       ],
+       [
+        "Caches et fichiers temporaires du catalogue",
+        "Supprimés définitivement",
+        "`guard::check_delete`"
+       ],
+       [
+        "Dossiers régénérables des vieux projets",
+        "Supprimés définitivement",
+        "Seulement ceux trouvés par la dernière analyse"
+       ],
+       [
+        "Vos fichiers, doublons, médias, restes, raccourcis",
+        "Corbeille",
+        "`guard::check_trash`"
+       ],
+       [
+        "Gros dossier personnel à déplacer",
+        "Autre disque, copie vérifiée d'abord",
+        "`guard::check_move`"
+       ]
+      ]
+     },
+     {
+      "p": "L'interface ne peut demander la suppression que d'éléments trouvés par Kleaner lors de la dernière analyse, jamais d'un chemin libre. Ces vérifications sont dans le code Rust ([guard.rs](https://github.com/Swaksm/Kleaner/blob/main/src-tauri/src/guard.rs)) et couvertes par des tests : liens, jonctions, chemins `\\\\?\\`, flux NTFS, noms courts… Voir [Architecture](doc:architecture)."
+     }
+    ]
+   },
+   {
+    "h": "Réseau",
+    "blocks": [
+     {
+      "p": "Kleaner n'a **ni télémétrie ni compte**. Son seul accès réseau automatique est la **vérification des mises à jour**, désactivée par défaut, qui lit la liste publique des releases sur `api.github.com`. Windows Update, winget et **Installer la mise à jour** ne vont sur Internet que sur clic."
+     },
+     {
+      "p": "**Proposer une règle**, **Signaler un problème** et le rapport IA ne font que préparer un texte ou ouvrir votre navigateur : c'est vous qui décidez d'envoyer. Politique complète : [confidentialité](/kleaner/privacy/)."
+     }
+    ]
+   },
+   {
+    "h": "Ce que Kleaner garde sur votre PC",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Emplacement",
+        "Contenu"
+       ],
+       [
+        "`%LOCALAPPDATA%\\Kleaner`",
+        "Le Journal (`journal.log`), les sauvegardes `.reg` des entrées fantômes, les aperçus de nettoyage (`rapports\\`), la date du rappel mensuel."
+       ],
+       [
+        "`%LOCALAPPDATA%\\com.swaksm.kleaner`",
+        "Données de l'interface (WebView2) : langue, thème, état de la visite guidée."
+       ]
+      ]
+     },
+     {
+      "p": "**Paramètres → Retirer Kleaner** supprime ces deux dossiers."
+     }
+    ]
+   }
+  ]
+ }
+}

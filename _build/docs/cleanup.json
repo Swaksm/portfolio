@@ -1,0 +1,260 @@
+{
+ "en": {
+  "nav": "Cleanup",
+  "title": "Clean up Windows safely with Kleaner",
+  "description": "How Kleaner Cleanup works: 46 built-in items and about 1,100 community ones, risk-free vs heavy cleanups, preview, restore point.",
+  "h1": "Cleanup",
+  "lead": "Kleaner estimates what can be removed without changing how you use your PC. Nothing is ticked in advance: you choose.",
+  "sections": [
+   {
+    "h": "What can be cleaned",
+    "blocks": [
+     {
+      "p": "**46 built-in items**, written and tested by hand, plus about **1,100 items from the community catalog** (Winapp2, filtered). Each item says what it removes and what changes for you. Items for software you don't have are hidden."
+     },
+     {
+      "table": [
+       [
+        "Group",
+        "Examples"
+       ],
+       [
+        "Windows",
+        "Temporary files, thumbnail cache, crash dumps, Recycle Bin"
+       ],
+       [
+        "Browsers",
+        "Chrome, Edge, Brave, Opera, Firefox, Vivaldi caches — you stay logged in"
+       ],
+       [
+        "Apps",
+        "Discord, Slack, Teams, VS Code, Steam, Epic, Adobe media cache"
+       ],
+       [
+        "Developer",
+        "npm, Yarn, pip, uv, NuGet, Gradle, Maven, Cargo, Go, Bun caches"
+       ],
+       [
+        "System (admin)",
+        "Windows temporary files, Windows Update downloads, Delivery Optimization"
+       ],
+       [
+        "Heavy (admin)",
+        "Windows.old, WinSxS, hibernation, old restore points, CompactOS"
+       ]
+      ]
+     },
+     {
+      "p": "Full list with what each item removes: [catalog on GitHub](https://github.com/Swaksm/Kleaner/blob/main/docs/catalog.md)."
+     }
+    ]
+   },
+   {
+    "h": "Clean step by step",
+    "blocks": [
+     {
+      "ol": [
+       "Open **Cleanup**. Kleaner estimates the size of each item.",
+       "Tick items yourself, or click **Tick risk-free items**.",
+       "Optional: **Preview the exact list** shows every file that would be deleted (also saved as a text file you can open).",
+       "Close the apps Kleaner asks for: an open app blocks its item with “Close first: chrome.exe”.",
+       "Start the cleanup. **Stop** skips the items not started yet.",
+       "Read the report: space freed and files skipped (locked or in use)."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Risk-free and heavy items",
+    "blocks": [
+     {
+      "p": "**Risk-free** items are caches and temporary files that rebuild themselves: you stay logged in everywhere and keep your settings."
+     },
+     {
+      "p": "**Heavy** items change Windows itself and are never ticked by **Tick risk-free items**:"
+     },
+     {
+      "table": [
+       [
+        "Item",
+        "What changes"
+       ],
+       [
+        "Previous Windows version",
+        "You can no longer roll back to the previous Windows version."
+       ],
+       [
+        "Old Windows components (WinSxS)",
+        "Already installed updates can no longer be uninstalled."
+       ],
+       [
+        "Hibernation",
+        "Hibernation and fast startup are turned off (`powercfg /hibernate on` turns them back on)."
+       ],
+       [
+        "Old restore points",
+        "You can no longer go back further than the latest point."
+       ],
+       [
+        "Compress Windows (CompactOS)",
+        "Slightly slower on an old PC (`compact /CompactOS:never` undoes it)."
+       ],
+       [
+        "Recycle Bin",
+        "Irreversible: these files can no longer be restored."
+       ]
+      ]
+     },
+     {
+      "p": "Before a heavy cleanup, Kleaner creates a **Windows restore point** (box ticked by default; a point less than 24 h old is reused). If Windows cannot create one, Kleaner asks before going on."
+     }
+    ]
+   },
+   {
+    "h": "What is deleted for good",
+    "blocks": [
+     {
+      "p": "Cleanup is the **only** place where Kleaner deletes permanently, and only inside the folders of its public catalog. This limit is checked in Rust, on the file actually opened, and covered by tests. Everything else (your files, leftovers, duplicates…) goes to the Recycle Bin. See [Safety and privacy](doc:privacy)."
+     }
+    ]
+   },
+   {
+    "h": "Old project folders",
+    "blocks": [
+     {
+      "p": "**Old projects** finds regenerable folders in code projects untouched for months: `node_modules`, `.venv`, `target`, `.gradle`… Kleaner shows the command that rebuilds each one (for example `npm install`). The project itself is never touched."
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Nettoyage",
+  "title": "Nettoyer Windows sans risque avec Kleaner",
+  "description": "Le Nettoyage de Kleaner : 46 éléments intégrés et environ 1 100 du catalogue communautaire, sans risque ou lourds, aperçu, point de restauration.",
+  "h1": "Nettoyage",
+  "lead": "Kleaner estime ce qui peut être supprimé sans rien changer à votre utilisation du PC. Rien n'est coché d'avance : vous choisissez.",
+  "sections": [
+   {
+    "h": "Ce qui peut être nettoyé",
+    "blocks": [
+     {
+      "p": "**46 éléments intégrés**, écrits et testés à la main, plus environ **1 100 éléments du catalogue communautaire** (Winapp2, filtré). Chacun dit ce qu'il supprime et ce qui change pour vous. Les éléments des logiciels que vous n'avez pas sont masqués."
+     },
+     {
+      "table": [
+       [
+        "Groupe",
+        "Exemples"
+       ],
+       [
+        "Windows",
+        "Fichiers temporaires, cache des miniatures, rapports de plantage, Corbeille"
+       ],
+       [
+        "Navigateurs",
+        "Caches de Chrome, Edge, Brave, Opera, Firefox, Vivaldi — vous restez connecté"
+       ],
+       [
+        "Applis",
+        "Discord, Slack, Teams, VS Code, Steam, Epic, cache média Adobe"
+       ],
+       [
+        "Développement",
+        "Caches npm, Yarn, pip, uv, NuGet, Gradle, Maven, Cargo, Go, Bun"
+       ],
+       [
+        "Système (admin)",
+        "Fichiers temporaires de Windows, téléchargements Windows Update, optimisation de livraison"
+       ],
+       [
+        "Lourd (admin)",
+        "Windows.old, WinSxS, hibernation, anciens points de restauration, CompactOS"
+       ]
+      ]
+     },
+     {
+      "p": "Liste complète, avec ce que supprime chaque élément : [catalogue sur GitHub](https://github.com/Swaksm/Kleaner/blob/main/docs/catalog.fr.md)."
+     }
+    ]
+   },
+   {
+    "h": "Nettoyer pas à pas",
+    "blocks": [
+     {
+      "ol": [
+       "Ouvrez **Nettoyage**. Kleaner estime la taille de chaque élément.",
+       "Cochez vous-même, ou cliquez sur **Cocher les éléments sans risque**.",
+       "Facultatif : **Voir la liste exacte** montre chaque fichier qui serait supprimé (aussi enregistrée dans un fichier texte à ouvrir).",
+       "Fermez les applis demandées : une appli ouverte bloque son élément avec « Ferme d'abord : chrome.exe ».",
+       "Lancez le nettoyage. **Arrêter** saute les éléments pas encore commencés.",
+       "Lisez le rapport : espace libéré et fichiers ignorés (verrouillés ou en cours d'utilisation)."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Éléments sans risque et lourds",
+    "blocks": [
+     {
+      "p": "Les éléments **sans risque** sont des caches et fichiers temporaires qui se recréent : vous restez connecté partout et gardez vos réglages."
+     },
+     {
+      "p": "Les éléments **lourds** modifient Windows lui-même et ne sont jamais cochés par **Cocher les éléments sans risque** :"
+     },
+     {
+      "table": [
+       [
+        "Élément",
+        "Ce qui change"
+       ],
+       [
+        "Ancienne version de Windows",
+        "Impossible de revenir à la version précédente de Windows."
+       ],
+       [
+        "Anciens composants Windows (WinSxS)",
+        "Les mises à jour déjà installées ne peuvent plus être désinstallées."
+       ],
+       [
+        "Hibernation",
+        "Veille prolongée et démarrage rapide désactivés (`powercfg /hibernate on` les réactive)."
+       ],
+       [
+        "Anciens points de restauration",
+        "Impossible de revenir plus loin que le dernier point."
+       ],
+       [
+        "Compresser Windows (CompactOS)",
+        "Un peu plus lent sur un vieux PC (`compact /CompactOS:never` annule)."
+       ],
+       [
+        "Corbeille",
+        "Irréversible : ces fichiers ne pourront plus être restaurés."
+       ]
+      ]
+     },
+     {
+      "p": "Avant un nettoyage lourd, Kleaner crée un **point de restauration Windows** (case cochée par défaut ; un point de moins de 24 h est réutilisé). Si Windows n'y arrive pas, Kleaner demande avant de continuer."
+     }
+    ]
+   },
+   {
+    "h": "Ce qui est supprimé définitivement",
+    "blocks": [
+     {
+      "p": "Le Nettoyage est le **seul** endroit où Kleaner supprime définitivement, et seulement dans les dossiers de son catalogue public. Cette limite est vérifiée en Rust, sur le fichier réellement ouvert, et couverte par des tests. Tout le reste (vos fichiers, restes de programmes, doublons…) va à la Corbeille. Voir [Sécurité et vie privée](doc:privacy)."
+     }
+    ]
+   },
+   {
+    "h": "Vieux projets",
+    "blocks": [
+     {
+      "p": "**Vieux projets** trouve les dossiers régénérables des projets de code pas touchés depuis des mois : `node_modules`, `.venv`, `target`, `.gradle`… Kleaner affiche la commande qui recrée chacun (par exemple `npm install`). Le projet lui-même n'est jamais touché."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -18,7 +18,7 @@ Puis ouvrir http://localhost:8000.
 
 ## Build
 
-Les pages françaises, les pages projets et le sitemap sont générés (Python 3, sans dépendance) :
+Les pages françaises, les pages projets, la documentation de Kleaner (`_build/docs/`) et le sitemap sont générés (Python 3, sans dépendance) :
 
 ```
 python _build/build.py          # fr/index.html, pages projets, sitemap.xml

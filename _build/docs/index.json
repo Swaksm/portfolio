@@ -1,0 +1,92 @@
+{
+ "updated": "2026-12-01",
+ "version": "1.3.2",
+ "ui": {
+  "en": {
+   "title": "Kleaner documentation — user guide and reference",
+   "description": "Kleaner documentation: install, scan and clean Windows safely, then build, test and extend Kleaner from source (rules, catalog, releases).",
+   "kicker": "Kleaner · Documentation",
+   "lead": "Everything about Kleaner, the free Windows cleaner that explains before it deletes: how to use it, and how it works inside.",
+   "start": "Get started",
+   "download": "Download",
+   "home": "Overview",
+   "back": "← Kleaner",
+   "menu": "Documentation menu",
+   "nav_label": "Documentation",
+   "prev": "Previous",
+   "next": "Next",
+   "updated": "Updated",
+   "copy": "Copy",
+   "copy_label": "Copy the commands",
+   "copied": "Copied ✓",
+   "ph_h": "Replace",
+   "ph_hint": "Click a highlighted value in the command to type yours: Copy takes what you typed.",
+   "ph_edit": "Click to type your value",
+   "note_tip": "Tip",
+   "note_warn": "Warning"
+  },
+  "fr": {
+   "title": "Documentation de Kleaner — guide et référence",
+   "description": "Documentation de Kleaner : installer, analyser et nettoyer Windows sans risque, puis compiler, tester et enrichir Kleaner (règles, catalogue, releases).",
+   "kicker": "Kleaner · Documentation",
+   "lead": "Tout sur Kleaner, le nettoyeur Windows gratuit qui explique avant de supprimer : comment l'utiliser, et comment il fonctionne à l'intérieur.",
+   "start": "Commencer",
+   "download": "Télécharger",
+   "home": "Vue d'ensemble",
+   "back": "← Kleaner",
+   "menu": "Menu de la documentation",
+   "nav_label": "Documentation",
+   "prev": "Précédent",
+   "next": "Suivant",
+   "updated": "Mis à jour le",
+   "copy": "Copier",
+   "copy_label": "Copier les commandes",
+   "copied": "Copié ✓",
+   "ph_h": "À remplacer",
+   "ph_hint": "Cliquez sur une valeur surlignée dans la commande pour taper la vôtre : Copier reprend ce que vous avez tapé.",
+   "ph_edit": "Cliquez pour taper votre valeur",
+   "note_tip": "Astuce",
+   "note_warn": "Attention"
+  }
+ },
+ "groups": [
+  {
+   "id": "user-guide",
+   "en": "User guide",
+   "fr": "Guide utilisateur",
+   "intro": {
+    "en": "For everyone: install Kleaner, read its verdicts, free up space and undo what you did. No technical knowledge needed.",
+    "fr": "Pour tout le monde : installer Kleaner, lire ses verdicts, libérer de la place et annuler ce qui a été fait. Aucune connaissance technique requise."
+   },
+   "pages": [
+    "install",
+    "first-steps",
+    "verdicts",
+    "cleanup",
+    "tools",
+    "log",
+    "privacy",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "reference",
+   "en": "Technical reference",
+   "fr": "Référence technique",
+   "intro": {
+    "en": "For developers and contributors: architecture, build and test commands, the rule and catalog formats, releases.",
+    "fr": "Pour les développeurs et contributeurs : architecture, commandes de build et de test, format des règles et du catalogue, releases."
+   },
+   "pages": [
+    "architecture",
+    "build",
+    "tests",
+    "rules",
+    "catalog",
+    "cli",
+    "release",
+    "contributing"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,316 @@
+{
+ "en": {
+  "nav": "Installation",
+  "title": "Install Kleaner on Windows 10 and 11",
+  "description": "Download Kleaner (installer, portable exe or Scoop), check the SHA-256 hash, get past SmartScreen, update and uninstall.",
+  "h1": "Installation",
+  "lead": "Kleaner runs on 64-bit Windows 10 and 11. Pick the installer, the portable exe or Scoop: it is the same program.",
+  "sections": [
+   {
+    "h": "Requirements",
+    "blocks": [
+     {
+      "ul": [
+       "64-bit Windows 10 or Windows 11.",
+       "Microsoft Edge WebView2 (already part of Windows 11 and of up-to-date Windows 10).",
+       "No account, no Internet connection: Kleaner works offline."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Choose a version",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Version",
+        "File",
+        "Best for"
+       ],
+       [
+        "Installer",
+        "`kleaner-setup.exe`",
+        "Most people. Installs in Program Files, adds a Start menu shortcut, can update itself in one click."
+       ],
+       [
+        "Portable",
+        "`kleaner.exe`",
+        "A USB stick, or no installation at all. Nothing is written outside its data folder."
+       ],
+       [
+        "Scoop",
+        "`kleaner/kleaner`",
+        "Those who already manage their apps with Scoop."
+       ]
+      ]
+     },
+     {
+      "p": "All files are on the [download page](/kleaner/) and on [GitHub Releases](https://github.com/Swaksm/Kleaner/releases). Each one is built by GitHub Actions from the public source code, with its SHA-256 hash next to it."
+     }
+    ]
+   },
+   {
+    "h": "Install with the installer",
+    "blocks": [
+     {
+      "ol": [
+       "Download `kleaner-setup.exe` from the [download page](/kleaner/).",
+       "Run it. If Windows shows “Windows protected your PC”, click **More info** then **Run anyway** (see [SmartScreen](#smartscreen-warning)).",
+       "Follow the installer, then open Kleaner from the Start menu.",
+       "On first launch, choose the language, the theme, whether to check for updates and whether to start with Windows. Everything can be changed later in **Settings**."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Portable version",
+    "blocks": [
+     {
+      "p": "Download `kleaner.exe` and its `kleaner.exe.sha256`, check the hash, then run the exe. Nothing to install."
+     },
+     {
+      "note": "Keep the exe in a folder of its own (for example `Documents\\Kleaner`), not in Downloads: Kleaner may suggest cleaning old installers from Downloads.",
+      "kind": "tip"
+     }
+    ]
+   },
+   {
+    "h": "Install with Scoop",
+    "blocks": [
+     {
+      "p": "The Kleaner repository is also a Scoop bucket:"
+     },
+     {
+      "code": "scoop bucket add kleaner https://github.com/Swaksm/Kleaner\nscoop install kleaner/kleaner",
+      "lang": "powershell"
+     },
+     {
+      "p": "To update later:"
+     },
+     {
+      "code": "scoop update kleaner/kleaner",
+      "lang": "powershell"
+     },
+     {
+      "note": "winget (`Swaks.Kleaner`) and the Microsoft Store are on their way but not available yet.",
+      "kind": "tip"
+     }
+    ]
+   },
+   {
+    "h": "Check the download",
+    "blocks": [
+     {
+      "p": "The SHA-256 hash proves that your file is exactly the one built by GitHub Actions. In PowerShell, in the folder where you saved it:"
+     },
+     {
+      "code": "(Get-FileHash {{file}} -Algorithm SHA256).Hash.ToLower()\nGet-Content {{file}}.sha256",
+      "lang": "powershell",
+      "ph": {
+       "file": "`kleaner-setup.exe` or `kleaner.exe`"
+      }
+     },
+     {
+      "p": "Both lines must show the same 64 characters. If they differ, do not run the file: download it again from GitHub."
+     }
+    ]
+   },
+   {
+    "h": "SmartScreen warning",
+    "blocks": [
+     {
+      "p": "Kleaner is not code-signed yet (a certificate is expensive for a free project). Windows therefore shows “Windows protected your PC”: click **More info**, then **Run anyway**."
+     },
+     {
+      "p": "Some antivirus tools may also react, because Kleaner deletes files and can ask for administrator rights. The code is public and the hash above lets you check the build. See [Troubleshooting](doc:troubleshooting)."
+     }
+    ]
+   },
+   {
+    "h": "Update",
+    "blocks": [
+     {
+      "ul": [
+       "**Installer**: with the update check turned on (Settings), Kleaner tells you when a version is out; **Install the update** downloads the installer, checks its SHA-256 and runs it.",
+       "**Portable**: download the new `kleaner.exe` and replace the old one. Your settings and Log are kept.",
+       "**Scoop**: `scoop update kleaner/kleaner`."
+      ]
+     },
+     {
+      "p": "The update check is **off by default**. It only reads the public list of releases on GitHub."
+     }
+    ]
+   },
+   {
+    "h": "Uninstall",
+    "blocks": [
+     {
+      "ol": [
+       "If you turned on **Start with Windows**, turn it off in **Settings** first.",
+       "Click **Settings → Remove Kleaner**: it erases `%LOCALAPPDATA%\\Kleaner` and `%LOCALAPPDATA%\\com.swaksm.kleaner`.",
+       "Installer: the Windows uninstaller opens right after (also in *Settings → Apps*). Portable: delete `kleaner.exe`. Scoop: `scoop uninstall kleaner`."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Installation",
+  "title": "Installer Kleaner sur Windows 10 et 11",
+  "description": "Télécharger Kleaner (installateur, exe portable ou Scoop), vérifier l'empreinte SHA-256, passer SmartScreen, mettre à jour et désinstaller.",
+  "h1": "Installation",
+  "lead": "Kleaner fonctionne sur Windows 10 et 11 en 64 bits. Installateur, exe portable ou Scoop : c'est le même programme.",
+  "sections": [
+   {
+    "h": "Configuration requise",
+    "blocks": [
+     {
+      "ul": [
+       "Windows 10 ou Windows 11, 64 bits.",
+       "Microsoft Edge WebView2 (déjà inclus dans Windows 11 et dans Windows 10 à jour).",
+       "Pas de compte, pas de connexion Internet : Kleaner fonctionne hors ligne."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Choisir une version",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Version",
+        "Fichier",
+        "Pour qui"
+       ],
+       [
+        "Installateur",
+        "`kleaner-setup.exe`",
+        "La plupart des gens. S'installe dans Program Files, ajoute un raccourci au menu Démarrer, se met à jour en un clic."
+       ],
+       [
+        "Portable",
+        "`kleaner.exe`",
+        "Une clé USB, ou aucune installation. Rien n'est écrit hors de son dossier de données."
+       ],
+       [
+        "Scoop",
+        "`kleaner/kleaner`",
+        "Ceux qui gèrent déjà leurs logiciels avec Scoop."
+       ]
+      ]
+     },
+     {
+      "p": "Tous les fichiers sont sur la [page de téléchargement](/kleaner/) et sur [GitHub Releases](https://github.com/Swaksm/Kleaner/releases). Chacun est compilé par GitHub Actions depuis le code source public, avec son empreinte SHA-256 à côté."
+     }
+    ]
+   },
+   {
+    "h": "Avec l'installateur",
+    "blocks": [
+     {
+      "ol": [
+       "Téléchargez `kleaner-setup.exe` depuis la [page de téléchargement](/kleaner/).",
+       "Lancez-le. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur **Informations complémentaires** puis **Exécuter quand même** (voir [SmartScreen](#avertissement-smartscreen)).",
+       "Suivez l'installateur, puis ouvrez Kleaner depuis le menu Démarrer.",
+       "Au premier lancement, choisissez la langue, le thème, la vérification des mises à jour et le démarrage avec Windows. Tout se change ensuite dans **Paramètres**."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Version portable",
+    "blocks": [
+     {
+      "p": "Téléchargez `kleaner.exe` et son `kleaner.exe.sha256`, vérifiez l'empreinte, puis lancez l'exe. Rien à installer."
+     },
+     {
+      "note": "Rangez l'exe dans un dossier à lui (par exemple `Documents\\Kleaner`), pas dans Téléchargements : Kleaner peut proposer d'y nettoyer les vieux installeurs.",
+      "kind": "tip"
+     }
+    ]
+   },
+   {
+    "h": "Avec Scoop",
+    "blocks": [
+     {
+      "p": "Le dépôt de Kleaner sert aussi de bucket Scoop :"
+     },
+     {
+      "code": "scoop bucket add kleaner https://github.com/Swaksm/Kleaner\nscoop install kleaner/kleaner",
+      "lang": "powershell"
+     },
+     {
+      "p": "Pour mettre à jour ensuite :"
+     },
+     {
+      "code": "scoop update kleaner/kleaner",
+      "lang": "powershell"
+     },
+     {
+      "note": "winget (`Swaks.Kleaner`) et le Microsoft Store sont en cours de validation, pas encore disponibles.",
+      "kind": "tip"
+     }
+    ]
+   },
+   {
+    "h": "Vérifier le téléchargement",
+    "blocks": [
+     {
+      "p": "L'empreinte SHA-256 prouve que votre fichier est exactement celui compilé par GitHub Actions. Dans PowerShell, dans le dossier où vous l'avez enregistré :"
+     },
+     {
+      "code": "(Get-FileHash {{fichier}} -Algorithm SHA256).Hash.ToLower()\nGet-Content {{fichier}}.sha256",
+      "lang": "powershell",
+      "ph": {
+       "fichier": "`kleaner-setup.exe` ou `kleaner.exe`"
+      }
+     },
+     {
+      "p": "Les deux lignes doivent afficher les mêmes 64 caractères. Sinon, ne lancez pas le fichier : retéléchargez-le depuis GitHub."
+     }
+    ]
+   },
+   {
+    "h": "Avertissement SmartScreen",
+    "blocks": [
+     {
+      "p": "Kleaner n'est pas encore signé (un certificat coûte cher pour un projet gratuit). Windows affiche donc « Windows a protégé votre ordinateur » : cliquez sur **Informations complémentaires**, puis **Exécuter quand même**."
+     },
+     {
+      "p": "Certains antivirus peuvent aussi réagir, parce que Kleaner supprime des fichiers et peut demander les droits administrateur. Le code est public et l'empreinte ci-dessus permet de vérifier le build. Voir [Dépannage](doc:troubleshooting)."
+     }
+    ]
+   },
+   {
+    "h": "Mettre à jour",
+    "blocks": [
+     {
+      "ul": [
+       "**Installateur** : si la vérification des mises à jour est activée (Paramètres), Kleaner signale une nouvelle version ; **Installer la mise à jour** télécharge l'installateur, vérifie son SHA-256 et le lance.",
+       "**Portable** : téléchargez le nouveau `kleaner.exe` et remplacez l'ancien. Paramètres et Journal sont conservés.",
+       "**Scoop** : `scoop update kleaner/kleaner`."
+      ]
+     },
+     {
+      "p": "La vérification des mises à jour est **désactivée par défaut**. Elle lit seulement la liste publique des releases sur GitHub."
+     }
+    ]
+   },
+   {
+    "h": "Désinstaller",
+    "blocks": [
+     {
+      "ol": [
+       "Si vous avez activé **Démarrage avec Windows**, désactivez-le d'abord dans **Paramètres**.",
+       "Cliquez sur **Paramètres → Retirer Kleaner** : cela efface `%LOCALAPPDATA%\\Kleaner` et `%LOCALAPPDATA%\\com.swaksm.kleaner`.",
+       "Installateur : le désinstalleur de Windows s'ouvre juste après (aussi dans *Paramètres → Applications*). Portable : supprimez `kleaner.exe`. Scoop : `scoop uninstall kleaner`."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

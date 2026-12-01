@@ -153,7 +153,7 @@
     })();
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=7d3578a8ef" />
-  <link rel="stylesheet" href="/assets/project.css?v=5af0ec317b" />
+  <link rel="stylesheet" href="/assets/project.css?v=994a05c530" />
 
   <script type="application/ld+json">
 {
@@ -180,7 +180,7 @@
   }
 }
   </script>
-  <script defer src="/assets/site.js?v=5e5a43a068"></script>
+  <script defer src="/assets/site.js?v=dad5c7e0ce"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="50c62680-6fe2-4654-82fd-813896edce5e" data-domains="swaks.org"></script>
 </head>
 <body class="page">
@@ -211,19 +211,20 @@
     <div class="meta" style="--i:1"><span class="chip">Rust</span><span class="chip">Tauri</span><span class="chip">Windows 10 / 11</span><span class="chip">MIT</span><span class="gh-stats" data-gh="Swaksm/Kleaner" data-gh-releases></span></div>
     <div class="actions" style="--i:2">
       <a class="btn primary" href="/kleaner/" data-umami-event="visit" data-umami-event-project="kleaner">Try it →</a>
+      <a class="btn" href="/kleaner/docs/" data-umami-event="visit" data-umami-event-project="kleaner">Documentation →</a>
       <a class="btn" href="https://github.com/Swaksm/Kleaner" data-umami-event="github" data-umami-event-project="kleaner" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
     <figure class="shot" style="--i:3"><img src="/img/projects/kleaner-cleanup.webp" srcset="/img/projects/kleaner-cleanup-640.webp 640w, /img/projects/kleaner-cleanup.webp 1280w" sizes="(max-width: 600px) calc(100vw - 2.4rem), (max-width: 760px) calc(100vw - 3.2rem), 709px" alt="Kleaner — recoverable space by type, nothing ticked in advance" width="1280" height="800" data-tilt /></figure>
     <section style="--i:5">
       <h2>Why</h2>
       <p>Most cleaners either delete blindly or show a list of sizes without saying what is safe. Kleaner explains first: every large file and folder gets a verdict — safe, clean with its tool, uninstall, breaks something, your files, system or unknown — with what it is, what happens if you delete it and how to free the space properly.</p>
-      <p>The verdicts come from 108 hand-written rules. With no rule, the verdict is “unknown”: Kleaner never guesses.</p>
+      <p>The verdicts come from 125 hand-written rules. With no rule, the verdict is “unknown”: Kleaner never guesses.</p>
     </section>
     <section style="--i:6">
       <h2>What it does</h2>
       <ul>
         <li>Scans the drives you choose: free space, largest files and folders, breakdown by type, disk map. In administrator mode on NTFS it reads the file table directly — about 4 to 10 times faster (2 s instead of 8 to 21 s on a 420 GB disk).</li>
-        <li>Cleanup: 45 built-in items plus about 1,100 from the community catalog, each saying what it removes and what changes for you.</li>
+        <li>Cleanup: 46 built-in items plus about 1,100 from the community catalog, each saying what it removes and what changes for you.</li>
         <li>Knows developer, gamer and AI machines: old node_modules, .venv or target folders (with the command that rebuilds them), Docker and WSL disks, Ollama, LM Studio and Hugging Face models, game launchers.</li>
         <li>Programs: real size on disk, last launch date, leftovers of uninstalled programs. Startup items and boot times, duplicates, a photo &amp; video browser.</li>
         <li>A read-only health &amp; security check-up, and an offline AI report — a Markdown summary to paste into the AI of your choice. 8 languages, light and dark themes.</li>
@@ -235,12 +236,12 @@
         <li>Your files only go to the Recycle Bin, and the log can restore them.</li>
         <li>Permanent deletion is limited to a public list of caches, enforced in Rust and covered by tests.</li>
         <li>Nothing is ticked in advance, and “Preview the exact list” shows every file before anything is deleted.</li>
-        <li>No network, no telemetry, no account. It never touches passwords, cookies, sessions or history — and never “cleans” the registry.</li>
+        <li>No telemetry, no account, no network except an optional update check (off by default). It never touches passwords, cookies, sessions or history — and never “cleans” the registry.</li>
       </ul>
     </section>
     <section style="--i:8">
       <h2>Under the hood</h2>
-      <p>A Rust backend with a Tauri interface, and a knowledge base in JSON (rules, cleaners and a filtered community catalog). Shipped as a portable exe built by GitHub Actions, with a SHA-256 hash to check the download — also installable with Scoop.</p>
+      <p>A Rust backend with a Tauri interface, and a knowledge base in JSON (rules, cleaners and a filtered community catalog). Shipped as an installer or a portable exe, both built by GitHub Actions with a SHA-256 hash to check the download — also installable with Scoop.</p>
     </section>
     <div class="gallery" style="--i:4">
       <img src="/img/kleaner.webp" srcset="/img/kleaner-640.webp 640w, /img/kleaner.webp 1280w" sizes="(max-width: 600px) calc(100vw - 2.4rem), (max-width: 760px) calc(50vw - 2.1rem), 346px" alt="Kleaner — largest files, each with its verdict" width="1280" height="800" loading="lazy" decoding="async" data-tilt />

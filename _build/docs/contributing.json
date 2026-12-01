@@ -1,0 +1,158 @@
+{
+ "en": {
+  "nav": "Contributing",
+  "title": "Contribute to Kleaner",
+  "description": "How to contribute to Kleaner: report bugs, propose rules and cleanups, set up the project, coding rules and the pull request checklist.",
+  "h1": "Contributing",
+  "lead": "Kleaner is open source (MIT). The easiest contributions need no code at all.",
+  "sections": [
+   {
+    "h": "Without code",
+    "blocks": [
+     {
+      "ul": [
+       "**Propose a rule** from an unknown verdict in Kleaner. See [Writing a rule](doc:rules).",
+       "**Report a bug** from *About → Report a problem*, or with the [bug template](https://github.com/Swaksm/Kleaner/issues/new?template=bug.yml).",
+       "**Suggest an idea** with the [idea template](https://github.com/Swaksm/Kleaner/issues/new?template=idea.yml).",
+       "**A missing cache?** Open an issue with the folder and a source showing it is safe to delete.",
+       "**Translations**: improve `src/i18n/<lang>.json` or `src-tauri/texts/<lang>.json`."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "With code",
+    "blocks": [
+     {
+      "ol": [
+       "Fork the repository and create a branch.",
+       "Set up the project: [Build from source](doc:build).",
+       "Make a small, focused change; add a line to the “Unreleased” section of `CHANGELOG.md` if it is visible to users.",
+       "Run the checks below, then open a pull request. The maintainer reviews every pull request."
+      ]
+     },
+     {
+      "code": "git checkout -b {{branch}}\nnpm test; npm run lint\ncargo test --manifest-path src-tauri/Cargo.toml\ncargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
+      "lang": "powershell",
+      "ph": {
+       "branch": "name of your branch, e.g. `fix-teams-cache`"
+      }
+     }
+    ]
+   },
+   {
+    "h": "Rules that are not negotiable",
+    "blocks": [
+     {
+      "ul": [
+       "No network, except the optional update check.",
+       "Permanent deletion only inside the catalog folders, checked in `guard.rs`; everything else goes to the Recycle Bin.",
+       "Deleting commands only accept items found by the last scan (`check_known`), never a free path from the interface.",
+       "No registry cleaning. No “boosts”. Kleaner never guesses: no rule, no verdict.",
+       "Every action that changes the disk writes a line in the Log."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Code conventions",
+    "blocks": [
+     {
+      "ul": [
+       "Rust returns errors in English (also written to the Log); `src/lib/errors.ts` translates the common ones.",
+       "User texts: English and French written by hand; texts with values use `{name}` templates, not `format!`.",
+       "The interface talks to Rust only through `src/lib/api.ts`.",
+       "Changing the interface or the rules: regenerate the screenshots (`npm run demo:build && npm run demo:shots`)."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "License",
+    "blocks": [
+     {
+      "p": "Code under the [MIT license](https://github.com/Swaksm/Kleaner/blob/main/LICENSE). The community catalog `winapp2.json` is under CC BY-SA 4.0 (Winapp2 project)."
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Contribuer",
+  "title": "Contribuer à Kleaner",
+  "description": "Comment contribuer à Kleaner : signaler un bug, proposer des règles et nettoyages, installer le projet, règles de code et check-list de pull request.",
+  "h1": "Contribuer",
+  "lead": "Kleaner est open source (MIT). Les contributions les plus simples ne demandent aucun code.",
+  "sections": [
+   {
+    "h": "Sans code",
+    "blocks": [
+     {
+      "ul": [
+       "**Proposer une règle** depuis un verdict inconnu dans Kleaner. Voir [Écrire une règle](doc:rules).",
+       "**Signaler un bug** depuis *À propos → Signaler un problème*, ou avec le [modèle bug](https://github.com/Swaksm/Kleaner/issues/new?template=bug.yml).",
+       "**Proposer une idée** avec le [modèle idée](https://github.com/Swaksm/Kleaner/issues/new?template=idea.yml).",
+       "**Un cache manquant ?** Ouvrez une issue avec le dossier et une source qui montre qu'il se supprime sans risque.",
+       "**Traductions** : améliorer `src/i18n/<langue>.json` ou `src-tauri/texts/<langue>.json`."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Avec du code",
+    "blocks": [
+     {
+      "ol": [
+       "Forkez le dépôt et créez une branche.",
+       "Installez le projet : [Compiler depuis les sources](doc:build).",
+       "Faites un changement petit et ciblé ; ajoutez une ligne à la section « Unreleased » de `CHANGELOG.md` s'il est visible par les utilisateurs.",
+       "Lancez les vérifications ci-dessous, puis ouvrez une pull request. Le mainteneur relit chaque pull request."
+      ]
+     },
+     {
+      "code": "git checkout -b {{branche}}\nnpm test; npm run lint\ncargo test --manifest-path src-tauri/Cargo.toml\ncargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
+      "lang": "powershell",
+      "ph": {
+       "branche": "nom de votre branche, par ex. `fix-teams-cache`"
+      }
+     }
+    ]
+   },
+   {
+    "h": "Règles non négociables",
+    "blocks": [
+     {
+      "ul": [
+       "Aucun réseau, sauf la vérification de mise à jour facultative.",
+       "Suppression définitive seulement dans les dossiers du catalogue, vérifiée dans `guard.rs` ; tout le reste va à la Corbeille.",
+       "Les commandes qui suppriment n'acceptent que des éléments trouvés par la dernière analyse (`check_known`), jamais un chemin libre venu de l'interface.",
+       "Pas de nettoyage du registre. Pas de « boosts ». Kleaner ne devine jamais : pas de règle, pas de verdict.",
+       "Chaque action qui modifie le disque écrit une ligne dans le Journal."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Conventions de code",
+    "blocks": [
+     {
+      "ul": [
+       "Rust renvoie ses erreurs en anglais (aussi écrites au Journal) ; `src/lib/errors.ts` traduit les plus courantes.",
+       "Textes affichés : anglais et français écrits à la main ; les textes avec valeurs utilisent des gabarits `{nom}`, pas `format!`.",
+       "L'interface ne parle à Rust que par `src/lib/api.ts`.",
+       "Interface ou règles modifiées : regénérer les captures (`npm run demo:build && npm run demo:shots`)."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Licence",
+    "blocks": [
+     {
+      "p": "Code sous [licence MIT](https://github.com/Swaksm/Kleaner/blob/main/LICENSE). Le catalogue communautaire `winapp2.json` est sous CC BY-SA 4.0 (projet Winapp2)."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,298 @@
+{
+ "en": {
+  "nav": "Build from source",
+  "title": "Build Kleaner from source",
+  "description": "Build Kleaner on Windows: prerequisites (Node 22, Rust, Visual Studio Build Tools), dev server, release exe, demo mode and screenshots.",
+  "h1": "Build from source",
+  "lead": "Kleaner is built on Windows. Allow 10 to 15 minutes for the first build; the next ones are much faster.",
+  "sections": [
+   {
+    "h": "Prerequisites",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Tool",
+        "Version",
+        "Check"
+       ],
+       [
+        "Windows",
+        "10 or 11, 64-bit",
+        "`winver`"
+       ],
+       [
+        "Node.js",
+        "22 or later",
+        "`node --version`"
+       ],
+       [
+        "Rust",
+        "stable (edition 2024)",
+        "`rustc --version`"
+       ],
+       [
+        "Visual Studio Build Tools",
+        "C++ workload (MSVC)",
+        "`cl` in a Developer prompt"
+       ],
+       [
+        "WebView2",
+        "Runtime (already in Windows 11)",
+        "—"
+       ]
+      ]
+     },
+     {
+      "p": "Installing them with winget:"
+     },
+     {
+      "code": "winget install OpenJS.NodeJS.LTS\nwinget install Rustlang.Rustup\nwinget install Microsoft.VisualStudio.2022.BuildTools --override \"--wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended\"",
+      "lang": "powershell"
+     },
+     {
+      "note": "If `cargo` is not found in PowerShell after installing Rust, add it to the path for the session: `$env:Path = \"$env:USERPROFILE\\.cargo\\bin;$env:Path\"`.",
+      "kind": "tip"
+     }
+    ]
+   },
+   {
+    "h": "Get the code",
+    "blocks": [
+     {
+      "code": "git clone https://github.com/Swaksm/Kleaner.git\ncd Kleaner\nnpm install",
+      "lang": "powershell"
+     }
+    ]
+   },
+   {
+    "h": "Run in development",
+    "blocks": [
+     {
+      "code": "npm run tauri dev",
+      "lang": "powershell"
+     },
+     {
+      "p": "Opens Kleaner with hot reload of the interface; Rust changes recompile automatically. A debug build uses its own single-instance lock, so it can run next to an installed Kleaner."
+     }
+    ]
+   },
+   {
+    "h": "Build the exe",
+    "blocks": [
+     {
+      "code": "# release exe, without installer\nnpm run tauri build -- --no-bundle\n\n# debug exe (for the end-to-end test)\nnpm run tauri build -- --debug --no-bundle",
+      "lang": "powershell"
+     },
+     {
+      "p": "The release exe is written to `src-tauri\\target\\release\\kleaner.exe`. The release profile uses LTO and a single codegen unit, so this build is slow."
+     }
+    ]
+   },
+   {
+    "h": "Demo mode and screenshots",
+    "blocks": [
+     {
+      "p": "The demo mode (`src/demo`) replaces Tauri with fake data, using the real rules of `knowledge.json` for the verdicts. It is never part of the exe."
+     },
+     {
+      "code": "npm run demo:build\nnpm run demo:shots   # README screenshots (headless Chrome)\nnpm run demo:gif     # docs/img/demo.gif (needs ffmpeg)",
+      "lang": "powershell"
+     },
+     {
+      "p": "URL parameters of the demo: `page`, `lang`, `theme`, `autoscan`, `scroll`, `tour`."
+     }
+    ]
+   },
+   {
+    "h": "npm scripts",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Script",
+        "What it does"
+       ],
+       [
+        "`npm run tauri dev`",
+        "Development app with hot reload"
+       ],
+       [
+        "`npm run build`",
+        "Type-check and build the interface only (`dist/`)"
+       ],
+       [
+        "`npm test`",
+        "Interface unit tests (Vitest)"
+       ],
+       [
+        "`npm run lint`",
+        "TypeScript check (`tsc --noEmit`)"
+       ],
+       [
+        "`npm run demo:build` / `demo:shots` / `demo:gif`",
+        "Demo mode, screenshots, GIF"
+       ],
+       [
+        "`npm run store:shots`",
+        "Microsoft Store screenshots"
+       ],
+       [
+        "`npm run msix`",
+        "MSIX package for the Store"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Compiler",
+  "title": "Compiler Kleaner depuis les sources",
+  "description": "Compiler Kleaner sous Windows : prérequis (Node 22, Rust, Visual Studio Build Tools), serveur de dev, exe de release, mode demo et captures.",
+  "h1": "Compiler depuis les sources",
+  "lead": "Kleaner se compile sous Windows. Comptez 10 à 15 minutes pour le premier build ; les suivants sont bien plus rapides.",
+  "sections": [
+   {
+    "h": "Prérequis",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Outil",
+        "Version",
+        "Vérifier"
+       ],
+       [
+        "Windows",
+        "10 ou 11, 64 bits",
+        "`winver`"
+       ],
+       [
+        "Node.js",
+        "22 ou plus",
+        "`node --version`"
+       ],
+       [
+        "Rust",
+        "stable (édition 2024)",
+        "`rustc --version`"
+       ],
+       [
+        "Visual Studio Build Tools",
+        "charge de travail C++ (MSVC)",
+        "`cl` dans une invite Developer"
+       ],
+       [
+        "WebView2",
+        "Runtime (déjà dans Windows 11)",
+        "—"
+       ]
+      ]
+     },
+     {
+      "p": "Pour les installer avec winget :"
+     },
+     {
+      "code": "winget install OpenJS.NodeJS.LTS\nwinget install Rustlang.Rustup\nwinget install Microsoft.VisualStudio.2022.BuildTools --override \"--wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended\"",
+      "lang": "powershell"
+     },
+     {
+      "note": "Si `cargo` est introuvable dans PowerShell après l'installation de Rust, ajoutez-le au PATH pour la session : `$env:Path = \"$env:USERPROFILE\\.cargo\\bin;$env:Path\"`.",
+      "kind": "tip"
+     }
+    ]
+   },
+   {
+    "h": "Récupérer le code",
+    "blocks": [
+     {
+      "code": "git clone https://github.com/Swaksm/Kleaner.git\ncd Kleaner\nnpm install",
+      "lang": "powershell"
+     }
+    ]
+   },
+   {
+    "h": "Lancer en développement",
+    "blocks": [
+     {
+      "code": "npm run tauri dev",
+      "lang": "powershell"
+     },
+     {
+      "p": "Ouvre Kleaner avec rechargement à chaud de l'interface ; les changements Rust se recompilent tout seuls. Un build debug a son propre verrou d'instance unique : il peut tourner à côté d'un Kleaner installé."
+     }
+    ]
+   },
+   {
+    "h": "Compiler l'exe",
+    "blocks": [
+     {
+      "code": "# exe de release, sans installateur\nnpm run tauri build -- --no-bundle\n\n# exe debug (pour le test de bout en bout)\nnpm run tauri build -- --debug --no-bundle",
+      "lang": "powershell"
+     },
+     {
+      "p": "L'exe de release est écrit dans `src-tauri\\target\\release\\kleaner.exe`. Le profil release utilise la LTO et une seule unité de compilation : ce build est lent."
+     }
+    ]
+   },
+   {
+    "h": "Mode demo et captures",
+    "blocks": [
+     {
+      "p": "Le mode demo (`src/demo`) remplace Tauri par des données fictives, avec les vraies règles de `knowledge.json` pour les verdicts. Il n'est jamais dans l'exe."
+     },
+     {
+      "code": "npm run demo:build\nnpm run demo:shots   # captures du README (Chrome sans fenêtre)\nnpm run demo:gif     # docs/img/demo.gif (ffmpeg requis)",
+      "lang": "powershell"
+     },
+     {
+      "p": "Paramètres d'adresse du mode demo : `page`, `lang`, `theme`, `autoscan`, `scroll`, `tour`."
+     }
+    ]
+   },
+   {
+    "h": "Scripts npm",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Script",
+        "Ce qu'il fait"
+       ],
+       [
+        "`npm run tauri dev`",
+        "Appli de développement avec rechargement à chaud"
+       ],
+       [
+        "`npm run build`",
+        "Vérifier les types et compiler l'interface seule (`dist/`)"
+       ],
+       [
+        "`npm test`",
+        "Tests unitaires de l'interface (Vitest)"
+       ],
+       [
+        "`npm run lint`",
+        "Vérification TypeScript (`tsc --noEmit`)"
+       ],
+       [
+        "`npm run demo:build` / `demo:shots` / `demo:gif`",
+        "Mode demo, captures, GIF"
+       ],
+       [
+        "`npm run store:shots`",
+        "Captures pour le Microsoft Store"
+       ],
+       [
+        "`npm run msix`",
+        "Paquet MSIX pour le Store"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

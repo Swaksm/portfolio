@@ -7,6 +7,7 @@
     "chips": ["Rust", "Tauri", "Windows 10 / 11", "MIT"],
     "links": [
       { "href": "/kleaner/", "label": { "en": "Try it", "fr": "Le tester" }, "primary": true },
+      { "href": "/kleaner/docs/", "label": { "en": "Documentation", "fr": "Documentation" } },
       { "href": "https://github.com/Swaksm/Kleaner", "label": { "en": "GitHub", "fr": "GitHub" } }
     ],
     "shots": [
@@ -24,11 +25,11 @@
       "sections": [
         { "h": "Why", "p": [
           "Most cleaners either delete blindly or show a list of sizes without saying what is safe. Kleaner explains first: every large file and folder gets a verdict — safe, clean with its tool, uninstall, breaks something, your files, system or unknown — with what it is, what happens if you delete it and how to free the space properly.",
-          "The verdicts come from 108 hand-written rules. With no rule, the verdict is “unknown”: Kleaner never guesses."
+          "The verdicts come from 125 hand-written rules. With no rule, the verdict is “unknown”: Kleaner never guesses."
         ] },
         { "h": "What it does", "ul": [
           "Scans the drives you choose: free space, largest files and folders, breakdown by type, disk map. In administrator mode on NTFS it reads the file table directly — about 4 to 10 times faster (2 s instead of 8 to 21 s on a 420 GB disk).",
-          "Cleanup: 45 built-in items plus about 1,100 from the community catalog, each saying what it removes and what changes for you.",
+          "Cleanup: 46 built-in items plus about 1,100 from the community catalog, each saying what it removes and what changes for you.",
           "Knows developer, gamer and AI machines: old node_modules, .venv or target folders (with the command that rebuilds them), Docker and WSL disks, Ollama, LM Studio and Hugging Face models, game launchers.",
           "Programs: real size on disk, last launch date, leftovers of uninstalled programs. Startup items and boot times, duplicates, a photo & video browser.",
           "A read-only health & security check-up, and an offline AI report — a Markdown summary to paste into the AI of your choice. 8 languages, light and dark themes."
@@ -37,10 +38,10 @@
           "Your files only go to the Recycle Bin, and the log can restore them.",
           "Permanent deletion is limited to a public list of caches, enforced in Rust and covered by tests.",
           "Nothing is ticked in advance, and “Preview the exact list” shows every file before anything is deleted.",
-          "No network, no telemetry, no account. It never touches passwords, cookies, sessions or history — and never “cleans” the registry."
+          "No telemetry, no account, no network except an optional update check (off by default). It never touches passwords, cookies, sessions or history — and never “cleans” the registry."
         ] },
         { "h": "Under the hood", "p": [
-          "A Rust backend with a Tauri interface, and a knowledge base in JSON (rules, cleaners and a filtered community catalog). Shipped as a portable exe built by GitHub Actions, with a SHA-256 hash to check the download — also installable with Scoop."
+          "A Rust backend with a Tauri interface, and a knowledge base in JSON (rules, cleaners and a filtered community catalog). Shipped as an installer or a portable exe, both built by GitHub Actions with a SHA-256 hash to check the download — also installable with Scoop."
         ] }
       ]
     },
@@ -52,11 +53,11 @@
       "sections": [
         { "h": "Pourquoi", "p": [
           "La plupart des nettoyeurs suppriment à l'aveugle, ou affichent une liste de tailles sans dire ce qui est sûr. Kleaner explique d'abord : chaque gros fichier et dossier reçoit un verdict — sûr, à nettoyer avec son outil, à désinstaller, casse quelque chose, vos fichiers, système ou inconnu — avec ce que c'est, ce qui se passe si on le supprime et comment libérer la place proprement.",
-          "Les verdicts viennent de 108 règles écrites à la main. Sans règle, le verdict est « inconnu » : Kleaner ne devine jamais."
+          "Les verdicts viennent de 125 règles écrites à la main. Sans règle, le verdict est « inconnu » : Kleaner ne devine jamais."
         ] },
         { "h": "Ce qu'il fait", "ul": [
           "Analyse les disques choisis : espace libre, plus gros fichiers et dossiers, répartition par type, carte du disque. En mode administrateur sur NTFS, il lit directement la table des fichiers — environ 4 à 10 fois plus vite (2 s au lieu de 8 à 21 s sur un disque de 420 Go).",
-          "Nettoyage : 45 éléments intégrés et environ 1 100 issus du catalogue communautaire, chacun expliquant ce qu'il supprime et ce qui change pour vous.",
+          "Nettoyage : 46 éléments intégrés et environ 1 100 issus du catalogue communautaire, chacun expliquant ce qu'il supprime et ce qui change pour vous.",
           "Connaît les machines de dev, de jeu et d'IA : vieux dossiers node_modules, .venv ou target (avec la commande qui les recrée), disques Docker et WSL, modèles Ollama, LM Studio et Hugging Face, lanceurs de jeux.",
           "Programmes : taille réelle sur le disque, date du dernier lancement, restes de programmes désinstallés. Démarrage et durée des derniers boots, doublons, visionneuse de photos et vidéos.",
           "Un bilan santé & sécurité en lecture seule, et un rapport IA hors ligne — un résumé Markdown à coller dans l'IA de votre choix. 8 langues, thèmes clair et sombre."
@@ -65,10 +66,10 @@
           "Vos fichiers vont uniquement à la Corbeille, et le journal peut les restaurer.",
           "La suppression définitive est limitée à une liste publique de caches, vérifiée en Rust et couverte par des tests.",
           "Rien n'est coché d'avance, et « Voir la liste exacte » montre chaque fichier avant toute suppression.",
-          "Pas de réseau, pas de télémétrie, pas de compte. Il ne touche jamais aux mots de passe, cookies, sessions ou historique — et ne « nettoie » jamais le registre."
+          "Pas de télémétrie, pas de compte, pas de réseau hormis une vérification de mise à jour facultative (désactivée par défaut). Il ne touche jamais aux mots de passe, cookies, sessions ou historique — et ne « nettoie » jamais le registre."
         ] },
         { "h": "Sous le capot", "p": [
-          "Un cœur en Rust avec une interface Tauri, et une base de connaissances en JSON (règles, nettoyeurs et catalogue communautaire filtré). Distribué en exe portable compilé par GitHub Actions, avec une empreinte SHA-256 pour vérifier le téléchargement — aussi installable avec Scoop."
+          "Un cœur en Rust avec une interface Tauri, et une base de connaissances en JSON (règles, nettoyeurs et catalogue communautaire filtré). Distribué en installateur ou en exe portable, compilés par GitHub Actions avec une empreinte SHA-256 pour vérifier le téléchargement — aussi installable avec Scoop."
         ] }
       ]
     }

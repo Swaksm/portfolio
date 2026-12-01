@@ -551,6 +551,7 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
         <summary>{text(c['versions'])}</summary>
         <ul data-dl="list"><li><a href="{rel}" target="_blank" rel="noopener">GitHub Releases ↗</a></li></ul>
       </details>
+      <p class="i-more"><a href="{doc_url('index', lang)}">{text(c['docs'])}</a></p>
       <p class="i-more"><a href="{project}">{text(c['more'])}</a></p>
     </section>
   </main>'''
@@ -682,11 +683,245 @@ def build_guides(home_dict: dict) -> list:
 
 
 # ---------------------------------------------------------------------------
+#  Documentation de Kleaner : _build/docs/*.json -> kleaner/docs/<slug>.html, fr/kleaner/docs/...
+#  _build/docs/index.json : textes de l'interface, groupes et ordre des pages ; un fichier par page.
+#  Blocs d'une section : p, ul, ol, h3, note (kind: tip | warn), table (1re ligne = en-têtes),
+#  code (+ lang, ph : valeurs à remplacer écrites {{nom}} dans la commande).
+#  Texte : `code`, **gras**, [lien](url) ; url `doc:slug` ou `doc:slug#ancre` = autre page de la doc.
+# ---------------------------------------------------------------------------
+DOCS = BUILD / 'docs'
+BILINGUAL = ('/kleaner/privacy/', '/mentions-legales.html')  # FR et EN dans la même page
+
+
+def docs_data() -> dict:
+    idx = json.loads(read(DOCS / 'index.json'))
+    pages = []
+    for g in idx['groups']:
+        for slug in g['pages']:
+            p = json.loads(read(DOCS / f'{slug}.json'))
+            p['slug'], p['group'] = slug, g['id']
+            pages.append(p)
+    idx['pages'] = pages
+    return idx
+
+
+def doc_url(slug: str, lang: str) -> str:
+    p = '/kleaner/docs/' if slug == 'index' else f'/kleaner/docs/{slug}.html'
+    return p if lang == 'en' else fr_url(p)
+
+
+def anchor(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+
+def rich(s: str, lang: str) -> str:
+    """Texte échappé avec `code`, **gras** et [liens](url). Rien n'est interprété dans le code."""
+    out = []
+    for n, part in enumerate(s.split('`')):
+        if n % 2:
+            out.append(f'<code>{text(part)}</code>')
+            continue
+        part = text(part)
+        part = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', part)
+        def link(m):
+            label, href = m.group(1), html.unescape(m.group(2))
+            if href.startswith('doc:'):
+                slug, _, frag = href[4:].partition('#')
+                return f'<a href="{doc_url(slug, lang)}{"#" + frag if frag else ""}">{label}</a>'
+            if href.startswith('#'):  # ancre de la même page
+                return f'<a href="{attr(href)}">{label}</a>'
+            if href.startswith('/'):  # page du site, dans la langue de la page (sauf les pages bilingues)
+                local = href if lang == 'en' or href.startswith(BILINGUAL) else fr_url(href)
+                return f'<a href="{attr(local)}">{label}</a>'
+            return f'<a href="{attr(href)}" target="_blank" rel="noopener">{label} ↗</a>'
+        out.append(re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, part))
+    return ''.join(out)
+
+
+LANGS = {'powershell': 'PowerShell', 'bash': 'Terminal', 'json': 'JSON', 'text': 'Texte', 'cmd': 'Invite de commandes'}
+
+
+def code_block(b: dict, u: dict, lang: str) -> str:
+    """Bloc de commandes : bouton Copier, valeurs à remplacer {{nom}} modifiables sur la page."""
+    def line(l):
+        if re.match(r'\s*(#|//)', l):
+            return f'<span class="c-com">{text(l)}</span>'
+        parts = re.split(r'\{\{(\w+)\}\}', l)
+        return ''.join(text(x) if n % 2 == 0 else
+                       f'<var class="ph" data-ph="{x}" contenteditable="plaintext-only" spellcheck="false" '
+                       f'title="{attr(u["ph_edit"])}">&lt;{x}&gt;</var>' for n, x in enumerate(parts))
+    body = '\n'.join(line(l) for l in b['code'].split('\n'))
+    name = LANGS.get(b.get('lang', 'text'), b.get('lang', ''))
+    if name == 'Texte' and lang == 'en':
+        name = 'Text'
+    if name == 'Invite de commandes' and lang == 'en':
+        name = 'Command Prompt'
+    legend = ''
+    if b.get('ph'):
+        items = ''.join(f'<dt><var>&lt;{k}&gt;</var></dt><dd>{rich(v, lang)}</dd>' for k, v in b['ph'].items())
+        legend = f'\n        <dl class="code-ph"><dt class="code-ph-h">{text(u["ph_h"])}</dt><dd class="code-ph-h">{text(u["ph_hint"])}</dd>{items}</dl>'
+    copy = (f'<button type="button" class="code-copy" data-done="{attr(u["copied"])}" aria-label="{attr(u["copy_label"])}">'
+            f'{text(u["copy"])}</button>') if b.get('copy', True) else ''
+    return (f'\n      <div class="code"><div class="code-bar"><span>{text(name)}</span>{copy}</div>'
+            f'<pre><code>{body}</code></pre>{legend}\n      </div>')
+
+
+def doc_blocks(blocks: list, u: dict, lang: str) -> str:
+    out = ''
+    for b in blocks:
+        if 'p' in b:
+            out += f'\n      <p>{rich(b["p"], lang)}</p>'
+        elif 'h3' in b:
+            out += f'\n      <h3 id="{anchor(b["h3"])}">{text(b["h3"])}</h3>'
+        elif 'ul' in b or 'ol' in b:
+            tag = 'ul' if 'ul' in b else 'ol'
+            out += f'\n      <{tag}>' + ''.join(f'\n        <li>{rich(x, lang)}</li>' for x in b[tag]) + f'\n      </{tag}>'
+        elif 'note' in b:
+            kind = b.get('kind', 'tip')
+            out += (f'\n      <aside class="note {kind}"><strong>{text(u["note_" + kind])}</strong> '
+                    f'{rich(b["note"], lang)}</aside>')
+        elif 'table' in b:
+            head, *rows = b['table']
+            th = ''.join(f'<th scope="col">{rich(x, lang)}</th>' for x in head)
+            tr = ''.join('<tr>' + ''.join(f'<td>{rich(x, lang)}</td>' for x in r) + '</tr>' for r in rows)
+            out += f'\n      <div class="table"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+        elif 'code' in b:
+            out += code_block(b, u, lang)
+        else:
+            raise ValueError(f'bloc inconnu : {b}')
+    return out
+
+
+def docs_nav(data: dict, lang: str, current: str, toc: list) -> str:
+    u = data['ui'][lang]
+    by_slug = {p['slug']: p for p in data['pages']}
+    groups = ''
+    for g in data['groups']:
+        items = ''
+        for slug in g['pages']:
+            p = by_slug[slug]
+            here = slug == current
+            sub = ''
+            if here and toc:
+                sub = '<ul class="toc">' + ''.join(f'<li><a href="#{a}">{text(h)}</a></li>' for a, h in toc) + '</ul>'
+            items += (f'<li><a href="{doc_url(slug, lang)}"' + (' aria-current="page"' if here else '')
+                      + f'>{text(p[lang]["nav"])}</a>{sub}</li>')
+        groups += f'<p class="docs-group">{text(g[lang])}</p><ul>{items}</ul>'
+    home = f'<a class="docs-home" href="{doc_url("index", lang)}"' + (' aria-current="page"' if current == 'index' else '') + f'>{text(u["home"])}</a>'
+    return groups and (home + groups)
+
+
+def docs_shell(data: dict, lang: str, slug: str, title: str, description: str, inner: str, toc: list,
+               home_page: str, head_snippet: str, ui_dict: dict) -> str:
+    u = data['ui'][lang]
+    nav = docs_nav(data, lang, slug, toc)
+    main = f'''<div class="docs-layout">
+    <nav class="docs-nav" aria-label="{attr(u['nav_label'])}">{nav}</nav>
+    <main class="project docs">
+    <details class="docs-menu" style="--i:0"><summary>{text(u['menu'])}</summary><nav aria-label="{attr(u['nav_label'])}">{nav}</nav></details>{inner}
+    </main>
+  </div>'''
+    en_path = doc_url(slug, 'en')
+    url = SITE + doc_url(slug, lang)
+    author = {'@type': 'Person', 'name': 'Matthieu Izac', 'url': SITE + '/'}
+    schema = {'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': title, 'description': description,
+              'url': url, 'inLanguage': lang, 'image': f'{SITE}/img/og/kleaner.png', 'author': author, 'publisher': author,
+              'dateModified': data['updated'],
+              'about': {'@type': 'SoftwareApplication', 'name': 'Kleaner', 'operatingSystem': 'Windows 10, Windows 11',
+                        'url': SITE + '/kleaner/'}}
+    kleaner = '/kleaner/' if lang == 'en' else fr_url('/kleaner/')
+    page = shell(lang, en_path, title, description, f'{SITE}/img/og/kleaner.png', schema, main,
+                 home_page, head_snippet, ui_dict, back=kleaner)
+    page = page.replace(f'>{text(UI[lang]["home"])}</a>', f'>{text(u["back"])}</a>', 1)
+    return page.replace('<body class="page">', '<body class="page docs-page">', 1)
+
+
+def doc_page(p: dict, data: dict, lang: str, home_page: str, head_snippet: str, ui_dict: dict) -> str:
+    c, u = p[lang], data['ui'][lang]
+    group = next(g for g in data['groups'] if g['id'] == p['group'])
+    i = iter(range(2, 80))
+    toc, sections = [], ''
+    for sec in c['sections']:
+        a = anchor(sec['h'])
+        toc.append((a, sec['h']))
+        sections += (f'\n    <section style="--i:{min(next(i), 8)}">\n      <h2 id="{a}"><a class="hash" href="#{a}" aria-hidden="true" tabindex="-1">#</a>'
+                     f'{text(sec["h"])}</h2>{doc_blocks(sec["blocks"], u, lang)}\n    </section>')
+    # Explication des valeurs à remplacer : seulement sous le premier bloc de la page
+    hint = f'<dd class="code-ph-h">{text(u["ph_hint"])}</dd>'
+    first = sections.find(hint)
+    if first >= 0:
+        cut = first + len(hint)
+        sections = sections[:cut] + sections[cut:].replace(hint, '<dd class="code-ph-h"></dd>')
+    order = [x['slug'] for x in data['pages']]
+    k = order.index(p['slug'])
+    prev = data['pages'][k - 1] if k > 0 else None
+    nxt = data['pages'][k + 1] if k + 1 < len(order) else None
+    pager = '\n    <nav class="next docs-pager">'
+    pager += (f'\n      <a class="to-all" href="{doc_url(prev["slug"], lang)}"><small>← {text(u["prev"])}</small><strong>{text(prev[lang]["nav"])}</strong></a>'
+              if prev else f'\n      <a class="to-all" href="{doc_url("index", lang)}"><small>← {text(u["prev"])}</small><strong>{text(u["home"])}</strong></a>')
+    if nxt:
+        pager += f'\n      <a class="to-next" href="{doc_url(nxt["slug"], lang)}"><small>{text(u["next"])} →</small><strong>{text(nxt[lang]["nav"])}</strong></a>'
+    pager += '\n    </nav>'
+    inner = f'''
+    <p class="kicker" style="--i:0">{text(u['kicker'])} · {text(group[lang])}</p>
+    <h1 style="--i:0">{text(c['h1'])}</h1>
+    <p class="lead" style="--i:1">{rich(c['lead'], lang)}</p>{sections}
+    <p class="docs-updated">{text(u['updated'])} {text(data['updated'])} · Kleaner {text(data['version'])}</p>{pager}'''
+    return docs_shell(data, lang, p['slug'], c['title'], c['description'], inner, toc, home_page, head_snippet, ui_dict)
+
+
+def docs_index(data: dict, lang: str, home_page: str, head_snippet: str, ui_dict: dict) -> str:
+    u = data['ui'][lang]
+    by_slug = {p['slug']: p for p in data['pages']}
+    cards = ''
+    for n, g in enumerate(data['groups']):
+        items = ''.join(f'\n          <li><a href="{doc_url(s, lang)}"><strong>{text(by_slug[s][lang]["nav"])}</strong>'
+                        f'<span>{text(by_slug[s][lang]["description"])}</span></a></li>' for s in g['pages'])
+        cards += (f'\n    <section class="docs-card" style="--i:{2 + n}">\n      <h2 id="{g["id"]}">{text(g[lang])}</h2>'
+                  f'\n      <p>{rich(g["intro"][lang], lang)}</p>\n      <ul>{items}\n      </ul>\n    </section>')
+    kleaner = '/kleaner/' if lang == 'en' else fr_url('/kleaner/')
+    inner = f'''
+    <p class="kicker" style="--i:0">{text(u['kicker'])}</p>
+    <h1 style="--i:0">Kleaner <span>docs</span></h1>
+    <p class="lead" style="--i:1">{rich(u['lead'], lang)}</p>
+    <div class="actions" style="--i:1">
+      <a class="btn primary" href="{doc_url(data['groups'][0]['pages'][0], lang)}">{text(u['start'])} →</a>
+      <a class="btn" href="{kleaner}" data-umami-event="visit" data-umami-event-project="kleaner">{text(u['download'])} →</a>
+      <a class="btn" href="https://github.com/Swaksm/Kleaner" target="_blank" rel="noopener" data-umami-event="github" data-umami-event-project="kleaner">GitHub ↗</a>
+    </div>
+    <div class="docs-cards">{cards}
+    </div>
+    <p class="docs-updated">{text(u['updated'])} {text(data['updated'])} · Kleaner {text(data['version'])}</p>'''
+    return docs_shell(data, lang, 'index', u['title'], u['description'], inner, [], home_page, head_snippet, ui_dict)
+
+
+def build_docs(home_dict: dict) -> list:
+    data = docs_data()
+    home_page = read(ROOT / 'index.html')
+    head_snippet = read(BUILD / 'head.html').rstrip('\n')
+    keep = lambda k: k.startswith(('ui.', 'nav.')) or k in ('legal', 'theme', 'theme.title')
+    ui_dict = {lang: {k: v for k, v in home_dict[lang].items() if keep(k)} for lang in ('en', 'fr')}
+    for lang in ('en', 'fr'):
+        pages = [('index', docs_index(data, lang, home_page, head_snippet, ui_dict))]
+        for p in data['pages']:
+            c = p[lang]
+            assert len(c['title']) <= 53 and len(c['description']) <= 160, (p['slug'], lang, len(c['title']), len(c['description']))
+            pages.append((p['slug'], doc_page(p, data, lang, home_page, head_snippet, ui_dict)))
+        for slug, page in pages:
+            if lang == 'fr':
+                page = localize(page, ui_dict['fr'])
+            path = doc_url(slug, lang).lstrip('/')
+            write(ROOT / (path + 'index.html' if path.endswith('/') else path), page)
+    return ['index'] + [p['slug'] for p in data['pages']]
+
+# ---------------------------------------------------------------------------
 #  Sitemap et images d'aperçu
 # ---------------------------------------------------------------------------
-def build_sitemap(projects: list, guides: list) -> None:
+def build_sitemap(projects: list, guides: list, docs: list) -> None:
     paths = (['/', '/about.html', '/kleaner/'] + [f'/projects/{p["slug"]}.html' for p in projects]
-             + [guide_url(g['slug'], 'en') for g in guides])
+             + [guide_url(g['slug'], 'en') for g in guides] + [doc_url(d, 'en') for d in docs])
     urls = []
     for en in paths:
         alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{u}" />'
@@ -714,7 +949,8 @@ def served_pages() -> list:
             ROOT / 'about.html', ROOT / 'fr' / 'about.html',
             ROOT / 'kleaner' / 'index.html', ROOT / 'fr' / 'kleaner' / 'index.html', ROOT / 'kleaner' / 'privacy' / 'index.html',
             *sorted((ROOT / 'projects').glob('*.html')), *sorted((ROOT / 'fr' / 'projects').glob('*.html')),
-            *sorted((ROOT / 'guides').glob('*.html')), *sorted((ROOT / 'fr' / 'guides').glob('*.html'))]
+            *sorted((ROOT / 'guides').glob('*.html')), *sorted((ROOT / 'fr' / 'guides').glob('*.html')),
+            *sorted((ROOT / 'kleaner' / 'docs').glob('*.html')), *sorted((ROOT / 'fr' / 'kleaner' / 'docs').glob('*.html'))]
 
 
 def lf(b: bytes) -> bytes:
@@ -785,7 +1021,8 @@ if __name__ == '__main__':
     print('À propos'); build_about(home_dict)
     print('Installation de Kleaner'); build_install(home_dict)
     print('Guides'); guides = build_guides(home_dict)
-    print('Sitemap'); build_sitemap(projects, guides)
+    print('Documentation Kleaner'); docs = build_docs(home_dict)
+    print('Sitemap'); build_sitemap(projects, guides, docs)
     print('Cache et CSP'); version_assets(); csp_script_hashes()
     if '--og' in sys.argv:
         print('Images d\'aperçu'); build_og(projects)

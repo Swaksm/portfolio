@@ -1,0 +1,274 @@
+{
+ "en": {
+  "nav": "Writing a rule",
+  "title": "Write a Kleaner verdict rule (knowledge.json)",
+  "description": "Reference of the knowledge.json rule format: match paths, wildcards, verdicts, texts, sources, precedence, and how to test a new rule.",
+  "h1": "Writing a rule",
+  "lead": "Verdicts come from hand-written rules in `src-tauri/knowledge.json` (125 today). A rule explains; it never deletes anything.",
+  "sections": [
+   {
+    "h": "Without writing code",
+    "blocks": [
+     {
+      "p": "In Kleaner, click the verdict of an unknown item, then **Propose a rule**: a GitHub form (`rule-proposal.yml`) opens pre-filled with the path, without your user name. Complete it and send it if you want."
+     }
+    ]
+   },
+   {
+    "h": "Format",
+    "blocks": [
+     {
+      "code": "{\n  \"id\": \"example-cache\",\n  \"match\": [\"%LOCALAPPDATA%\\\\Vendor\\\\App\\\\Cache\"],\n  \"verdict\": \"safe\",\n  \"what\":        { \"en\": \"Cache of Example.\", \"fr\": \"Cache d’Example.\" },\n  \"consequence\": { \"en\": \"Rebuilt automatically; the first launch is a little slower.\", \"fr\": \"Recréé automatiquement ; le premier lancement est un peu plus lent.\" },\n  \"howto\":       { \"en\": \"Delete it with Example closed.\", \"fr\": \"Supprime-le, Example fermé.\" },\n  \"source\": \"https://example.com/docs/cache\"\n}",
+      "lang": "json"
+     },
+     {
+      "table": [
+       [
+        "Field",
+        "Required",
+        "Description"
+       ],
+       [
+        "`id`",
+        "yes",
+        "Unique identifier, kebab-case."
+       ],
+       [
+        "`match`",
+        "yes",
+        "List of paths. They start with `%LOCALAPPDATA%`, `%APPDATA%`, `%USERPROFILE%`, `%ProgramFiles%`…, or `**\\` or `?:\\`. A rule applies to the folder and everything inside."
+       ],
+       [
+        "`verdict`",
+        "yes",
+        "`safe`, `cleanup`, `uninstall`, `breaks`, `personal` or `system`."
+       ],
+       [
+        "`what` / `consequence` / `howto`",
+        "yes",
+        "Texts `{ \"en\": …, \"fr\": … }`. English is enough; `{1}` is replaced by what the first `*` matched."
+       ],
+       [
+        "`source`",
+        "new rules",
+        "Official page (vendor, Microsoft) that confirms the rule. Shown as text, never opened by Kleaner."
+       ],
+       [
+        "`generic`",
+        "no",
+        "`true` for a rule that applies anywhere (for example `**\\node_modules`); precise rules win."
+       ],
+       [
+        "`whole`",
+        "no",
+        "`true` if the folder can only be deleted as a whole (`node_modules`, `.venv`)."
+       ],
+       [
+        "`cleaner`",
+        "no",
+        "For `cleanup`: the id of the item in `cleaners.json` that cleans it."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Wildcards",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Wildcard",
+        "Matches"
+       ],
+       [
+        "`*`",
+        "One folder level"
+       ],
+       [
+        "`**`",
+        "Any depth"
+       ],
+       [
+        "`?`",
+        "One character (`?:\\` = any drive)"
+       ]
+      ]
+     },
+     {
+      "p": "In JSON, every `\\` is written `\\\\`."
+     }
+    ]
+   },
+   {
+    "h": "Precedence",
+    "blocks": [
+     {
+      "ol": [
+       "Precise rules",
+       "Kleaner's cleanup catalog",
+       "The installed program that owns the folder",
+       "Generic rules (`\"generic\": true`)",
+       "**Unknown**"
+      ]
+     },
+     {
+      "p": "Without an official `source`, a new rule is not accepted and the item stays unknown: Kleaner never guesses."
+     }
+    ]
+   },
+   {
+    "h": "Test a rule",
+    "blocks": [
+     {
+      "code": "cargo test --manifest-path src-tauri/Cargo.toml knowledge",
+      "lang": "powershell"
+     },
+     {
+      "p": "The tests reject control characters, rules without text and unknown cleaners. `common_paths_keep_their_verdict` pins the verdict of about 130 common folders: if your rule changes one, the test fails and names it."
+     },
+     {
+      "note": "Write paths with the Edit tool or a file, not with `node -e` or a shell heredoc: `\\n`, `\\r` or `\\v` in Windows paths turn into control characters.",
+      "kind": "warn"
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Écrire une règle",
+  "title": "Écrire une règle de verdict (knowledge.json)",
+  "description": "Référence du format des règles de knowledge.json : chemins, jokers, verdicts, textes, sources, priorité, et comment tester une nouvelle règle.",
+  "h1": "Écrire une règle",
+  "lead": "Les verdicts viennent de règles écrites à la main dans `src-tauri/knowledge.json` (125 aujourd'hui). Une règle explique ; elle ne supprime jamais rien.",
+  "sections": [
+   {
+    "h": "Sans écrire de code",
+    "blocks": [
+     {
+      "p": "Dans Kleaner, cliquez sur le verdict d'un élément inconnu, puis **Proposer une règle** : un formulaire GitHub (`rule-proposal.yml`) s'ouvre, pré-rempli avec le chemin, sans votre nom d'utilisateur. Complétez-le et envoyez-le si vous le souhaitez."
+     }
+    ]
+   },
+   {
+    "h": "Format",
+    "blocks": [
+     {
+      "code": "{\n  \"id\": \"example-cache\",\n  \"match\": [\"%LOCALAPPDATA%\\\\Vendor\\\\App\\\\Cache\"],\n  \"verdict\": \"safe\",\n  \"what\":        { \"en\": \"Cache of Example.\", \"fr\": \"Cache d’Example.\" },\n  \"consequence\": { \"en\": \"Rebuilt automatically; the first launch is a little slower.\", \"fr\": \"Recréé automatiquement ; le premier lancement est un peu plus lent.\" },\n  \"howto\":       { \"en\": \"Delete it with Example closed.\", \"fr\": \"Supprime-le, Example fermé.\" },\n  \"source\": \"https://example.com/docs/cache\"\n}",
+      "lang": "json"
+     },
+     {
+      "table": [
+       [
+        "Champ",
+        "Obligatoire",
+        "Description"
+       ],
+       [
+        "`id`",
+        "oui",
+        "Identifiant unique, en kebab-case."
+       ],
+       [
+        "`match`",
+        "oui",
+        "Liste de chemins. Ils commencent par `%LOCALAPPDATA%`, `%APPDATA%`, `%USERPROFILE%`, `%ProgramFiles%`…, ou `**\\` ou `?:\\`. Une règle s'applique au dossier et à tout son contenu."
+       ],
+       [
+        "`verdict`",
+        "oui",
+        "`safe`, `cleanup`, `uninstall`, `breaks`, `personal` ou `system`."
+       ],
+       [
+        "`what` / `consequence` / `howto`",
+        "oui",
+        "Textes `{ \"en\": …, \"fr\": … }`. L'anglais suffit ; `{1}` est remplacé par ce qu'a trouvé le premier `*`."
+       ],
+       [
+        "`source`",
+        "nouvelles règles",
+        "Page officielle (éditeur, Microsoft) qui confirme la règle. Affichée en texte, jamais ouverte par Kleaner."
+       ],
+       [
+        "`generic`",
+        "non",
+        "`true` pour une règle valable partout (par exemple `**\\node_modules`) ; les règles précises gagnent."
+       ],
+       [
+        "`whole`",
+        "non",
+        "`true` si le dossier ne se supprime qu'en entier (`node_modules`, `.venv`)."
+       ],
+       [
+        "`cleaner`",
+        "non",
+        "Pour `cleanup` : l'id de l'élément de `cleaners.json` qui le nettoie."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Jokers",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Joker",
+        "Correspond à"
+       ],
+       [
+        "`*`",
+        "Un niveau de dossier"
+       ],
+       [
+        "`**`",
+        "N'importe quelle profondeur"
+       ],
+       [
+        "`?`",
+        "Un caractère (`?:\\` = n'importe quel disque)"
+       ]
+      ]
+     },
+     {
+      "p": "En JSON, chaque `\\` s'écrit `\\\\`."
+     }
+    ]
+   },
+   {
+    "h": "Priorité",
+    "blocks": [
+     {
+      "ol": [
+       "Règles précises",
+       "Catalogue de nettoyage de Kleaner",
+       "Programme installé propriétaire du dossier",
+       "Règles générales (`\"generic\": true`)",
+       "**Inconnu**"
+      ]
+     },
+     {
+      "p": "Sans `source` officielle, une nouvelle règle n'est pas acceptée et l'élément reste inconnu : Kleaner ne devine jamais."
+     }
+    ]
+   },
+   {
+    "h": "Tester une règle",
+    "blocks": [
+     {
+      "code": "cargo test --manifest-path src-tauri/Cargo.toml knowledge",
+      "lang": "powershell"
+     },
+     {
+      "p": "Les tests refusent les caractères de contrôle, les règles sans texte et les nettoyages inconnus. `common_paths_keep_their_verdict` fige le verdict d'environ 130 dossiers courants : si votre règle en change un, le test échoue et le nomme."
+     },
+     {
+      "note": "Écrivez les chemins avec un éditeur ou dans un fichier, pas avec `node -e` ou un heredoc du shell : `\\n`, `\\r` ou `\\v` dans un chemin Windows deviennent des caractères de contrôle.",
+      "kind": "warn"
+     }
+    ]
+   }
+  ]
+ }
+}

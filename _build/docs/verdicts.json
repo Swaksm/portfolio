@@ -1,0 +1,206 @@
+{
+ "en": {
+  "nav": "Verdicts",
+  "title": "Kleaner verdicts: what can I delete?",
+  "description": "The seven Kleaner verdicts explained: safe, clean with its tool, uninstall, breaks something, your files, system and unknown.",
+  "h1": "Understand the verdicts",
+  "lead": "Every large file and folder gets a verdict, with what it is, what happens if you delete it and how to free the space properly.",
+  "sections": [
+   {
+    "h": "The seven verdicts",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Verdict",
+        "Meaning",
+        "What to do"
+       ],
+       [
+        "Safe to delete",
+        "Regenerated cache, temporary files, logs.",
+        "Delete it, or let Cleanup do it."
+       ],
+       [
+        "Clean with its tool",
+        "Kleaner knows a proper way to clean it (hibernation, Windows Update, Docker…).",
+        "Use the matching item in Cleanup."
+       ],
+       [
+        "Uninstall to free",
+        "Belongs to a program: deleting the folder would break it.",
+        "Uninstall the program from Programs."
+       ],
+       [
+        "Breaks something",
+        "Deleting it by hand breaks an app or Windows.",
+        "Leave it, or follow the “How to free the space” advice."
+       ],
+       [
+        "Your files",
+        "Personal files: only you can judge.",
+        "Sort them yourself; they only ever go to the Recycle Bin."
+       ],
+       [
+        "System — don’t touch",
+        "Managed by Windows (pagefile.sys, WinSxS…).",
+        "Leave it."
+       ],
+       [
+        "Unknown",
+        "No rule matches: Kleaner never guesses.",
+        "Look it up, or propose a rule."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "The verdict card",
+    "blocks": [
+     {
+      "p": "Click a verdict to open its card:"
+     },
+     {
+      "ul": [
+       "**What it is**: the program or Windows feature behind the item.",
+       "**If you delete it**: the real consequence (rebuilt at next launch, logged out, app broken…).",
+       "**How to free the space**: the proper way, often a Windows setting or a Kleaner cleanup.",
+       "**Source**: where the answer comes from — the knowledge base, the cleanup catalog, the Programs list, and for many rules an official vendor or Microsoft page."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Where verdicts come from",
+    "blocks": [
+     {
+      "p": "Verdicts come from **125 hand-written rules**, published in `knowledge.json`. Kleaner looks for an answer in this order:"
+     },
+     {
+      "ol": [
+       "a precise rule for this path;",
+       "Kleaner's cleanup catalog;",
+       "the installed program that owns the folder;",
+       "a generic rule (for example any `node_modules`);",
+       "otherwise: **Unknown**."
+      ]
+     },
+     {
+      "p": "There is no AI and no guessing: the same path always gets the same verdict. Format and details: [Writing a rule](doc:rules)."
+     }
+    ]
+   },
+   {
+    "h": "Propose a rule",
+    "blocks": [
+     {
+      "p": "Kleaner says **Unknown** for something you recognize? Click the verdict, then **Propose a rule**: a GitHub form opens in your browser, pre-filled with the path and without your user name. You read it and decide whether to send it — Kleaner itself sends nothing."
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Verdicts",
+  "title": "Verdicts de Kleaner : que puis-je supprimer ?",
+  "description": "Les sept verdicts de Kleaner expliqués : supprimable, à nettoyer avec son outil, à désinstaller, casse quelque chose, vos fichiers, système, inconnu.",
+  "h1": "Comprendre les verdicts",
+  "lead": "Chaque gros fichier et dossier reçoit un verdict, avec ce que c'est, ce qui se passe si on le supprime et comment libérer la place proprement.",
+  "sections": [
+   {
+    "h": "Les sept verdicts",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Verdict",
+        "Signification",
+        "Que faire"
+       ],
+       [
+        "Supprimable",
+        "Cache régénéré, fichiers temporaires, journaux.",
+        "Le supprimer, ou laisser le Nettoyage s'en charger."
+       ],
+       [
+        "À nettoyer avec son outil",
+        "Kleaner connaît la bonne façon de le nettoyer (hibernation, Windows Update, Docker…).",
+        "Utiliser l'élément correspondant du Nettoyage."
+       ],
+       [
+        "À désinstaller",
+        "Appartient à un programme : supprimer le dossier le casserait.",
+        "Désinstaller le programme depuis Programmes."
+       ],
+       [
+        "Casse quelque chose",
+        "Le supprimer à la main casse une appli ou Windows.",
+        "Le laisser, ou suivre le conseil « Pour libérer la place »."
+       ],
+       [
+        "Tes fichiers",
+        "Fichiers personnels : vous seul pouvez juger.",
+        "Les trier vous-même ; ils ne vont qu'à la Corbeille."
+       ],
+       [
+        "Système — ne pas toucher",
+        "Géré par Windows (pagefile.sys, WinSxS…).",
+        "Le laisser."
+       ],
+       [
+        "Inconnu",
+        "Aucune règle ne correspond : Kleaner ne devine jamais.",
+        "Se renseigner, ou proposer une règle."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "La fiche du verdict",
+    "blocks": [
+     {
+      "p": "Cliquez sur un verdict pour ouvrir sa fiche :"
+     },
+     {
+      "ul": [
+       "**Ce que c'est** : le programme ou la fonction de Windows derrière l'élément.",
+       "**Si tu le supprimes** : la vraie conséquence (recréé au prochain lancement, déconnexion, appli cassée…).",
+       "**Pour libérer la place** : la bonne méthode, souvent un réglage de Windows ou un nettoyage de Kleaner.",
+       "**Source** : d'où vient la réponse — base de connaissances, catalogue de nettoyage, liste des Programmes, et pour beaucoup de règles une page officielle de l'éditeur ou de Microsoft."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "D'où viennent les verdicts",
+    "blocks": [
+     {
+      "p": "Les verdicts viennent de **125 règles écrites à la main**, publiées dans `knowledge.json`. Kleaner cherche une réponse dans cet ordre :"
+     },
+     {
+      "ol": [
+       "une règle précise pour ce chemin ;",
+       "le catalogue de nettoyage de Kleaner ;",
+       "le programme installé à qui appartient le dossier ;",
+       "une règle générale (par exemple n'importe quel `node_modules`) ;",
+       "sinon : **Inconnu**."
+      ]
+     },
+     {
+      "p": "Pas d'IA ni de devinette : un même chemin reçoit toujours le même verdict. Format et détails : [Écrire une règle](doc:rules)."
+     }
+    ]
+   },
+   {
+    "h": "Proposer une règle",
+    "blocks": [
+     {
+      "p": "Kleaner affiche **Inconnu** pour quelque chose que vous connaissez ? Cliquez sur le verdict, puis **Proposer une règle** : un formulaire GitHub s'ouvre dans votre navigateur, pré-rempli avec le chemin et sans votre nom d'utilisateur. Vous le relisez et décidez de l'envoyer ou non — Kleaner lui-même n'envoie rien."
+     }
+    ]
+   }
+  ]
+ }
+}

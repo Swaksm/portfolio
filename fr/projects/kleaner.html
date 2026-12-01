@@ -153,7 +153,7 @@
     })();
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=7d3578a8ef" />
-  <link rel="stylesheet" href="/assets/project.css?v=5af0ec317b" />
+  <link rel="stylesheet" href="/assets/project.css?v=994a05c530" />
 
   <script type="application/ld+json">
 {
@@ -180,7 +180,7 @@
   }
 }
   </script>
-  <script defer src="/assets/site.js?v=5e5a43a068"></script>
+  <script defer src="/assets/site.js?v=dad5c7e0ce"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="50c62680-6fe2-4654-82fd-813896edce5e" data-domains="swaks.org"></script>
 </head>
 <body class="page">
@@ -211,19 +211,20 @@
     <div class="meta" style="--i:1"><span class="chip">Rust</span><span class="chip">Tauri</span><span class="chip">Windows 10 / 11</span><span class="chip">MIT</span><span class="gh-stats" data-gh="Swaksm/Kleaner" data-gh-releases></span></div>
     <div class="actions" style="--i:2">
       <a class="btn primary" href="/fr/kleaner/" data-umami-event="visit" data-umami-event-project="kleaner">Le tester →</a>
+      <a class="btn" href="/fr/kleaner/docs/" data-umami-event="visit" data-umami-event-project="kleaner">Documentation →</a>
       <a class="btn" href="https://github.com/Swaksm/Kleaner" data-umami-event="github" data-umami-event-project="kleaner" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
     <figure class="shot" style="--i:3"><img src="/img/projects/kleaner-cleanup.webp" srcset="/img/projects/kleaner-cleanup-640.webp 640w, /img/projects/kleaner-cleanup.webp 1280w" sizes="(max-width: 600px) calc(100vw - 2.4rem), (max-width: 760px) calc(100vw - 3.2rem), 709px" alt="Kleaner — espace récupérable par type, rien n&#x27;est coché d&#x27;avance" width="1280" height="800" data-tilt /></figure>
     <section style="--i:5">
       <h2>Pourquoi</h2>
       <p>La plupart des nettoyeurs suppriment à l'aveugle, ou affichent une liste de tailles sans dire ce qui est sûr. Kleaner explique d'abord : chaque gros fichier et dossier reçoit un verdict — sûr, à nettoyer avec son outil, à désinstaller, casse quelque chose, vos fichiers, système ou inconnu — avec ce que c'est, ce qui se passe si on le supprime et comment libérer la place proprement.</p>
-      <p>Les verdicts viennent de 108 règles écrites à la main. Sans règle, le verdict est « inconnu » : Kleaner ne devine jamais.</p>
+      <p>Les verdicts viennent de 125 règles écrites à la main. Sans règle, le verdict est « inconnu » : Kleaner ne devine jamais.</p>
     </section>
     <section style="--i:6">
       <h2>Ce qu'il fait</h2>
       <ul>
         <li>Analyse les disques choisis : espace libre, plus gros fichiers et dossiers, répartition par type, carte du disque. En mode administrateur sur NTFS, il lit directement la table des fichiers — environ 4 à 10 fois plus vite (2 s au lieu de 8 à 21 s sur un disque de 420 Go).</li>
-        <li>Nettoyage : 45 éléments intégrés et environ 1 100 issus du catalogue communautaire, chacun expliquant ce qu'il supprime et ce qui change pour vous.</li>
+        <li>Nettoyage : 46 éléments intégrés et environ 1 100 issus du catalogue communautaire, chacun expliquant ce qu'il supprime et ce qui change pour vous.</li>
         <li>Connaît les machines de dev, de jeu et d'IA : vieux dossiers node_modules, .venv ou target (avec la commande qui les recrée), disques Docker et WSL, modèles Ollama, LM Studio et Hugging Face, lanceurs de jeux.</li>
         <li>Programmes : taille réelle sur le disque, date du dernier lancement, restes de programmes désinstallés. Démarrage et durée des derniers boots, doublons, visionneuse de photos et vidéos.</li>
         <li>Un bilan santé &amp; sécurité en lecture seule, et un rapport IA hors ligne — un résumé Markdown à coller dans l'IA de votre choix. 8 langues, thèmes clair et sombre.</li>
@@ -235,12 +236,12 @@
         <li>Vos fichiers vont uniquement à la Corbeille, et le journal peut les restaurer.</li>
         <li>La suppression définitive est limitée à une liste publique de caches, vérifiée en Rust et couverte par des tests.</li>
         <li>Rien n'est coché d'avance, et « Voir la liste exacte » montre chaque fichier avant toute suppression.</li>
-        <li>Pas de réseau, pas de télémétrie, pas de compte. Il ne touche jamais aux mots de passe, cookies, sessions ou historique — et ne « nettoie » jamais le registre.</li>
+        <li>Pas de télémétrie, pas de compte, pas de réseau hormis une vérification de mise à jour facultative (désactivée par défaut). Il ne touche jamais aux mots de passe, cookies, sessions ou historique — et ne « nettoie » jamais le registre.</li>
       </ul>
     </section>
     <section style="--i:8">
       <h2>Sous le capot</h2>
-      <p>Un cœur en Rust avec une interface Tauri, et une base de connaissances en JSON (règles, nettoyeurs et catalogue communautaire filtré). Distribué en exe portable compilé par GitHub Actions, avec une empreinte SHA-256 pour vérifier le téléchargement — aussi installable avec Scoop.</p>
+      <p>Un cœur en Rust avec une interface Tauri, et une base de connaissances en JSON (règles, nettoyeurs et catalogue communautaire filtré). Distribué en installateur ou en exe portable, compilés par GitHub Actions avec une empreinte SHA-256 pour vérifier le téléchargement — aussi installable avec Scoop.</p>
     </section>
     <div class="gallery" style="--i:4">
       <img src="/img/kleaner.webp" srcset="/img/kleaner-640.webp 640w, /img/kleaner.webp 1280w" sizes="(max-width: 600px) calc(100vw - 2.4rem), (max-width: 760px) calc(50vw - 2.1rem), 346px" alt="Kleaner — les plus gros fichiers, chacun avec son verdict" width="1280" height="800" loading="lazy" decoding="async" data-tilt />

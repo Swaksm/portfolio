@@ -1,0 +1,176 @@
+{
+ "en": {
+  "nav": "Other tools",
+  "title": "Kleaner tools: programs, startup, health…",
+  "description": "Kleaner tools beyond cleanup: programs and leftovers, duplicates, photos, startup, health & security, cloud, updates, tips, AI report.",
+  "h1": "Other tools",
+  "lead": "Beyond the scan and the cleanup, Kleaner helps in the places only you can judge — always with a safety net.",
+  "sections": [
+   {
+    "h": "Programs",
+    "blocks": [
+     {
+      "ul": [
+       "Uninstall with the program's official uninstaller; see its real size on disk and its last launch date (full scan).",
+       "**Leftovers** of uninstalled programs (AppData, Programs…): probable, not certain, so they go to the Recycle Bin.",
+       "**Ghost entries**: programs listed by Windows but no longer there. Removing one saves it to a `.reg` file first; Restore puts it back.",
+       "**Preinstalled apps** (Candy Crush, News, Xbox…): removed from a closed list, for your account only, reinstallable from the Store. The Store, Edge, Photos, Calculator, Terminal and drivers are never offered."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Duplicates, photos & videos",
+    "blocks": [
+     {
+      "p": "**Duplicates** compares size, then a sample, then the full content (BLAKE3) of your personal files. It always keeps at least one copy and never offers `.dll`, `.exe` or databases. **Photos & videos** lists your media with a built-in viewer. Everything you remove goes to the Recycle Bin."
+     }
+    ]
+   },
+   {
+    "h": "Move to another drive",
+    "blocks": [
+     {
+      "p": "A large personal folder (Desktop, Documents, Downloads, Pictures, Music, Videos) can be moved to another drive, into `<drive>:\\Kleaner moved\\`. The copy is read back and compared before the original is removed, and the Log can move it back."
+     }
+    ]
+   },
+   {
+    "h": "Startup",
+    "blocks": [
+     {
+      "p": "What starts with Windows (Run keys, startup folders, scheduled tasks; services read-only) and how long the last boots took. Turning an item off deletes nothing and can be undone."
+     }
+    ]
+   },
+   {
+    "h": "Health & security",
+    "blocks": [
+     {
+      "p": "A read-only check-up: drives, battery, crashes, pending restart, antivirus, firewall, Secure Boot, BitLocker… Each alert opens the Windows screen that fixes it. Kleaner is **not** an antivirus."
+     }
+    ]
+   },
+   {
+    "h": "More tools",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Tool",
+        "What it does"
+       ],
+       [
+        "Tips",
+        "Simple rules, no AI: installers downloaded more than 30 days ago, archives already extracted, Steam games not played for 6 months."
+       ],
+       [
+        "Broken shortcuts",
+        "Desktop, Start menu and taskbar shortcuts whose target no longer exists (to the Recycle Bin)."
+       ],
+       [
+        "Cloud",
+        "OneDrive and Dropbox: keep large files online only, to free local space."
+       ],
+       [
+        "Updates & drivers",
+        "Windows Update and winget, only when you click."
+       ],
+       [
+        "AI report",
+        "An offline Markdown summary of your disk that you paste into the AI of your choice. Kleaner sends nothing."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Autres outils",
+  "title": "Outils de Kleaner : programmes, démarrage, santé…",
+  "description": "Les outils de Kleaner au-delà du nettoyage : programmes et restes, doublons, photos, démarrage, santé et sécurité, cloud, mises à jour, rapport IA.",
+  "h1": "Autres outils",
+  "lead": "Au-delà de l'analyse et du nettoyage, Kleaner aide là où vous seul pouvez juger — toujours avec un filet de sécurité.",
+  "sections": [
+   {
+    "h": "Programmes",
+    "blocks": [
+     {
+      "ul": [
+       "Désinstaller avec le désinstalleur officiel du programme ; voir sa vraie taille sur le disque et la date de son dernier lancement (analyse complète).",
+       "**Restes** de programmes désinstallés (AppData, Programs…) : probables, pas certains, donc envoyés à la Corbeille.",
+       "**Entrées fantômes** : programmes listés par Windows mais disparus. Avant de retirer une entrée, Kleaner l'enregistre dans un fichier `.reg` ; Restaurer la remet.",
+       "**Applis préinstallées** (Candy Crush, Actualités, Xbox…) : retirées depuis une liste fermée, pour votre compte seulement, réinstallables depuis le Store. Le Store, Edge, Photos, Calculatrice, Terminal et les pilotes ne sont jamais proposés."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Doublons, photos et vidéos",
+    "blocks": [
+     {
+      "p": "**Doublons** compare la taille, puis un échantillon, puis le contenu complet (BLAKE3) de vos fichiers personnels. Il garde toujours au moins une copie et ne propose jamais de `.dll`, `.exe` ni de bases de données. **Photos & vidéos** liste vos médias avec une visionneuse intégrée. Tout ce que vous retirez va à la Corbeille."
+     }
+    ]
+   },
+   {
+    "h": "Déplacer vers un autre disque",
+    "blocks": [
+     {
+      "p": "Un gros dossier personnel (Bureau, Documents, Téléchargements, Images, Musique, Vidéos) peut être déplacé vers un autre disque, dans `<disque>:\\Kleaner moved\\`. La copie est relue et comparée avant de retirer l'original, et le Journal peut le remettre en place."
+     }
+    ]
+   },
+   {
+    "h": "Démarrage",
+    "blocks": [
+     {
+      "p": "Ce qui démarre avec Windows (clés Run, dossiers de démarrage, tâches planifiées ; services en lecture seule) et la durée des derniers démarrages. Désactiver un élément ne supprime rien et s'annule."
+     }
+    ]
+   },
+   {
+    "h": "Santé et sécurité",
+    "blocks": [
+     {
+      "p": "Un bilan en lecture seule : disques, batterie, plantages, redémarrage en attente, antivirus, pare-feu, Secure Boot, BitLocker… Chaque alerte ouvre l'écran de Windows qui la corrige. Kleaner n'est **pas** un antivirus."
+     }
+    ]
+   },
+   {
+    "h": "Plus d'outils",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Outil",
+        "Ce qu'il fait"
+       ],
+       [
+        "Conseils",
+        "Règles simples, sans IA : installeurs téléchargés il y a plus de 30 jours, archives déjà extraites, jeux Steam pas lancés depuis 6 mois."
+       ],
+       [
+        "Raccourcis cassés",
+        "Raccourcis du Bureau, du menu Démarrer et de la barre des tâches dont la cible n'existe plus (vers la Corbeille)."
+       ],
+       [
+        "Cloud",
+        "OneDrive et Dropbox : garder les gros fichiers en ligne seulement, pour libérer de la place."
+       ],
+       [
+        "Mises à jour et pilotes",
+        "Windows Update et winget, seulement sur clic."
+       ],
+       [
+        "Rapport IA",
+        "Un résumé Markdown hors ligne de votre disque, à coller dans l'IA de votre choix. Kleaner n'envoie rien."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

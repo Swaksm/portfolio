@@ -1,0 +1,192 @@
+{
+ "en": {
+  "nav": "Release",
+  "title": "Release a new Kleaner version",
+  "description": "Kleaner release process: changelog, version numbers, tag, GitHub Actions build, release notes, Scoop, winget and Microsoft Store.",
+  "h1": "Release a version",
+  "lead": "Every release file is built by GitHub Actions from a tag: nothing is built or uploaded by hand.",
+  "sections": [
+   {
+    "h": "1. Prepare",
+    "blocks": [
+     {
+      "ul": [
+       "CI green on `main`.",
+       "`CHANGELOG.md`: the “Unreleased” section becomes `## [X.Y.Z] - <date>`, with a new empty “Unreleased” above. Long notes go to `docs/release-notes/vX.Y.Z.md`.",
+       "For a stable version, set the version in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `package.json`. A pre-release (`-rcN`) keeps the last stable version there: the real one comes from the tag."
+      ]
+     },
+     {
+      "note": "Test a pre-release on Windows 10 and 11 virtual machines with `docs/release-checklist.md` before the stable tag.",
+      "kind": "tip"
+     }
+    ]
+   },
+   {
+    "h": "2. Tag",
+    "blocks": [
+     {
+      "code": "git tag -a v{{version}} -m \"v{{version}}\"\ngit push origin v{{version}}",
+      "lang": "bash",
+      "ph": {
+       "version": "version to publish, without `v`, e.g. `1.4.0` (or `1.4.0-rc1` for a pre-release)"
+      }
+     },
+     {
+      "p": "`release.yml` then builds the portable exe and the NSIS installer `kleaner-setup.exe`, writes their SHA-256 files and publishes the release (marked pre-release if the tag contains `-`). It signs the files when a SignPath token is configured."
+     }
+    ]
+   },
+   {
+    "h": "3. Release notes",
+    "blocks": [
+     {
+      "code": "gh release edit v{{version}} --notes-file docs/release-notes/v{{version}}.md",
+      "lang": "bash",
+      "ph": {
+       "version": "version to publish, without `v`, e.g. `1.4.0` (or `1.4.0-rc1` for a pre-release)"
+      }
+     }
+    ]
+   },
+   {
+    "h": "4. Scoop",
+    "blocks": [
+     {
+      "p": "Update `bucket/kleaner.json`: version, URL and hash (content of `kleaner.exe.sha256`). For stable versions, Scoop's `checkver` can do it thanks to the `autoupdate` block."
+     }
+    ]
+   },
+   {
+    "h": "5. winget",
+    "blocks": [
+     {
+      "code": "node packaging/winget/make-manifests.mjs {{version}}\nwinget validate --manifest packaging/winget/manifests/s/Swaks/Kleaner/{{version}}\nwingetcreate submit packaging/winget/manifests/s/Swaks/Kleaner/{{version}}",
+      "lang": "powershell",
+      "ph": {
+       "version": "version to publish, without `v`, e.g. `1.4.0` (or `1.4.0-rc1` for a pre-release)"
+      }
+     },
+     {
+      "p": "The manifest offers the installer (default) and the portable exe. Kleaner is not in winget yet: the first pull request is waiting for Microsoft's review."
+     }
+    ]
+   },
+   {
+    "h": "6. Microsoft Store",
+    "blocks": [
+     {
+      "code": "npm run msix",
+      "lang": "powershell"
+     },
+     {
+      "p": "Builds `src-tauri\\target\\msix\\Kleaner_<version>.0_x64.msix` from the release exe (same binary everywhere), to upload in Partner Center. Details in `docs/distribution.md`."
+     }
+    ]
+   },
+   {
+    "h": "7. Website",
+    "blocks": [
+     {
+      "p": "Nothing to do: the [download page](/kleaner/) reads the latest release from the GitHub API and follows each new version without a rebuild."
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Publier une version",
+  "title": "Publier une nouvelle version de Kleaner",
+  "description": "Processus de release de Kleaner : changelog, numéros de version, tag, build GitHub Actions, notes, Scoop, winget et Microsoft Store.",
+  "h1": "Publier une version",
+  "lead": "Chaque fichier de release est compilé par GitHub Actions depuis un tag : rien n'est compilé ni déposé à la main.",
+  "sections": [
+   {
+    "h": "1. Préparer",
+    "blocks": [
+     {
+      "ul": [
+       "CI verte sur `main`.",
+       "`CHANGELOG.md` : la section « Unreleased » devient `## [X.Y.Z] - <date>`, avec une nouvelle « Unreleased » vide au-dessus. Les notes longues vont dans `docs/release-notes/vX.Y.Z.md`.",
+       "Pour une version stable, passer la version dans `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` et `package.json`. Une préversion (`-rcN`) y garde la dernière stable : la vraie vient du tag."
+      ]
+     },
+     {
+      "note": "Testez une préversion sur des machines virtuelles Windows 10 et 11 avec `docs/release-checklist.md` avant le tag stable.",
+      "kind": "tip"
+     }
+    ]
+   },
+   {
+    "h": "2. Taguer",
+    "blocks": [
+     {
+      "code": "git tag -a v{{version}} -m \"v{{version}}\"\ngit push origin v{{version}}",
+      "lang": "bash",
+      "ph": {
+       "version": "version à publier, sans `v`, par ex. `1.4.0` (ou `1.4.0-rc1` pour une préversion)"
+      }
+     },
+     {
+      "p": "`release.yml` compile alors l'exe portable et l'installateur NSIS `kleaner-setup.exe`, écrit leurs fichiers SHA-256 et publie la release (marquée préversion si le tag contient `-`). Il signe les fichiers quand un jeton SignPath est configuré."
+     }
+    ]
+   },
+   {
+    "h": "3. Notes de version",
+    "blocks": [
+     {
+      "code": "gh release edit v{{version}} --notes-file docs/release-notes/v{{version}}.md",
+      "lang": "bash",
+      "ph": {
+       "version": "version à publier, sans `v`, par ex. `1.4.0` (ou `1.4.0-rc1` pour une préversion)"
+      }
+     }
+    ]
+   },
+   {
+    "h": "4. Scoop",
+    "blocks": [
+     {
+      "p": "Mettre à jour `bucket/kleaner.json` : version, URL et hash (contenu de `kleaner.exe.sha256`). Pour une version stable, `checkver` de Scoop peut le faire grâce au bloc `autoupdate`."
+     }
+    ]
+   },
+   {
+    "h": "5. winget",
+    "blocks": [
+     {
+      "code": "node packaging/winget/make-manifests.mjs {{version}}\nwinget validate --manifest packaging/winget/manifests/s/Swaks/Kleaner/{{version}}\nwingetcreate submit packaging/winget/manifests/s/Swaks/Kleaner/{{version}}",
+      "lang": "powershell",
+      "ph": {
+       "version": "version à publier, sans `v`, par ex. `1.4.0` (ou `1.4.0-rc1` pour une préversion)"
+      }
+     },
+     {
+      "p": "Le manifeste propose l'installateur (par défaut) et l'exe portable. Kleaner n'est pas encore dans winget : la première pull request attend la relecture de Microsoft."
+     }
+    ]
+   },
+   {
+    "h": "6. Microsoft Store",
+    "blocks": [
+     {
+      "code": "npm run msix",
+      "lang": "powershell"
+     },
+     {
+      "p": "Produit `src-tauri\\target\\msix\\Kleaner_<version>.0_x64.msix` à partir de l'exe de la release (le même binaire partout), à déposer dans Partner Center. Détails dans `docs/distribution.md`."
+     }
+    ]
+   },
+   {
+    "h": "7. Site",
+    "blocks": [
+     {
+      "p": "Rien à faire : la [page de téléchargement](/kleaner/) lit la dernière release depuis l'API GitHub et suit chaque nouvelle version sans rebuild."
+     }
+    ]
+   }
+  ]
+ }
+}

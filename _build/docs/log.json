@@ -1,0 +1,142 @@
+{
+ "en": {
+  "nav": "Log and restore",
+  "title": "Kleaner Log: undo and restore files",
+  "description": "The Kleaner Log records every action that changes your disk. Restore files from the Recycle Bin, undo a move or a ghost-entry removal.",
+  "h1": "Log and restore",
+  "lead": "Every action that changes your disk writes a line in the Log. Most of them can be undone in one click.",
+  "sections": [
+   {
+    "h": "What the Log records",
+    "blocks": [
+     {
+      "p": "Files sent to the Recycle Bin, cleanups, moves, startup changes, removed ghost entries, restore points, uninstalls. The raw file is `%LOCALAPPDATA%\\Kleaner\\journal.log` (one JSON object per line); **Open the log file** shows it."
+     }
+    ]
+   },
+   {
+    "h": "What can be undone",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Action",
+        "Undo"
+       ],
+       [
+        "Files and folders sent to the Recycle Bin",
+        "**Restore** puts them back where they were."
+       ],
+       [
+        "Leftovers of programs",
+        "**Restore**, from the Recycle Bin."
+       ],
+       [
+        "Folder moved to another drive",
+        "**Restore** moves it back."
+       ],
+       [
+        "Ghost entry removed",
+        "**Restore** re-imports its `.reg` backup."
+       ],
+       [
+        "Startup item turned off",
+        "Turn it back on in **Startup**."
+       ],
+       [
+        "Cache cleaned",
+        "Nothing to undo: it rebuilds itself when needed."
+       ],
+       [
+        "Recycle Bin emptied",
+        "Irreversible."
+       ]
+      ]
+     },
+     {
+      "note": "Restore works as long as the files are still in the Recycle Bin. Once Windows or you empty it, they are gone.",
+      "kind": "warn"
+     }
+    ]
+   },
+   {
+    "h": "Interrupted move",
+    "blocks": [
+     {
+      "p": "If the PC turns off during a move, the Log shows it in a box. Kleaner then either puts the original back or finishes the move — it never deletes a file without an identical copy."
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Journal et restauration",
+  "title": "Journal de Kleaner : annuler et restaurer",
+  "description": "Le Journal de Kleaner note chaque action qui modifie le disque. Restaurer depuis la Corbeille, annuler un déplacement ou le retrait d'une entrée fantôme.",
+  "h1": "Journal et restauration",
+  "lead": "Chaque action qui modifie votre disque écrit une ligne dans le Journal. La plupart s'annulent en un clic.",
+  "sections": [
+   {
+    "h": "Ce que note le Journal",
+    "blocks": [
+     {
+      "p": "Fichiers envoyés à la Corbeille, nettoyages, déplacements, changements du démarrage, entrées fantômes retirées, points de restauration, désinstallations. Le fichier brut est `%LOCALAPPDATA%\\Kleaner\\journal.log` (un objet JSON par ligne) ; **Ouvrir le fichier journal** l'affiche."
+     }
+    ]
+   },
+   {
+    "h": "Ce qui s'annule",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Action",
+        "Annulation"
+       ],
+       [
+        "Fichiers et dossiers envoyés à la Corbeille",
+        "**Restaurer** les remet à leur place."
+       ],
+       [
+        "Restes de programmes",
+        "**Restaurer**, depuis la Corbeille."
+       ],
+       [
+        "Dossier déplacé vers un autre disque",
+        "**Restaurer** le remet en place."
+       ],
+       [
+        "Entrée fantôme retirée",
+        "**Restaurer** réimporte sa sauvegarde `.reg`."
+       ],
+       [
+        "Élément de démarrage désactivé",
+        "Le réactiver dans **Démarrage**."
+       ],
+       [
+        "Cache nettoyé",
+        "Rien à annuler : il se recrée quand il le faut."
+       ],
+       [
+        "Corbeille vidée",
+        "Irréversible."
+       ]
+      ]
+     },
+     {
+      "note": "Restaurer fonctionne tant que les fichiers sont encore dans la Corbeille. Une fois vidée, par Windows ou par vous, ils sont perdus.",
+      "kind": "warn"
+     }
+    ]
+   },
+   {
+    "h": "Déplacement interrompu",
+    "blocks": [
+     {
+      "p": "Si le PC s'éteint pendant un déplacement, le Journal le signale dans un encadré. Kleaner remet alors l'original ou termine le déplacement — il ne supprime jamais un fichier sans copie identique."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,276 @@
+{
+ "en": {
+  "nav": "Options and files",
+  "title": "Kleaner command-line options and files",
+  "description": "Kleaner launch options (--minimized), environment variables (KLEANER_NO_MFT), data folders, Log format and the startup task.",
+  "h1": "Options, variables and files",
+  "lead": "Kleaner is a graphical app with no command-line interface for cleaning. A few launch options and variables exist for startup, troubleshooting and development.",
+  "sections": [
+   {
+    "h": "Launch options",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Option",
+        "Effect"
+       ],
+       [
+        "`--minimized`",
+        "Starts hidden, with an icon in the notification area. Used by **Start with Windows**."
+       ],
+       [
+        "`--relaunch`",
+        "Internal: added by Kleaner when it relaunches itself as administrator. Do not use it by hand."
+       ]
+      ]
+     },
+     {
+      "code": "& \"{{exe}}\" --minimized",
+      "lang": "powershell",
+      "ph": {
+       "exe": "path to Kleaner, e.g. `C:\\Program Files\\Kleaner\\kleaner.exe` (installer) or your portable `kleaner.exe`"
+      }
+     }
+    ]
+   },
+   {
+    "h": "Environment variables",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Variable",
+        "When",
+        "Effect"
+       ],
+       [
+        "`KLEANER_NO_MFT`",
+        "Run time",
+        "Any value turns off the fast NTFS scan (MFT): the classic walk is used. Useful to compare results or work around a problem."
+       ],
+       [
+        "`VITE_APP_VERSION`",
+        "Build time",
+        "Real version (tag) of a pre-release, injected by the release workflow."
+       ],
+       [
+        "`KLEANER_PATHS`",
+        "Tests",
+        "File of paths for `knowledge::tests::explain_list`. See [Tests](doc:tests)."
+       ],
+       [
+        "`FFMPEG`",
+        "Development",
+        "Path to ffmpeg for `npm run demo:gif` if it is not in the PATH."
+       ]
+      ]
+     },
+     {
+      "code": "$env:KLEANER_NO_MFT = \"1\"\n& \"{{exe}}\"",
+      "lang": "powershell",
+      "ph": {
+       "exe": "path to Kleaner, e.g. `C:\\Program Files\\Kleaner\\kleaner.exe` (installer) or your portable `kleaner.exe`"
+      }
+     }
+    ]
+   },
+   {
+    "h": "Files and folders",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Path",
+        "Content"
+       ],
+       [
+        "`%LOCALAPPDATA%\\Kleaner\\journal.log`",
+        "The Log: one JSON object per line, one line per action that changed the disk."
+       ],
+       [
+        "`%LOCALAPPDATA%\\Kleaner\\rapports\\cleanup-preview.txt`",
+        "Last “Preview the exact list” (always the same file, overwritten)."
+       ],
+       [
+        "`%LOCALAPPDATA%\\Kleaner\\backups\\ghost-*.reg`",
+        "Backups of removed ghost program entries."
+       ],
+       [
+        "`%LOCALAPPDATA%\\Kleaner\\reminder`",
+        "Date of the last monthly reminder."
+       ],
+       [
+        "`%LOCALAPPDATA%\\com.swaksm.kleaner`",
+        "WebView2 data of the interface (settings, tour)."
+       ],
+       [
+        "`<drive>:\\Kleaner moved\\`",
+        "Folders moved to another drive by Kleaner."
+       ]
+      ]
+     },
+     {
+      "p": "Open the data folder or read the end of the Log from PowerShell:"
+     },
+     {
+      "code": "explorer \"$env:LOCALAPPDATA\\Kleaner\"\nGet-Content \"$env:LOCALAPPDATA\\Kleaner\\journal.log\" -Tail {{lines}}",
+      "lang": "powershell",
+      "ph": {
+       "lines": "number of lines to show, e.g. `20`"
+      }
+     }
+    ]
+   },
+   {
+    "h": "Start with Windows",
+    "blocks": [
+     {
+      "p": "**Start with Windows** creates a scheduled task named `Kleaner`, run at logon with `--minimized`. Changing the setting asks for admin rights. To check it:"
+     },
+     {
+      "code": "schtasks /Query /TN Kleaner /V /FO LIST",
+      "lang": "cmd"
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Options et fichiers",
+  "title": "Options de lancement et fichiers de Kleaner",
+  "description": "Options de lancement de Kleaner (--minimized), variables d'environnement (KLEANER_NO_MFT), dossiers de données, format du Journal et tâche de démarrage.",
+  "h1": "Options, variables et fichiers",
+  "lead": "Kleaner est une appli graphique, sans ligne de commande pour nettoyer. Quelques options et variables existent pour le démarrage, le dépannage et le développement.",
+  "sections": [
+   {
+    "h": "Options de lancement",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Option",
+        "Effet"
+       ],
+       [
+        "`--minimized`",
+        "Démarre caché, avec une icône dans la zone de notification. Utilisée par **Démarrage avec Windows**."
+       ],
+       [
+        "`--relaunch`",
+        "Interne : ajoutée par Kleaner quand il se relance en administrateur. Ne pas l'utiliser à la main."
+       ]
+      ]
+     },
+     {
+      "code": "& \"{{exe}}\" --minimized",
+      "lang": "powershell",
+      "ph": {
+       "exe": "chemin de Kleaner, par ex. `C:\\Program Files\\Kleaner\\kleaner.exe` (installateur) ou votre `kleaner.exe` portable"
+      }
+     }
+    ]
+   },
+   {
+    "h": "Variables d'environnement",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Variable",
+        "Quand",
+        "Effet"
+       ],
+       [
+        "`KLEANER_NO_MFT`",
+        "Exécution",
+        "N'importe quelle valeur coupe l'analyse NTFS rapide (MFT) : le parcours classique est utilisé. Utile pour comparer ou contourner un problème."
+       ],
+       [
+        "`VITE_APP_VERSION`",
+        "Build",
+        "Vraie version (tag) d'une préversion, injectée par le workflow de release."
+       ],
+       [
+        "`KLEANER_PATHS`",
+        "Tests",
+        "Fichier de chemins pour `knowledge::tests::explain_list`. Voir [Tests](doc:tests)."
+       ],
+       [
+        "`FFMPEG`",
+        "Développement",
+        "Chemin de ffmpeg pour `npm run demo:gif` s'il n'est pas dans le PATH."
+       ]
+      ]
+     },
+     {
+      "code": "$env:KLEANER_NO_MFT = \"1\"\n& \"{{exe}}\"",
+      "lang": "powershell",
+      "ph": {
+       "exe": "chemin de Kleaner, par ex. `C:\\Program Files\\Kleaner\\kleaner.exe` (installateur) ou votre `kleaner.exe` portable"
+      }
+     }
+    ]
+   },
+   {
+    "h": "Fichiers et dossiers",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Chemin",
+        "Contenu"
+       ],
+       [
+        "`%LOCALAPPDATA%\\Kleaner\\journal.log`",
+        "Le Journal : un objet JSON par ligne, une ligne par action qui a modifié le disque."
+       ],
+       [
+        "`%LOCALAPPDATA%\\Kleaner\\rapports\\cleanup-preview.txt`",
+        "Dernier « Voir la liste exacte » (toujours le même fichier, écrasé)."
+       ],
+       [
+        "`%LOCALAPPDATA%\\Kleaner\\backups\\ghost-*.reg`",
+        "Sauvegardes des entrées fantômes retirées."
+       ],
+       [
+        "`%LOCALAPPDATA%\\Kleaner\\reminder`",
+        "Date du dernier rappel mensuel."
+       ],
+       [
+        "`%LOCALAPPDATA%\\com.swaksm.kleaner`",
+        "Données WebView2 de l'interface (réglages, visite)."
+       ],
+       [
+        "`<disque>:\\Kleaner moved\\`",
+        "Dossiers déplacés vers un autre disque par Kleaner."
+       ]
+      ]
+     },
+     {
+      "p": "Ouvrir le dossier de données ou lire la fin du Journal depuis PowerShell :"
+     },
+     {
+      "code": "explorer \"$env:LOCALAPPDATA\\Kleaner\"\nGet-Content \"$env:LOCALAPPDATA\\Kleaner\\journal.log\" -Tail {{lignes}}",
+      "lang": "powershell",
+      "ph": {
+       "lignes": "nombre de lignes à afficher, par ex. `20`"
+      }
+     }
+    ]
+   },
+   {
+    "h": "Démarrage avec Windows",
+    "blocks": [
+     {
+      "p": "**Démarrage avec Windows** crée une tâche planifiée nommée `Kleaner`, lancée à l'ouverture de session avec `--minimized`. Changer ce réglage demande les droits admin. Pour la vérifier :"
+     },
+     {
+      "code": "schtasks /Query /TN Kleaner /V /FO LIST",
+      "lang": "cmd"
+     }
+    ]
+   }
+  ]
+ }
+}

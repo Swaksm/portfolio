@@ -1,0 +1,190 @@
+{
+ "en": {
+  "nav": "Troubleshooting",
+  "title": "Kleaner troubleshooting and FAQ",
+  "description": "Fix common Kleaner issues: SmartScreen and antivirus warnings, apps blocking a cleanup, admin scan refused, slow scan, reporting a bug.",
+  "h1": "Troubleshooting and FAQ",
+  "lead": "The usual problems and their fix. Still stuck? Report it from Kleaner or on GitHub.",
+  "sections": [
+   {
+    "h": "Windows blocks the download or the launch",
+    "blocks": [
+     {
+      "p": "“Windows protected your PC” appears because the exe is not code-signed yet: **More info → Run anyway**. Check the SHA-256 hash first if you want to be sure: see [Check the download](doc:install#check-the-download)."
+     }
+    ]
+   },
+   {
+    "h": "My antivirus flags Kleaner",
+    "blocks": [
+     {
+      "p": "Some antivirus tools react to unsigned programs that delete files and can ask for admin rights. The exe is built by GitHub Actions from the public code; compare its hash with the `.sha256` file of the release. You can also report the false positive to your antivirus vendor."
+     }
+    ]
+   },
+   {
+    "h": "An item says “Close first”",
+    "blocks": [
+     {
+      "p": "The app is still running, so its cache is in use: close it (also from the notification area), then run the cleanup again. Files still locked are skipped and counted in the report."
+     }
+    ]
+   },
+   {
+    "h": "The admin scan does not start",
+    "blocks": [
+     {
+      "ul": [
+       "Accept the UAC prompt: if you refuse it, Kleaner stays in normal mode.",
+       "On a standard (non-admin) Windows account, the admin relaunch is refused: run Kleaner from an administrator account.",
+       "The fast NTFS scan falls back to the classic scan on any doubt (exFAT, ReFS, unusual volumes): it is slower, not broken."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "I deleted something by mistake",
+    "blocks": [
+     {
+      "p": "Open the **Log** and click **Restore** next to the action, as long as the files are still in the Recycle Bin. Caches cleaned by Cleanup cannot be restored, but they rebuild themselves. See [Log and restore](doc:log)."
+     }
+    ]
+   },
+   {
+    "h": "Frequently asked questions",
+    "blocks": [
+     {
+      "h3": "Is Kleaner really free?"
+     },
+     {
+      "p": "Yes: free, open source (MIT), no ads, no account, no paid version."
+     },
+     {
+      "h3": "Will I be logged out of my websites?"
+     },
+     {
+      "p": "No. Browser cleanup only targets cache folders, never cookies, sessions or passwords."
+     },
+     {
+      "h3": "Is it a registry cleaner?"
+     },
+     {
+      "p": "No. Kleaner never cleans the registry: it brings no real gain and can break programs."
+     },
+     {
+      "h3": "Does it work on Windows 7 or 8?"
+     },
+     {
+      "p": "No, only 64-bit Windows 10 and 11."
+     }
+    ]
+   },
+   {
+    "h": "Report a problem",
+    "blocks": [
+     {
+      "ol": [
+       "In Kleaner: **About → Report a problem** prepares a report without personal paths. You read it before sending.",
+       "Or open an issue on [GitHub](https://github.com/Swaksm/Kleaner/issues) (bug or idea templates).",
+       "Or use the [feedback form](/kleaner/#feedback) on the download page, no account needed."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Dépannage",
+  "title": "Dépannage et FAQ de Kleaner",
+  "description": "Résoudre les problèmes courants avec Kleaner : SmartScreen et antivirus, applis qui bloquent un nettoyage, analyse admin refusée, signaler un bug.",
+  "h1": "Dépannage et FAQ",
+  "lead": "Les problèmes habituels et leur solution. Toujours bloqué ? Signalez-le depuis Kleaner ou sur GitHub.",
+  "sections": [
+   {
+    "h": "Windows bloque le téléchargement ou le lancement",
+    "blocks": [
+     {
+      "p": "« Windows a protégé votre ordinateur » apparaît parce que l'exe n'est pas encore signé : **Informations complémentaires → Exécuter quand même**. Vérifiez d'abord l'empreinte SHA-256 pour être sûr : voir [Vérifier le téléchargement](doc:install#verifier-le-telechargement)."
+     }
+    ]
+   },
+   {
+    "h": "Mon antivirus signale Kleaner",
+    "blocks": [
+     {
+      "p": "Certains antivirus réagissent aux programmes non signés qui suppriment des fichiers et peuvent demander les droits admin. L'exe est compilé par GitHub Actions depuis le code public ; comparez son empreinte avec le fichier `.sha256` de la release. Vous pouvez aussi signaler le faux positif à l'éditeur de l'antivirus."
+     }
+    ]
+   },
+   {
+    "h": "Un élément affiche « Ferme d'abord »",
+    "blocks": [
+     {
+      "p": "L'appli tourne encore, son cache est donc utilisé : fermez-la (aussi depuis la zone de notification), puis relancez le nettoyage. Les fichiers encore verrouillés sont ignorés et comptés dans le rapport."
+     }
+    ]
+   },
+   {
+    "h": "L'analyse admin ne démarre pas",
+    "blocks": [
+     {
+      "ul": [
+       "Acceptez la fenêtre UAC : si vous la refusez, Kleaner reste en mode normal.",
+       "Sur un compte Windows standard (non administrateur), la relance admin est refusée : lancez Kleaner depuis un compte administrateur.",
+       "L'analyse rapide NTFS revient à l'analyse classique au moindre doute (exFAT, ReFS, volumes inhabituels) : c'est plus lent, pas cassé."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "J'ai supprimé quelque chose par erreur",
+    "blocks": [
+     {
+      "p": "Ouvrez le **Journal** et cliquez sur **Restaurer** à côté de l'action, tant que les fichiers sont encore dans la Corbeille. Les caches nettoyés ne se restaurent pas, mais ils se recréent. Voir [Journal et restauration](doc:log)."
+     }
+    ]
+   },
+   {
+    "h": "Questions fréquentes",
+    "blocks": [
+     {
+      "h3": "Kleaner est-il vraiment gratuit ?"
+     },
+     {
+      "p": "Oui : gratuit, open source (MIT), sans pub, sans compte, sans version payante."
+     },
+     {
+      "h3": "Vais-je être déconnecté de mes sites ?"
+     },
+     {
+      "p": "Non. Le nettoyage des navigateurs ne vise que les dossiers de cache, jamais les cookies, sessions ou mots de passe."
+     },
+     {
+      "h3": "Est-ce un nettoyeur de registre ?"
+     },
+     {
+      "p": "Non. Kleaner ne nettoie jamais le registre : aucun vrai gain, et un risque de casser des programmes."
+     },
+     {
+      "h3": "Fonctionne-t-il sous Windows 7 ou 8 ?"
+     },
+     {
+      "p": "Non, seulement Windows 10 et 11 en 64 bits."
+     }
+    ]
+   },
+   {
+    "h": "Signaler un problème",
+    "blocks": [
+     {
+      "ol": [
+       "Dans Kleaner : **À propos → Signaler un problème** prépare un rapport sans chemins personnels. Vous le relisez avant d'envoyer.",
+       "Ou ouvrez une issue sur [GitHub](https://github.com/Swaksm/Kleaner/issues) (modèles bug ou idée).",
+       "Ou utilisez le [formulaire d'avis](/kleaner/#feedback) de la page de téléchargement, sans compte."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

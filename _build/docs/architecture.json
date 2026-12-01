@@ -1,0 +1,290 @@
+{
+ "en": {
+  "nav": "Architecture",
+  "title": "Kleaner architecture: Rust, Tauri, React",
+  "description": "How Kleaner is built: a Rust core with Tauri 2, a React interface, JSON knowledge bases, and the guard that limits every deletion.",
+  "h1": "Architecture",
+  "lead": "A Rust core that does all the disk work and enforces the safety rules, a React interface that only displays and asks.",
+  "sections": [
+   {
+    "h": "Overview",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Layer",
+        "Technology",
+        "Role"
+       ],
+       [
+        "Interface",
+        "React 19, TypeScript, Vite",
+        "Pages, verdict cards, confirmations. Talks to Rust only through `src/lib/api.ts`."
+       ],
+       [
+        "Bridge",
+        "Tauri 2 (WebView2)",
+        "Commands and events between the interface and the core."
+       ],
+       [
+        "Core",
+        "Rust 2024",
+        "Scan, verdicts, cleanup, Recycle Bin, Log, Windows APIs."
+       ],
+       [
+        "Data",
+        "JSON",
+        "`knowledge.json`, `cleaners.json`, `winapp2.json`, embedded in the exe."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Repository layout",
+    "blocks": [
+     {
+      "code": "Kleaner/\n├─ src/                  React + TypeScript interface (Vite)\n│  ├─ pages/  components/\n│  ├─ lib/api.ts         the only bridge to Rust (Tauri commands)\n│  ├─ i18n/              8 languages (en, fr, es, de, it, pt, ru, zh)\n│  └─ demo/              demo mode with fake data (screenshots)\n├─ src-tauri/            Rust core (Tauri 2)\n│  ├─ src/               guard.rs, scan.rs, mft.rs, catalog.rs, knowledge.rs…\n│  ├─ knowledge.json     125 verdict rules\n│  ├─ cleaners.json      46 built-in cleanup items\n│  ├─ winapp2.json       community catalog (filtered Winapp2, CC BY-SA 4.0)\n│  └─ texts/             catalog texts in the 6 other languages\n├─ e2e/run.mjs           end-to-end test on the real exe\n├─ bucket/               Scoop manifest\n├─ packaging/            winget and MSIX\n├─ docs/                 catalog, rules, release checklist\n└─ SPEC.md               specification (French)",
+      "lang": "text",
+      "copy": false
+     }
+    ]
+   },
+   {
+    "h": "Rust modules",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Module",
+        "Role"
+       ],
+       [
+        "`lib.rs`",
+        "Tauri commands, scan state (`ScanState`), single instance."
+       ],
+       [
+        "`guard.rs`",
+        "Allow and block lists, canonicalization, refusal of junctions and system files; deletion checked on the opened file."
+       ],
+       [
+        "`scan.rs` / `mft.rs`",
+        "Parallel walk (rayon); fast read-only NTFS scan from the MFT in admin mode, with fallback."
+       ],
+       [
+        "`catalog.rs` / `winapp2.rs`",
+        "Cleanup items: estimate, preview, run; community catalog merged in."
+       ],
+       [
+        "`knowledge.rs`",
+        "Verdicts from `knowledge.json`: precise rules → catalog → owner program → generic rules → unknown."
+       ],
+       [
+        "`actions.rs` / `journal.rs`",
+        "Recycle Bin and restore, bug and AI reports; the JSON-lines Log."
+       ],
+       [
+        "`programs.rs` / `leftovers.rs`",
+        "Installed programs, real size, last launch, ghost entries; leftovers of uninstalled programs."
+       ],
+       [
+        "`duplicates.rs` / `mover.rs`",
+        "Duplicates (size → sample → BLAKE3); verified move to another drive, and back."
+       ],
+       [
+        "`startup.rs` / `autostart.rs` / `tray.rs`",
+        "Startup items; Kleaner's own start with Windows; tray icon and notifications."
+       ],
+       [
+        "`health.rs` / `system.rs` / `updater.rs`",
+        "Read-only check-up; Windows Update and winget; optional update."
+       ],
+       [
+        "`elevation.rs` / `restore.rs` / `debloat.rs`",
+        "UAC relaunch; restore points; preinstalled apps from a closed list."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Safety model",
+    "blocks": [
+     {
+      "p": "The safety rules are enforced in Rust, never only in the interface:"
+     },
+     {
+      "ul": [
+       "**Permanent deletion** only inside the folders of `cleaners.json` and `winapp2.json` (`guard::check_delete`), or regenerable project folders found by the last scan.",
+       "**Personal files and leftovers**: Recycle Bin only (`guard::check_trash`), restorable from the Log.",
+       "Commands that delete only accept items from the last list built in Rust (`ScanState`, `check_known`), never a free path sent by the interface.",
+       "Catalog deletion is checked on the opened file (real path from the handle, then deletion of that same file): no race between check and delete.",
+       "Links and junctions are never followed; locked files are skipped and counted.",
+       "Every action that changes the disk writes a line in `journal.log`."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Verdict resolution",
+    "blocks": [
+     {
+      "p": "For a path, `knowledge.rs` tries in order: precise rules, then the catalog, then the installed program that owns the folder, then generic rules (`\"generic\": true`), then **unknown**. Wildcards `*`, `?`, `**` and captures `{1}` are supported. Format: [Writing a rule](doc:rules)."
+     }
+    ]
+   },
+   {
+    "h": "Languages",
+    "blocks": [
+     {
+      "p": "Interface texts live in `src/i18n/<lang>.json`. Catalog, verdict and health texts are written by hand in French and English; the six other languages are in `src-tauri/texts/<lang>.json`, keyed by the exact English sentence (missing or changed sentence → English)."
+     }
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "nav": "Architecture",
+  "title": "Architecture de Kleaner : Rust, Tauri, React",
+  "description": "Comment Kleaner est construit : un cœur Rust avec Tauri 2, une interface React, des bases de connaissances JSON et la garde qui limite chaque suppression.",
+  "h1": "Architecture",
+  "lead": "Un cœur Rust qui fait tout le travail sur le disque et applique les règles de sécurité, une interface React qui affiche et demande.",
+  "sections": [
+   {
+    "h": "Vue d'ensemble",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Couche",
+        "Technologie",
+        "Rôle"
+       ],
+       [
+        "Interface",
+        "React 19, TypeScript, Vite",
+        "Pages, fiches de verdict, confirmations. Ne parle à Rust que par `src/lib/api.ts`."
+       ],
+       [
+        "Pont",
+        "Tauri 2 (WebView2)",
+        "Commandes et événements entre l'interface et le cœur."
+       ],
+       [
+        "Cœur",
+        "Rust 2024",
+        "Analyse, verdicts, nettoyage, Corbeille, Journal, API Windows."
+       ],
+       [
+        "Données",
+        "JSON",
+        "`knowledge.json`, `cleaners.json`, `winapp2.json`, embarqués dans l'exe."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Organisation du dépôt",
+    "blocks": [
+     {
+      "code": "Kleaner/\n├─ src/                  interface React + TypeScript (Vite)\n│  ├─ pages/  components/\n│  ├─ lib/api.ts         seul point de contact avec Rust (commandes Tauri)\n│  ├─ i18n/              8 langues (en, fr, es, de, it, pt, ru, zh)\n│  └─ demo/              mode demo, fausses données (captures)\n├─ src-tauri/            cœur Rust (Tauri 2)\n│  ├─ src/               guard.rs, scan.rs, mft.rs, catalog.rs, knowledge.rs…\n│  ├─ knowledge.json     125 règles de verdict\n│  ├─ cleaners.json      46 nettoyages intégrés\n│  ├─ winapp2.json       catalogue communautaire (Winapp2 filtré, CC BY-SA 4.0)\n│  └─ texts/             textes du catalogue dans les 6 autres langues\n├─ e2e/run.mjs           test de bout en bout sur le vrai exe\n├─ bucket/               manifeste Scoop\n├─ packaging/            winget et MSIX\n├─ docs/                 catalogue, règles, check-list de release\n└─ SPEC.md               spécification",
+      "lang": "text",
+      "copy": false
+     }
+    ]
+   },
+   {
+    "h": "Modules Rust",
+    "blocks": [
+     {
+      "table": [
+       [
+        "Module",
+        "Rôle"
+       ],
+       [
+        "`lib.rs`",
+        "Commandes Tauri, état de l'analyse (`ScanState`), instance unique."
+       ],
+       [
+        "`guard.rs`",
+        "Listes d'autorisation et de blocage, canonicalisation, refus des jonctions et fichiers système ; suppression vérifiée sur le fichier ouvert."
+       ],
+       [
+        "`scan.rs` / `mft.rs`",
+        "Parcours parallèle (rayon) ; analyse NTFS rapide en lecture seule depuis la MFT en admin, avec repli."
+       ],
+       [
+        "`catalog.rs` / `winapp2.rs`",
+        "Nettoyages : estimation, aperçu, exécution ; catalogue communautaire fusionné."
+       ],
+       [
+        "`knowledge.rs`",
+        "Verdicts depuis `knowledge.json` : règles précises → catalogue → programme propriétaire → règles générales → inconnu."
+       ],
+       [
+        "`actions.rs` / `journal.rs`",
+        "Corbeille et restauration, rapports de bug et IA ; Journal en lignes JSON."
+       ],
+       [
+        "`programs.rs` / `leftovers.rs`",
+        "Programmes installés, taille réelle, dernier lancement, entrées fantômes ; restes de programmes désinstallés."
+       ],
+       [
+        "`duplicates.rs` / `mover.rs`",
+        "Doublons (taille → échantillon → BLAKE3) ; déplacement vérifié vers un autre disque, et retour."
+       ],
+       [
+        "`startup.rs` / `autostart.rs` / `tray.rs`",
+        "Éléments de démarrage ; démarrage de Kleaner avec Windows ; icône et notifications."
+       ],
+       [
+        "`health.rs` / `system.rs` / `updater.rs`",
+        "Bilan en lecture seule ; Windows Update et winget ; mise à jour facultative."
+       ],
+       [
+        "`elevation.rs` / `restore.rs` / `debloat.rs`",
+        "Relance UAC ; points de restauration ; applis préinstallées depuis une liste fermée."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Modèle de sécurité",
+    "blocks": [
+     {
+      "p": "Les règles de sécurité sont appliquées en Rust, jamais seulement dans l'interface :"
+     },
+     {
+      "ul": [
+       "**Suppression définitive** seulement dans les dossiers de `cleaners.json` et `winapp2.json` (`guard::check_delete`), ou les dossiers régénérables de projets trouvés par la dernière analyse.",
+       "**Fichiers personnels et restes** : Corbeille uniquement (`guard::check_trash`), restaurables depuis le Journal.",
+       "Les commandes qui suppriment n'acceptent que des éléments de la dernière liste construite côté Rust (`ScanState`, `check_known`), jamais un chemin libre envoyé par l'interface.",
+       "La suppression du catalogue est vérifiée sur le fichier ouvert (vrai chemin lu depuis le handle, puis suppression de ce même fichier) : pas de course entre vérification et suppression.",
+       "Liens et jonctions jamais suivis ; fichiers verrouillés ignorés et comptés.",
+       "Chaque action qui modifie le disque écrit une ligne dans `journal.log`."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Résolution des verdicts",
+    "blocks": [
+     {
+      "p": "Pour un chemin, `knowledge.rs` essaie dans l'ordre : règles précises, puis catalogue, puis programme installé propriétaire du dossier, puis règles générales (`\"generic\": true`), puis **inconnu**. Jokers `*`, `?`, `**` et captures `{1}` pris en charge. Format : [Écrire une règle](doc:rules)."
+     }
+    ]
+   },
+   {
+    "h": "Langues",
+    "blocks": [
+     {
+      "p": "Les textes de l'interface sont dans `src/i18n/<langue>.json`. Les textes du catalogue, des verdicts et du bilan de santé sont écrits à la main en français et en anglais ; les six autres langues sont dans `src-tauri/texts/<langue>.json`, avec la phrase anglaise exacte comme clé (phrase absente ou modifiée → anglais)."
+     }
+    ]
+   }
+  ]
+ }
+}

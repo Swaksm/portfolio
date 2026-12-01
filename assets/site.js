@@ -104,6 +104,57 @@
     el.addEventListener('click', () => copyText(el.dataset.copy));
   });
 
+  /* ---------- Doc Kleaner : blocs de commandes ----------
+     Copier = le texte affiché (avec les valeurs tapées). Valeurs à remplacer <nom> modifiables :
+     toutes celles du même nom suivent, et sont retenues d'une page à l'autre (localStorage). */
+  const PH_KEY = 'kleaner-docs-ph';
+  let phStore = {};
+  try { phStore = JSON.parse(localStorage.getItem(PH_KEY) || '{}') || {}; } catch (e) {}
+  const phAll = (name) => document.querySelectorAll(`var.ph[data-ph="${name}"]`);
+  function phSet(name, value, except) {
+    phAll(name).forEach((v) => {
+      if (v !== except) v.textContent = value || `<${name}>`;
+      v.classList.toggle('filled', !!value);
+    });
+  }
+  Object.keys(phStore).forEach((k) => { if (phStore[k]) phSet(k, phStore[k]); });
+  document.querySelectorAll('var.ph').forEach((v) => {
+    const name = v.dataset.ph;
+    v.addEventListener('focus', () => {
+      const r = document.createRange();
+      r.selectNodeContents(v);
+      const sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(r);
+    });
+    v.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); v.blur(); } });
+    v.addEventListener('input', () => {
+      const val = v.textContent.replace(/\s+/g, ' ').trim();
+      phSet(name, val === `<${name}>` ? '' : val, v);
+    });
+    v.addEventListener('blur', () => {
+      const val = v.textContent.replace(/\s+/g, ' ').trim();
+      const keep = val && val !== `<${name}>` ? val : '';
+      phSet(name, keep);
+      phStore[name] = keep;
+      try { localStorage.setItem(PH_KEY, JSON.stringify(phStore)); } catch (e) {}
+    });
+  });
+  document.querySelectorAll('.code-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.closest('.code').querySelector('pre code').textContent;
+      try { await navigator.clipboard.writeText(code); } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = code; ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        ta.remove();
+      }
+      toast(btn.dataset.done);
+      btn.classList.add('done');
+      setTimeout(() => btn.classList.remove('done'), 1600);
+    });
+  });
+
   /* ---------- Relief 3D des captures au survol ---------- */
   if (!reduce && finePointer) {
     document.querySelectorAll('[data-tilt]').forEach((img) => {
