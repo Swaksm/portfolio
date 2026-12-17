@@ -29,6 +29,7 @@ Portfolio de Matthieu Izac (swaks). Site **100 % statique** : on dépose les fic
 | `img/`, `img/projects/` | Captures des projets (WebP 1280×800, 16:10), chacune avec sa version `<nom>-640.webp` (640×400) que le build propose au navigateur (`srcset`) |
 | `fonts/` | Outfit (variable) et Roboto Condensed 900, sous-ensemble latin, woff2 |
 | `robots.txt`, `sitemap.xml` | Référencement (`sitemap.xml` généré, avec les alternatives hreflang) |
+| `llms.txt`, `kleaner/llms.txt` | Pour les assistants IA : présentation du site, et copie de `llms.txt` du dépôt Kleaner (généré là-bas, à recopier après modification) |
 
 ## Build
 

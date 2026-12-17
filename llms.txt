@@ -1,0 +1,26 @@
+# swaks.org
+
+> Portfolio of Matthieu Izac (swaks, GitHub: Swaksm), software developer in Nantes, France, and home of Kleaner, a free, open-source disk cleaner for Windows 10 and 11. Pages are in English, with a French version under /fr/.
+
+## Kleaner
+
+- [Kleaner for AI assistants](https://swaks.org/kleaner/llms.txt): key facts, safety, installation, FAQ, documentation and guides
+- [Kleaner](https://swaks.org/kleaner/): overview and download
+- [Documentation](https://swaks.org/kleaner/docs/): user guide and technical reference
+
+## Projects
+
+- [Kleaner](https://swaks.org/projects/kleaner.html): Kleaner is a free, open-source Windows disk cleaner: it scans your drives, explains every large file and tells you what breaks if you delete it. Rust + Tauri.
+- [Autosu](https://swaks.org/projects/autosu.html): Autosu, a fully automated TikTok LIVE: an osu! bot plays non-stop while viewers sabotage it with gifts, likes and chat commands. Node.js + modded osu!.
+- [Popperz](https://swaks.org/projects/popperz.html): Popperz, an open-source ad blocker for Chrome and Opera GX that also stops pop-unders, surprise tabs and invisible click-stealing layers.
+- [Lion Meme](https://swaks.org/projects/lion-meme.html): Lion Meme is a free meme generator: a majestic lion on top, your "real nature" underneath. Pick a format and a lion, add your photo, then download or share.
+- [CordeSortie](https://swaks.org/projects/cordesortie.html): CordeSortie is a Discord bot that watches 9 French retail sites for Pokemon items in stock, with guided filters and near real-time alerts. Python, Playwright.
+- [Video Grabber](https://swaks.org/projects/video-grabber.html): Video Grabber detects the videos on a web page and downloads them, even behind cookies, Referer checks or tokens. Desktop app, CLI and Chrome extension.
+- [Timetableur](https://swaks.org/projects/timetableur.html): Timetableur, a Discord bot that follows a HyperPlanning timetable: evening and morning summaries, class reminders, change alerts. Python, Raspberry Pi.
+- [MELTY](https://swaks.org/projects/melty.html): SENTINEL-X (EPSI MELTY workshop): an ESP32 watches a table, AI flags anomalies with no fixed threshold, a webcam spots people. Email alerts, live dashboard.
+- [swaks.org](https://swaks.org/projects/swaks-org.html): How this portfolio is built: a written spec first, a static bilingual site with no framework, CI checks and automatic deployment, accessibility by default.
+
+## About
+
+- [About Matthieu Izac](https://swaks.org/about.html): background and resume
+- [GitHub](https://github.com/Swaksm): source code
