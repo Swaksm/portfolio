@@ -206,7 +206,7 @@
       if (!res.ok) throw new Error('github');
       const data = (await res.json()).filter((r) => !r.draft).map((r) => ({
         tag: r.tag_name, date: r.published_at, pre: r.prerelease, url: r.html_url,
-        assets: r.assets.map((a) => ({ name: a.name, url: a.browser_download_url, size: a.size, count: a.download_count })),
+        assets: r.assets.map((a) => ({ name: a.name, url: a.browser_download_url, size: a.size, count: a.download_count, digest: a.digest })),
       }));
       try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch (e) {}
       return data;
@@ -231,19 +231,23 @@
     const main = setupOf(latest) || portableOf(latest);
     const portable = portableOf(latest);
     const version = latest.tag.replace(/^v/, '');
-    if (main) {
-      const btn = box.querySelector('[data-dl="setup"]');
-      btn.href = main.url;
-      btn.textContent = `${t('ui.dl.button')} ${version} ↓`;
+    // Plusieurs boutons possibles (accroche, bloc de téléchargement) : fichier exact et version pour Umami
+    const point = (kind, a) => box.querySelectorAll(`[data-dl="${kind}"]`).forEach((btn) => {
+      btn.href = a.url;
       // Umami lit ces attributs au moment du clic
-      btn.dataset.umamiEventVariant = main === portable ? 'portable' : 'setup';
       btn.dataset.umamiEventVersion = version;
-    }
-    const alt = box.querySelector('[data-dl="portable"]');
-    if (portable && portable !== main) { alt.href = portable.url; alt.dataset.umamiEventVersion = version; }
-    else alt.hidden = true;
-    box.querySelector('[data-dl="meta"]').textContent = [version, day(latest.date), main && mb(main.size), latest.pre && t('ui.dl.pre'), t('ui.dl.req')]
-      .filter(Boolean).join(' · ');
+    });
+    if (main) point('setup', main);
+    if (portable) point('portable', portable);
+    const meta = [version, day(latest.date), main && mb(main.size), latest.pre && t('ui.dl.pre'), t('ui.dl.req')].filter(Boolean).join(' · ');
+    box.querySelectorAll('[data-dl="meta"]').forEach((el) => { el.textContent = meta; });
+    // Empreinte calculée par GitHub pour chaque fichier (« sha256:… »)
+    [['setup', main], ['portable', portable]].forEach(([kind, a]) => {
+      const el = box.querySelector(`[data-sha="${kind}"]`);
+      if (!el || !a || !/^sha256:/.test(a.digest || '')) return;
+      el.querySelector('code').textContent = a.digest.slice(7);
+      el.hidden = false;
+    });
     box.querySelector('[data-dl="list"]').innerHTML = rel.map((r) => {
       const links = [[setupOf(r), t('ui.dl.setup'), 'setup'], [portableOf(r), t('ui.dl.exe'), 'portable']]
         .filter(([a]) => a)

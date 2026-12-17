@@ -422,74 +422,265 @@ def build_about(home_dict: dict) -> None:
 
 # ---------------------------------------------------------------------------
 #  Page d'installation de Kleaner : _build/install.json -> kleaner/index.html, fr/kleaner/index.html
-#  Page produit, sans technique. Les liens mènent à la page Releases de GitHub ; site.js les remplace
-#  au chargement par les fichiers de la dernière version et remplit la liste des versions.
+#  Page produit. Boutons : lien direct vers la dernière version stable ; site.js met la version exacte, la taille,
+#  l'empreinte et la liste des versions. Démo, carte, jeu et simulation : kleaner.js (3D : laptop3d.js + three.min.js).
 # ---------------------------------------------------------------------------
+def fmt_num(x: float, lang: str, dec: int = 1) -> str:
+    """22.7 -> « 22,7 » ; 1764 -> « 1 764 » (fr) ou « 1,764 » (en)."""
+    s = f'{x:,.{dec}f}'
+    return s.replace(',', '\u202f').replace('.', ',') if lang == 'fr' else s
+
+
+MONTHS = {'fr': 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(),
+          'en': 'January February March April May June July August September October November December'.split()}
+
+
+def fmt_day(iso: str, lang: str) -> str:
+    y, m, d = (int(x) for x in iso[:10].split('-'))
+    if lang == 'fr':
+        return f'{"1er" if d == 1 else d} {MONTHS[lang][m - 1]} {y}'
+    return f'{MONTHS[lang][m - 1]} {d}, {y}'
+
+
+def kleaner_demo(data: dict, t: dict, lang: str) -> str:
+    """Écrans de Kleaner dans l'ordinateur de l'accroche. Données d'exemple : celles du mode démo de l'appli (captures)."""
+    D, gb = data['demo'], t['gb']
+    num = lambda x: fmt_num(x, lang)
+    nav = ''.join(f'<button type="button" data-go="{k}" aria-pressed="{"true" if n == 0 else "false"}">{text(v)}</button>'
+                  for n, (k, v) in enumerate(t['screens']))
+    title = dict(t['screens'])
+    def drive(letter, free, total, cls):
+        used = (total - free) / total * 100
+        return (f'<div class="kd-row"><span>{letter}:\\ · <span data-kd="{letter}-free">{text(t["free_of"].format(free=num(free), total=fmt_num(total, lang, 0)))}</span></span>'
+                f'<span class="mono" data-kd="{letter}-used">{text(t["used"].format(n=round(used)))}</span></div>'
+                f'<div class="kd-bar {cls}"><i data-kd="{letter}-bar" style="width:{used:.1f}%"></i></div>')
+    files = ''.join(
+        f'<li><button type="button" class="kd-file" aria-expanded="{"true" if n == 5 else "false"}"><span class="mono kd-name">{text(f)}</span>'
+        f'<span class="kd-verdict v-{v}">{text(t["verdicts"][v])}</span><span class="mono kd-size">{num(size)} {gb}</span></button>'
+        f'<p{"" if n == 5 else " hidden"}>{text(t["why"][n])}</p></li>' for n, (f, size, v) in enumerate(D['files']))
+    total, arc, circ = sum(x for _, x in D['cats']), 0.0, 439.82  # 2π × 70
+    rings = checks = ''
+    for k, size in D['cats']:
+        length = size / total * circ
+        rings += f'<circle class="c-{k}" data-ring="{k}" cx="85" cy="85" r="70" stroke-dasharray="{length - 3:.1f} {circ - length + 3:.1f}" stroke-dashoffset="{-arc:.1f}"/>'
+        arc += length
+        checks += (f'<label><input type="checkbox" data-cat="{k}" data-size="{size}" autocomplete="off" /><i class="c-{k}"></i><span>{text(t["cats"][k])}</span>'
+                   f'<span class="mono" data-size-of="{k}">{num(size)} {gb}</span></label>')
+    health = ''.join(f'<li><span><strong>{text(h)}</strong>{text(p)}</span><em class="{st}">{text(t[st])}</em></li>' for h, p, st in t['health'])
+    return f"""<div class="kd" data-nosnippet>
+          <div class="kd-nav" role="group" aria-label="{attr(t['screens_label'])}"><p class="kd-brand"><i class="i-mark" aria-hidden="true"></i>Kleaner</p>{nav}</div>
+          <div class="kd-main">
+            <div data-screen="home">
+              <p class="kd-h">{text(title['home'])}</p>
+              <div class="kd-box"><strong>{text(t['drives'])}</strong>{drive('C', D['free'], D['total'], 'warm')}{drive('D', D['free_d'], D['total_d'], 'cool')}</div>
+              <div class="kd-box"><strong>{text(t['todo'])}</strong><button type="button" class="kd-btn" data-kd="safe">{text(t['safe'])}</button><p>{text(t['safe_note'])}</p>
+                <button type="button" class="kd-line" data-go="scan"><span>{text(t['big'])}</span><span>{text(t['see'])} →</span></button></div>
+            </div>
+            <div data-screen="scan" hidden>
+              <p class="kd-h">{text(title['scan'])}</p><p>{text(t['scan_hint'])}</p>
+              <ul class="kd-box kd-files">{files}</ul>
+            </div>
+            <div data-screen="clean" hidden>
+              <p class="kd-h">{text(title['clean'])}</p>
+              <div class="kd-box kd-clean"><div class="kd-ring"><svg viewBox="0 0 170 170" aria-hidden="true"><circle class="bg" cx="85" cy="85" r="70"/>{rings}</svg><p><span data-kd="ring-label">{text(t['recoverable'])}</span><b class="mono" data-kd="ring-value">{num(total)} {gb}</b></p></div>
+                <div class="kd-checks"><strong>{text(t['by_type'])}</strong>{checks}</div></div>
+              <div class="kd-actions"><button type="button" class="kd-btn" data-kd="run">{text(t['tick'])}</button><button type="button" class="kd-btn ghost" data-kd="reset">{text(t['reset'])}</button></div>
+              <p class="kd-msg" data-kd="msg" aria-live="polite">{text(t['nothing'])}</p>
+            </div>
+            <div data-screen="health" hidden>
+              <p class="kd-h">{text(title['health'])}</p><p>{text(t['health_intro'])}</p>
+              <ul class="kd-box kd-health">{health}</ul>
+            </div>
+          </div>
+        </div>"""
+
+
 def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_dict: dict) -> str:
     c, d = data[lang], ui_dict[lang]
-    st = c['stats']
+    p, t, st = c['page'], c['page']['demo'], c['stats']
     en_path = '/kleaner/'
     home = '/' if lang == 'en' else '/fr/'
+    here = lambda path: path if lang == 'en' else fr_url(path)
     rel = f'https://github.com/{data["repo"]}/releases'
+    # « latest » = dernière version stable : lien direct valable sans JS. site.js y met la version exacte (clics mesurés par version)
+    files = {'setup': f'{rel}/latest/download/kleaner-setup.exe', 'portable': f'{rel}/latest/download/kleaner.exe'}
     ev = ' data-umami-event="download" data-umami-event-project="kleaner"'
-    shot = data['shot']
-    points = ''.join(f'\n      <div class="i-point"><h3>{text(x["h"])}</h3><p>{text(x["p"])}</p></div>' for x in c['points'])
-    cleans = ''.join(f'\n        <li>{text(x)}</li>' for x in c['cleans'])
-    steps = ''.join(f'\n        <li>{text(d[f"ui.dl.step{n}"])}</li>' for n in (1, 2, 3))
-    faq = ''.join(f'\n      <details><summary>{text(x["q"])}</summary><p>{text(x["a"])}</p></details>' for x in c['questions'])
-    project = '/projects/kleaner.html' if lang == 'en' else fr_url('/projects/kleaner.html')
+    dl = lambda kind, label, cls: f'<a class="{cls}" data-dl="{kind}" href="{files[kind]}"{ev} data-umami-event-variant="{kind}">{text(label)}</a>'
+    num = lambda x: fmt_num(x, lang)
+
+    # Dernière version stable et totaux, lus dans l'instantané quotidien (data/, mis à jour par stats.yml qui relance ce build)
+    snap = json.loads(read(ROOT / 'data' / 'kleaner-downloads.json'))
+    rels, last = snap['releases'], snap['days'][-1]
+    tag, latest = max(((v, r) for v, r in rels.items() if not r['pre']), key=lambda x: x[1]['date'])
+    version = tag.lstrip('v')
+    meta = f'{version} · {fmt_day(latest["date"], lang)} · {d["ui.dl.req"]}'
+    stats_p = p['stats_p'].format(total=fmt_num(last['total'], lang, 0), stars=last['stars'], versions=len(rels),
+                                  stable=sum(not r['pre'] for r in rels.values()), date=fmt_day(last['date'], lang))
+
+    buttons = lambda items, key: ''.join(f'<button type="button" data-{key}="{k}" aria-pressed="false">{text(v)}</button>' for k, v in items)
+    tour = buttons(zip(('home', 'scan', 'clean'), t['tour']), 'go').replace('"false"', '"true"', 1)
+    facts = ''.join(f'<div><dt>{text(k)}</dt><dd>{text(v.format(version=version))}</dd></div>' for k, v in p['facts'])
+
+    sizes = data['demo']['map']
+    blocks = ''.join(f'<li class="m-{k}" style="--s:{s}"><button type="button" data-block="{k}" aria-pressed="{"true" if n == 0 else "false"}"><span>{text(p["map"][k][0])}</span><b>{num(s)} {t["gb"]}</b></button></li>'
+                     for n, (k, s) in enumerate(sizes))
+    why = ''.join(f'<div data-why="{k}"{" class=on" if n == 0 else ""}><dt>{text(p["map"][k][0])}</dt><dd>{text(p["map"][k][1])}</dd></div>' for n, (k, _) in enumerate(sizes))
+
+    quiz = ''.join(f'<li data-answer="{a}"{" class=on" if n == 0 else ""}><p class="kq-file mono">{text(f)}</p><p class="kq-why"><strong></strong> {text(p["quiz"][n])}</p></li>'
+                   for n, (f, a) in enumerate(data['demo']['quiz']))
+    safety = ''.join(f'<li><h3>{text(h)}</h3><p>{text(x)}</p></li>' for h, x in p['sec'])
+
+    head, *rows = p['cmp']
+    th = ''.join(f'<th scope="col">{text(x)}</th>' if x else '<td></td>' for x in head)
+    tr = ''.join(f'<tr><th scope="row">{text(r[0])}</th>' + ''.join(f'<td>{text(x)}</td>' for x in r[1:]) + '</tr>' for r in rows)
+    sources = ', '.join(f'<a href="{attr(u)}" target="_blank" rel="noopener">{text(n)} ↗</a>' for n, u in data['compare_sources'])
+
+    switch = ''.join(f'<button type="button" data-pick="{x[0]}" aria-pressed="{"true" if n == 0 else "false"}">{text(x[1])}</button>' for n, x in enumerate(p['dl']))
+    panels = ''.join(f"""
+          <div class="dl-panel{' on' if n == 0 else ''}" data-panel="{x[0]}"><h3>{text(x[1])}</h3><p>{text(x[2])}</p>
+            {dl(x[0], x[3] + ' ↓', 'btn primary dl-big')}
+            <p class="dl-sha" data-sha="{x[0]}" hidden>{text(p['sha'])} <code></code></p></div>""" for n, x in enumerate(p['dl']))
+    steps = ''.join(f'\n            <li>{text(d[f"ui.dl.step{n}"])}</li>' for n in (1, 2, 3))
+    sim = ''.join(f'<div{"" if n == 0 else " hidden"}><p class="ss-t">{text(x[0])}</p><p>{text(x[1])}</p><button type="button" class="ss-{n}">{text(x[2])}</button></div>' for n, x in enumerate(p['ss']))
+
+    guides = {g['slug']: g for g in guides_data()['guides']}
+    assert set(guides) == set(data['guide_paths']) == set(p['guides']), 'guide sans ligne dans install.json (guide_paths et page.guides)'
+    glist = ''.join(f'\n        <li><a href="{guide_url(slug, lang)}"><span class="mono">{text(path)}</span><span>{text(p["guides"][slug])}</span><span>{text(guides[slug][lang]["h1"])}</span></a></li>'
+                    for slug, path in data['guide_paths'].items())
+    faq = ''.join(f'\n        <details{" open" if n == 0 else ""}><summary>{text(x["q"])}</summary><p>{text(x["a"])}</p></details>' for n, x in enumerate(c['questions']))
+
     issue = f'https://github.com/{data["repo"]}/issues/new?template='
     gh = lambda tpl, key: f'<a href="{issue}{tpl}" target="_blank" rel="noopener">{text(c[key])} ↗</a>'
     github = text(c['feedback_github']).replace('{bug}', gh('bug.yml', 'feedback_github_bug')).replace('{idea}', gh('idea.yml', 'feedback_github_idea'))
     types = ''.join(f'\n          <label><input type="radio" name="type" value="{attr(x)}"{" checked" if n == 0 else ""} /><span>{text(x)}</span></label>'
                     for n, x in enumerate(c['feedback_types']))
-    # Autres captures : celles de la page projet (projects.json), sauf celle déjà en tête de page
-    shots = [s for s in next(p for p in json.loads(read(BUILD / 'projects.json')) if p['slug'] == 'kleaner')['shots']
-             if s['src'] != shot['src']]
-    size = lambda n: 'hero' if len(shots) % 2 and n == len(shots) - 1 else 'half'  # impair : la dernière en pleine largeur
-    gallery = '\n      '.join(f'<img src="{s["src"]}"{srcset(s["src"], size(n))} alt="{attr(s["alt"][lang])}" width="1280" height="800" loading="lazy" decoding="async" data-tilt />'
-                               for n, s in enumerate(shots))
-    main = f'''<main class="install" data-releases="{data['repo']}">
-    <section class="i-hero" style="--i:0">
-      <span class="i-logo" aria-hidden="true"></span>
-      <h1>Kleaner<span class="i-kicker">{text(c['kicker'])}</span></h1>
-      <p class="i-tagline">{text(c['tagline'])}</p>
-      <a class="btn primary dl-big" data-dl="setup" href="{rel}"{ev} data-umami-event-variant="setup">{text(d['ui.dl.button'])} ↓</a>
-      <p class="dl-meta" data-dl="meta">{text(d['ui.dl.req'])}</p>
-      <a class="dl-alt" data-dl="portable" href="{rel}"{ev} data-umami-event-variant="portable">{text(d['ui.dl.portable'])}</a>
+    card = lambda key, title, note, legend='': (f"""
+        <figure class="st-card" data-st="{key}">
+          <figcaption><h3>{text(st[title])}</h3><p>{text(st[note])}</p></figcaption>{legend}
+          <div class="st-plot"></div>
+        </figure>""")
+    legend = f'<ul class="st-legend"><li><i class="st-key"></i>{text(st["stable"])}</li><li><i class="st-key pre"></i>{text(st["pre"])}</li></ul>'
+    # Textes utiles à kleaner.js
+    js = {'lang': lang, 'free': data['demo']['free'], 'total': data['demo']['total'],
+          **{k: t[k] for k in ('gb', 'free_of', 'used', 'recoverable', 'selection', 'tick', 'run', 'nothing', 'freed')},
+          **{k: p[k] for k in ('right', 'wrong', 'next', 'again', 'quiz_n', 'quiz_score')}}
+
+    main = f"""<main class="kl" data-releases="{data['repo']}" data-kl="{attr(json.dumps(js, ensure_ascii=False))}">
+    <section class="k-hero" id="top">
+      <div class="k-in">
+        <div class="k-sub"><nav class="k-crumb" aria-label="{attr(p['crumb'])}"><a href="{home}">swaks</a> <span aria-hidden="true">/</span> <span aria-current="page">Kleaner</span></nav>
+          <nav class="k-nav" aria-label="{attr(p['nav_label'])}">{''.join(f'<a href="#{k}">{text(v)}</a>' for k, v in p['nav'])}</nav></div>
+        <h1>{text(p['h1'])}</h1>
+        <p class="k-tag">{text(p['tagline'])}</p>
+        {dl('setup', d['ui.dl.button'] + ' ↓', 'btn primary dl-big')}
+        <p class="dl-meta" data-dl="meta">{text(meta)}</p>
+        <div class="k-tour" role="group" aria-label="{attr(t['tour_label'])}">{tour}</div>
+      </div>
+      <div class="k-stage" data-three="/assets/three.min.js" data-laptop="/assets/laptop3d.js" data-logo="/img/kleaner-logo.svg" role="region" aria-label="{attr(t['label'])}">
+        <canvas role="img" aria-label="{attr(t['canvas'])}" hidden></canvas>
+        <div class="k-lid">
+        {kleaner_demo(data, t, lang)}
+        </div>
+        <div class="k-base" aria-hidden="true"></div>
+      </div>
+      <div class="k-in">
+        <div class="k-views"><div role="group" aria-label="{attr(t['views_label'])}">{buttons(t['views'], 'view')}</div><p>{text(t['grab'])}</p></div>
+        <p class="k-note">{text(t['note'])}</p>
+      </div>
     </section>
 
-    <figure class="shot" style="--i:1"><img src="{shot['src']}"{srcset(shot['src'], 'hero')} alt="{attr(shot['alt'][lang])}" width="1280" height="800" data-tilt /></figure>
+    <section class="k-alt" id="definition"><div class="k-in">
+      <h2>{text(p['def_h'])}</h2>
+      <p class="k-def">{text(p['def_p'])}</p>
+      <dl class="k-facts">{facts}</dl>
+    </div></section>
 
-    <section class="i-points" style="--i:2">{points}
-    </section>
+    <section class="k-dark" id="cleans"><div class="k-in">
+      <h2>{text(p['map_h'])}</h2>
+      <p class="k-lead">{text(p['map_p'])}</p>
+      <ul class="k-map">{blocks}</ul>
+      <dl class="k-why" aria-live="polite">{why}</dl>
+      <p class="k-small">{text(p['map_also'])}</p>
+    </div></section>
 
-    <div class="gallery" style="--i:2">
-      {gallery}
-    </div>
+    <section id="quiz"><div class="k-in k-split">
+      <div><h2>{text(p['quiz_h'])}</h2><p class="k-lead">{text(p['quiz_p'])}</p></div>
+      <div class="k-quiz">
+        <p class="kq-top"><span data-kq="n"></span><span data-kq="score"></span></p>
+        <ol aria-live="polite">{quiz}</ol>
+        <div class="kq-ask"><button type="button" class="btn primary" data-kq="delete">{text(p['delete'])}</button><button type="button" class="btn" data-kq="keep">{text(p['keep'])}</button></div>
+        <button type="button" class="btn" data-kq="next" hidden>{text(p['next'])}</button>
+      </div>
+    </div></section>
 
-    <section class="i-cleans" style="--i:3">
-      <h2>{text(c['cleans_h'])}</h2>
-      <ul>{cleans}
+    <section class="k-alt" id="security"><div class="k-in">
+      <h2>{text(p['sec_h'])}</h2>
+      <p class="k-lead">{text(p['sec_p'])}</p>
+      <ol class="k-path">{safety}</ol>
+    </div></section>
+
+    <section id="compare"><div class="k-in">
+      <h2>{text(p['cmp_h'])}</h2>
+      <p class="k-lead">{text(p['cmp_p'])}</p>
+      <div class="k-table" tabindex="0" role="region" aria-label="{attr(p['cmp_h'])}"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>
+      <p class="k-small">{text(p['cmp_src'].format(date=fmt_day(data['compare_checked'], lang)))} {sources}.<br /><a href="{guide_url('ccleaner-alternative', lang)}">{text(p['cmp_more'])} →</a></p>
+    </div></section>
+
+    <section class="k-dark" id="download"><div class="k-in k-split">
+      <div class="k-dl">
+        <h2>{text(p['dl_h'])}</h2>
+        <div class="k-switch" role="group" aria-label="{attr(p['dl_switch'])}">{switch}</div>{panels}
+        <p class="dl-meta" data-dl="meta">{text(meta)}</p>
+        <p class="k-small"><a href="{doc_url('install', lang)}#{'verifier-le-telechargement' if lang == 'fr' else 'check-the-download'}">{text(p['verify'])} →</a></p>
+        <div class="i-versions"><details>
+          <summary>{text(c['versions'])}</summary>
+          <ul data-dl="list"><li><a href="{rel}" target="_blank" rel="noopener">GitHub Releases ↗</a></li></ul>
+        </details></div>
+      </div>
+      <div>
+        <h3>{text(c['steps'])}</h3>
+        <ol class="k-steps">{steps}
+        </ol>
+        <div class="k-sim" data-nosnippet><h3>{text(p['ss_h'])}</h3><p>{text(p['ss_p'])}</p>
+          <div class="ss" aria-live="polite"><span>{text(p['ss_tag'])}</span>{sim}</div></div>
+      </div>
+    </div></section>
+
+    <section id="guides"><div class="k-in">
+      <h2>{text(p['guides_h'])}</h2>
+      <p class="k-lead">{text(p['guides_p'])}</p>
+      <ul class="k-guides">{glist}
       </ul>
-    </section>
+      <p class="k-small"><a href="{doc_url('index', lang)}">{text(c['docs'])}</a></p>
+    </div></section>
 
-    <section class="i-steps" style="--i:3">
-      <h2>{text(c['steps'])}</h2>
-      <ol>{steps}
-      </ol>
-    </section>
+    <section class="k-alt" id="numbers"><div class="k-in">
+      <h2>{text(st['h'])}</h2>
+      <p class="k-lead">{text(stats_p)}</p>
+      <div class="i-stats" data-stats="/data/kleaner-downloads.json" data-s="{attr(json.dumps(st, ensure_ascii=False))}" hidden>
+        <p class="st-note">{text(st['note'])} <span data-st="updated"></span></p>
+        <div class="st-kpis" data-st="kpis"></div>{card('timeline', 't_timeline', 'timeline_note')}
+        <div class="st-two">{card('versions', 't_versions', 'versions_note', legend)}{card('daily', 't_daily', 'daily_note')}</div>{card('stars', 't_stars', 'stars_note')}
+        <details class="st-table">
+          <summary>{text(st['table'])}</summary>
+          <div data-st="tables"></div>
+        </details>
+      </div>
+    </div></section>
 
-    <section class="i-faq" style="--i:4">
-      <h2>{text(c['faq'])}</h2>{faq}
-    </section>
+    <section id="faq"><div class="k-in k-split">
+      <div><h2>{text(c['faq'])}</h2></div>
+      <div class="i-faq">{faq}
+      </div>
+    </div></section>
 
-    {guides_list(lang)}
-
-    <section class="i-feedback" id="feedback" style="--i:5">
-      <h2>{text(c['feedback_h'])}</h2>
-      <p class="i-bye" hidden>{text(c['feedback_bye'])}</p>
-      <p class="i-sub">{text(c['feedback_p'])}</p>
+    <section class="k-alt i-feedback" id="feedback"><div class="k-in k-split">
+      <div>
+        <h2>{text(c['feedback_h'])}</h2>
+        <p class="i-bye" hidden>{text(c['feedback_bye'])}</p>
+        <p class="k-lead">{text(c['feedback_p'])}</p>
+        <p class="i-github">{github}</p>
+      </div>
       <form class="i-form" data-formspree="mojzlrke" data-track="kleaner-feedback" novalidate>
         <fieldset class="i-types">
           <legend>{text(c['feedback_type'])}</legend>{types}
@@ -506,37 +697,9 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
         <button type="submit" class="btn primary">{text(d['form.send'])}</button>
       </form>
-      <p class="i-github">{github}</p>
-    </section>
+    </div></section>
 
-    <section class="i-stats" data-stats="/data/kleaner-downloads.json" data-s="{attr(json.dumps(st, ensure_ascii=False))}" style="--i:6" hidden>
-      <h2>{text(st['h'])}</h2>
-      <p class="st-note">{text(st['note'])} <span data-st="updated"></span></p>
-      <div class="st-kpis" data-st="kpis"></div>
-      <figure class="st-card" data-st="timeline">
-        <figcaption><h3>{text(st['t_timeline'])}</h3><p>{text(st['timeline_note'])}</p></figcaption>
-        <div class="st-plot"></div>
-      </figure>
-      <figure class="st-card" data-st="versions">
-        <figcaption><h3>{text(st['t_versions'])}</h3><p>{text(st['versions_note'])}</p></figcaption>
-        <ul class="st-legend"><li><i class="st-key"></i>{text(st['stable'])}</li><li><i class="st-key pre"></i>{text(st['pre'])}</li></ul>
-        <div class="st-plot"></div>
-      </figure>
-      <figure class="st-card" data-st="daily">
-        <figcaption><h3>{text(st['t_daily'])}</h3><p>{text(st['daily_note'])}</p></figcaption>
-        <div class="st-plot"></div>
-      </figure>
-      <figure class="st-card" data-st="stars">
-        <figcaption><h3>{text(st['t_stars'])}</h3><p>{text(st['stars_note'])}</p></figcaption>
-        <div class="st-plot"></div>
-      </figure>
-      <details class="st-table">
-        <summary>{text(st['table'])}</summary>
-        <div data-st="tables"></div>
-      </details>
-    </section>
-
-    <section class="i-signing" id="code-signing-policy" style="--i:7">
+    <section class="i-signing" id="code-signing-policy"><div class="k-in">
       <h2>{text(c['signing']['h'])}</h2>
       <ul>
         <li>{text(c['signing']['build'])} <a href="https://github.com/{data['repo']}/blob/main/.github/workflows/release.yml" target="_blank" rel="noopener">{text(c['signing']['workflow'])} ↗</a></li>
@@ -544,37 +707,36 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
         <li>{text(c['signing']['privacy'])} <a href="/kleaner/privacy/">{text(c['signing']['privacy_link'])}</a></li>
         <li>{text(c['signing']['status'])}</li>
       </ul>
-    </section>
-
-    <section class="i-versions" style="--i:7">
-      <details>
-        <summary>{text(c['versions'])}</summary>
-        <ul data-dl="list"><li><a href="{rel}" target="_blank" rel="noopener">GitHub Releases ↗</a></li></ul>
-      </details>
-      <p class="i-more"><a href="{doc_url('index', lang)}">{text(c['docs'])}</a></p>
-      <p class="i-more"><a href="{project}">{text(c['more'])}</a></p>
-    </section>
-  </main>'''
-    url = SITE + (en_path if lang == 'en' else fr_url(en_path))
-    # Dernière version stable, lue dans l'instantané quotidien des releases (data/, mis à jour par stats.yml qui relance ce build)
-    rels = json.loads(read(ROOT / 'data' / 'kleaner-downloads.json'))['releases']
-    tag, latest = max(((t, r) for t, r in rels.items() if not r['pre']), key=lambda x: x[1]['date'])
-    # Logiciel + questions fréquentes : Google peut afficher les questions directement dans ses résultats
+      <p class="k-small"><a href="{here('/projects/kleaner.html')}">{text(c['more'])}</a></p>
+    </div></section>
+  </main>"""
+    url = SITE + here(en_path)
+    shots = [s['src'] for s in next(x for x in json.loads(read(BUILD / 'projects.json')) if x['slug'] == 'kleaner')['shots']]
+    author = {'@type': 'Person', 'name': 'Matthieu Izac', 'url': SITE + '/'}
+    # Logiciel, fil d'Ariane et questions fréquentes : mêmes informations que le texte visible
     schema = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'SoftwareApplication', 'name': 'Kleaner', 'description': c['description'], 'url': url,
+        {'@type': 'SoftwareApplication', '@id': url + '#app', 'name': 'Kleaner', 'description': p['def_p'], 'url': url,
          'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Windows 10, Windows 11',
-         'softwareVersion': tag.lstrip('v'), 'dateModified': latest['date'][:10],
+         'softwareVersion': version, 'datePublished': snap['launch'][:10], 'dateModified': latest['date'][:10],
          'softwareRequirements': 'Windows 10 or 11, 64-bit', 'license': 'https://opensource.org/licenses/MIT',
-         'screenshot': [SITE + shot['src']] + [SITE + s['src'] for s in shots],
-         'keywords': ', '.join(data['keywords'][lang]), 'image': SITE + shot['src'],
-         'downloadUrl': rel, 'inLanguage': lang, 'isAccessibleForFree': True,
-         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
-         'author': {'@type': 'Person', 'name': 'Matthieu Izac', 'url': SITE + '/'}},
+         'featureList': c['cleans'], 'screenshot': [SITE + s for s in shots],
+         'keywords': ', '.join(data['keywords'][lang]), 'image': SITE + shots[0],
+         'downloadUrl': files['setup'], 'installUrl': url, 'releaseNotes': f'{rel}/tag/{tag}',
+         'softwareHelp': {'@type': 'CreativeWork', 'url': SITE + doc_url('index', lang)},
+         'sameAs': f'https://github.com/{data["repo"]}', 'inLanguage': lang, 'isAccessibleForFree': True,
+         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}, 'author': author, 'publisher': author},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'swaks', 'item': SITE + home},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Kleaner', 'item': url}]},
         {'@type': 'FAQPage', 'inLanguage': lang, 'mainEntity': [
             {'@type': 'Question', 'name': x['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': x['a']}} for x in c['questions']]},
     ]}
-    return shell(lang, en_path, c['title'], c['description'], f'{SITE}/img/og/kleaner.png', schema, main,
+    page = shell(lang, en_path, c['title'], c['description'], f'{SITE}/img/og/kleaner.png', schema, main,
                  home_page, head_snippet, ui_dict, back=home, suffix=False)
+    page = page.replace('  <link rel="stylesheet" href="/assets/project.css" />',
+                        '  <link rel="stylesheet" href="/assets/project.css" />\n  <link rel="stylesheet" href="/assets/kleaner.css" />', 1)
+    return page.replace('  <script defer src="/assets/site.js"></script>',
+                        '  <script defer src="/assets/site.js"></script>\n  <script defer src="/assets/kleaner.js"></script>', 1)
 
 
 def build_install(home_dict: dict) -> None:
@@ -606,14 +768,6 @@ def guides_data() -> dict:
 def guide_url(slug: str, lang: str) -> str:
     p = f'/guides/{slug}.html'
     return p if lang == 'en' else fr_url(p)
-
-
-def guides_list(lang: str) -> str:
-    """Encart « Guides » de la page d'installation de Kleaner (liens internes vers les guides)."""
-    data = guides_data()
-    items = ''.join(f'\n        <li><a href="{guide_url(g["slug"], lang)}">{text(g[lang]["h1"])} →</a></li>' for g in data['guides'])
-    return (f'<section class="i-guides" style="--i:4">\n      <h2>{text(data["ui"][lang]["list_h"])}</h2>'
-            f'\n      <ul>{items}\n      </ul>\n    </section>')
 
 
 def guide_page(g: dict, data: dict, lang: str, home_page: str, head_snippet: str, ui_dict: dict) -> str:
@@ -941,7 +1095,7 @@ def build_sitemap(projects: list, guides: list, docs: list) -> None:
 # ---------------------------------------------------------------------------
 #  Cache (versions des fichiers) et CSP (empreintes des scripts)
 # ---------------------------------------------------------------------------
-ASSETS = ('site.css', 'site.js', 'project.css', 'lang.js')
+ASSETS = ('site.css', 'site.js', 'project.css', 'lang.js', 'kleaner.css', 'kleaner.js', 'laptop3d.js', 'three.min.js')
 
 
 def served_pages() -> list:

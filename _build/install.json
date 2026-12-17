@@ -35,26 +35,7 @@
   "en": {
     "title": "Kleaner: free, fast and safe Windows PC cleaner",
     "description": "Free PC cleaner for Windows 10 and 11: Kleaner frees up disk space fast, without breaking anything. Caches, temp files, duplicates. No ads, no account.",
-    "kicker": "Free Windows cleaner",
     "tagline": "Free up disk space on your PC, fast and without breaking anything.",
-    "points": [
-      {
-        "h": "Fast and effective",
-        "p": "Scans your drive in seconds and finds what really takes up space: caches, temporary files, old downloads, duplicates."
-      },
-      {
-        "h": "It explains before it deletes",
-        "p": "Every large file gets a clear verdict: safe to delete, uninstall it properly, or leave it alone."
-      },
-      {
-        "h": "Nothing goes behind your back",
-        "p": "Nothing is ticked in advance. Your own files only go to the Recycle Bin, and can come back."
-      },
-      {
-        "h": "Private and free",
-        "p": "No account, no ads, nothing sent from your PC. Free, for good."
-      }
-    ],
     "cleans_h": "What Kleaner cleans",
     "cleans": [
       "Temporary files of Windows and your apps",
@@ -64,7 +45,7 @@
       "Leftovers of uninstalled programs",
       "Duplicate photos, videos and documents",
       "Old code project folders (node_modules, .venv…)",
-      "Over 1,100 programs covered by the community catalog"
+      "About 1,100 programs covered by the community catalog"
     ],
     "steps": "Install Kleaner in 3 steps",
     "faq": "Frequently asked questions",
@@ -160,31 +141,353 @@
       "versions_note": "Per version, installer and portable together.",
       "stars_note": "Cumulative total since launch.",
       "timeline_note": "Each dot is a release."
+    },
+    "page": {
+      "h1": "Kleaner, the free PC cleaner for Windows",
+      "tagline": "Free up disk space, fast and without breaking anything. Try it here before you download it.",
+      "crumb": "Breadcrumb",
+      "nav_label": "Page sections",
+      "nav": [
+        [
+          "definition",
+          "Overview"
+        ],
+        [
+          "security",
+          "Safety"
+        ],
+        [
+          "compare",
+          "Comparison"
+        ],
+        [
+          "guides",
+          "Guides"
+        ],
+        [
+          "faq",
+          "FAQ"
+        ]
+      ],
+      "demo": {
+        "label": "Kleaner demo",
+        "note": "Demo with sample data. Nothing is read or deleted on your PC.",
+        "tour_label": "Guided tour",
+        "tour": [
+          "1. Scan",
+          "2. Check",
+          "3. Clean"
+        ],
+        "views_label": "Laptop view",
+        "views": [
+          [
+            "face",
+            "Front"
+          ],
+          [
+            "quart",
+            "Three-quarter"
+          ],
+          [
+            "cote",
+            "Side"
+          ],
+          [
+            "ferme",
+            "Close"
+          ]
+        ],
+        "grab": "Grab the laptop by its keyboard or edge to turn it.",
+        "canvas": "3D laptop you can turn",
+        "screens_label": "Kleaner screens",
+        "screens": [
+          [
+            "home",
+            "Home"
+          ],
+          [
+            "scan",
+            "Scan"
+          ],
+          [
+            "clean",
+            "Cleanup"
+          ],
+          [
+            "health",
+            "Health & security"
+          ]
+        ],
+        "drives": "Your drives",
+        "free_of": "{free} GB free of {total} GB",
+        "used": "{n}% used",
+        "todo": "What you can do",
+        "safe": "Clean risk-free",
+        "safe_note": "Ticks the risk-free items and shows you the list: nothing is deleted before you confirm.",
+        "big": "Review your largest files",
+        "see": "See",
+        "scan_hint": "Click a file to read its verdict.",
+        "gb": "GB",
+        "by_type": "Recoverable space by type",
+        "recoverable": "Recoverable",
+        "selection": "Selected",
+        "cats": {
+          "dev": "Developer tools",
+          "windows": "Windows",
+          "apps": "Apps",
+          "browsers": "Browsers"
+        },
+        "tick": "Tick risk-free items",
+        "run": "Clean {n} GB",
+        "reset": "Start over",
+        "nothing": "Nothing ticked yet",
+        "freed": "{n} GB freed: C: now has {free} GB free.",
+        "verdicts": {
+          "safe": "Deletable",
+          "cleanup": "Clean",
+          "uninstall": "Uninstall",
+          "breaks": "Breaks",
+          "personal": "Personal",
+          "system": "System"
+        },
+        "why": [
+          "Docker Desktop virtual disk. If you delete it, every container and the data in its volumes is lost.",
+          "Steam game. Deleting by hand breaks the game and Steam still thinks it is installed: uninstall it from Steam.",
+          "AI model downloaded by Hugging Face. It is downloaded again the next time a program needs it.",
+          "Your personal files. Only you know if you still need them.",
+          "Windows virtual memory, used when RAM is full. Leave it.",
+          "Memory dump written after a blue screen. Useless, unless someone needs to analyse that crash."
+        ],
+        "health_intro": "A read-only check-up: Kleaner changes nothing here and is not an antivirus.",
+        "health": [
+          [
+            "Application crashes (30 days)",
+            "OldPlayer.exe ×14, Overlay.exe ×3",
+            "warn"
+          ],
+          [
+            "Restart pending",
+            "Windows is waiting for a restart to finish installing updates.",
+            "warn"
+          ],
+          [
+            "Blue screens (30 days)",
+            "None",
+            "ok"
+          ],
+          [
+            "SSD drive",
+            "Healthy, wear 6%",
+            "ok"
+          ]
+        ],
+        "ok": "OK",
+        "warn": "Check"
+      },
+      "def_h": "What is Kleaner?",
+      "def_p": "Kleaner is a free, open source program that frees up disk space on Windows 10 and 11. It finds caches, temporary files, duplicates and leftovers of old programs, explains each item, then deletes only what you approve. Your personal files only go to the Recycle Bin.",
+      "facts": [
+        [
+          "Price",
+          "Free, no ads"
+        ],
+        [
+          "License",
+          "MIT, public code"
+        ],
+        [
+          "System",
+          "Windows 10 and 11, 64-bit"
+        ],
+        [
+          "Account",
+          "None"
+        ],
+        [
+          "Languages",
+          "8"
+        ],
+        [
+          "Latest version",
+          "{version}"
+        ]
+      ],
+      "map_h": "What Kleaner cleans",
+      "map_p": "Each block is as big as the space it takes on a sample PC. Click one to see what it is.",
+      "map": {
+        "dev": [
+          "Developer tools",
+          "Caches of npm, pip, NuGet, Gradle or Cargo. Packages download again when needed."
+        ],
+        "projects": [
+          "Old code projects",
+          "node_modules, .venv or build folders untouched for 3 months. Your tools rebuild them, and Kleaner gives you the command."
+        ],
+        "leftovers": [
+          "Program leftovers",
+          "Folders no installed program uses any more. They go to the Recycle Bin."
+        ],
+        "windows": [
+          "Windows",
+          "Temporary files, thumbnails, crash reports, the Windows Update cache and old installation files."
+        ],
+        "apps": [
+          "Apps",
+          "Caches of Discord, Slack, Teams, VS Code or Steam. About 1,100 more programs are covered by the community catalog."
+        ],
+        "browsers": [
+          "Browsers",
+          "Caches of Chrome, Edge, Brave, Opera or Firefox, without logging you out of your sites."
+        ]
+      },
+      "map_also": "Also: Recycle Bin, memory dumps, and duplicate photos, videos and documents.",
+      "quiz_h": "Delete or keep?",
+      "quiz_p": "Kleaner answers for every large file. Try it without Kleaner first.",
+      "quiz_n": "File {n} of {t}",
+      "quiz_score": "Score: {n}",
+      "delete": "Delete",
+      "keep": "Keep",
+      "right": "Well spotted.",
+      "wrong": "Not this time.",
+      "next": "Next file",
+      "again": "Play again",
+      "quiz": [
+        "You can delete it. It is the previous Windows version, kept after a major update: without it, you can no longer roll back. Use Kleaner or Settings, because File Explorer refuses.",
+        "Keep it. It is the Windows component store: deleting anything inside breaks Windows and its updates.",
+        "You can delete it. It is a memory dump written after a blue screen.",
+        "Keep it. This folder holds your passwords, history, cookies and extensions. Only its cache is safe to clean.",
+        "Keep it. It is Windows virtual memory, used when RAM is full.",
+        "You can delete it. It is a cache: npm downloads packages again when needed."
+      ],
+      "sec_h": "Is Kleaner safe?",
+      "sec_p": "Yes. The code is public, nothing is ticked in advance and your personal files go through the Recycle Bin.",
+      "sec": [
+        [
+          "Public code",
+          "Anyone can read what Kleaner does, on GitHub."
+        ],
+        [
+          "Built by GitHub",
+          "No file is built or uploaded by hand."
+        ],
+        [
+          "Published hash",
+          "A SHA-256 next to every file, to check your download."
+        ],
+        [
+          "Offline on your PC",
+          "Its only network access is the update check, optional and off by default."
+        ]
+      ],
+      "cmp_h": "Kleaner, CCleaner or the Windows tool?",
+      "cmp_p": "All three free up space. The difference is what they explain and what they do without you.",
+      "cmp": [
+        [
+          "",
+          "Kleaner",
+          "CCleaner",
+          "Storage Sense"
+        ],
+        [
+          "Price",
+          "Free",
+          "Free version, paid options",
+          "Included in Windows"
+        ],
+        [
+          "Public source code",
+          "Yes, MIT license",
+          "No",
+          "No"
+        ],
+        [
+          "Verdict on every large file",
+          "Yes",
+          "No",
+          "No"
+        ],
+        [
+          "Registry cleaner",
+          "No, on purpose",
+          "Yes",
+          "No"
+        ],
+        [
+          "Usage statistics sent",
+          "None",
+          "Yes, can be turned off",
+          "Not stated by Microsoft"
+        ],
+        [
+          "Automatic cleaning",
+          "No, only when you ask",
+          "Yes, in the Pro version",
+          "Yes"
+        ],
+        [
+          "Portable version",
+          "Yes",
+          "Yes",
+          "Built into Windows"
+        ]
+      ],
+      "cmp_src": "Checked on {date}. Sources:",
+      "cmp_more": "Read the detailed comparison",
+      "dl_h": "Download Kleaner for Windows",
+      "dl_switch": "Version to download",
+      "dl": [
+        [
+          "setup",
+          "Installer",
+          "Added to the Start menu and Windows apps, and updates in one click. Recommended.",
+          "Download the installer"
+        ],
+        [
+          "portable",
+          "Portable",
+          "A single file that runs without installing anything. Handy on a USB stick.",
+          "Download the portable version"
+        ]
+      ],
+      "sha": "SHA-256",
+      "verify": "Check your download",
+      "ss_h": "Windows will warn you: practise here",
+      "ss_p": "Kleaner is not signed yet. Here is the screen you will see, simulated.",
+      "ss_tag": "Simulation",
+      "ss": [
+        [
+          "Windows protected your PC",
+          "Click the underlined link.",
+          "More info"
+        ],
+        [
+          "Windows protected your PC",
+          "The button appears: click it.",
+          "Run anyway"
+        ],
+        [
+          "That’s it.",
+          "The installation starts.",
+          "Start over"
+        ]
+      ],
+      "guides_h": "Is a folder taking too much space?",
+      "guides_p": "Find it in the list: each row opens its guide.",
+      "guides": {
+        "delete-windows-old": "Deletable",
+        "winsxs-temp-windows-bt": "Never by hand",
+        "hiberfil-sys": "With a command",
+        "appdata-too-big": "Partly",
+        "free-up-space-windows-11": "Where to start",
+        "ccleaner-alternative": "To compare"
+      },
+      "stats_p": "{total} downloads, {stars} GitHub stars and {versions} versions published, {stable} of them stable, as of {date}."
     }
   },
   "fr": {
     "title": "Kleaner : nettoyeur PC Windows gratuit, rapide et sûr",
     "description": "Nettoyeur PC gratuit pour Windows 10 et 11 : Kleaner libère de l'espace disque, vite et sans rien casser. Caches, fichiers temporaires, doublons. Sans pub.",
-    "kicker": "Nettoyeur Windows gratuit",
     "tagline": "Libère de l'espace disque sur ton PC, vite et sans rien casser.",
-    "points": [
-      {
-        "h": "Rapide et efficace",
-        "p": "Analyse ton disque en quelques secondes et trouve ce qui prend vraiment de la place : caches, fichiers temporaires, vieux téléchargements, doublons."
-      },
-      {
-        "h": "Il explique avant de supprimer",
-        "p": "Chaque gros fichier reçoit un verdict clair : à supprimer sans risque, à désinstaller proprement, ou à laisser tranquille."
-      },
-      {
-        "h": "Rien dans ton dos",
-        "p": "Rien n'est coché d'avance. Tes fichiers ne vont qu'à la Corbeille, et peuvent revenir."
-      },
-      {
-        "h": "Privé et gratuit",
-        "p": "Pas de compte, pas de pub, rien n'est envoyé depuis ton PC. Gratuit, pour de bon."
-      }
-    ],
     "cleans_h": "Ce que Kleaner nettoie",
     "cleans": [
       "Fichiers temporaires de Windows et des applications",
@@ -194,7 +497,7 @@
       "Restes de programmes désinstallés",
       "Doublons de photos, vidéos et documents",
       "Vieux dossiers de projets de code (node_modules, .venv…)",
-      "Plus de 1 100 logiciels couverts par le catalogue communautaire"
+      "Environ 1 100 logiciels couverts par le catalogue communautaire"
     ],
     "steps": "Installer Kleaner en 3 étapes",
     "faq": "Questions fréquentes",
@@ -290,6 +593,478 @@
       "versions_note": "Par version, installateur et portable ensemble.",
       "stars_note": "Total cumulé depuis le lancement.",
       "timeline_note": "Chaque point est une version."
+    },
+    "page": {
+      "h1": "Kleaner, le nettoyeur PC gratuit pour Windows",
+      "tagline": "Libère de l'espace disque, vite et sans rien casser. Essaie-le ici, avant de le télécharger.",
+      "crumb": "Fil d'Ariane",
+      "nav_label": "Sections de la page",
+      "nav": [
+        [
+          "definition",
+          "Présentation"
+        ],
+        [
+          "security",
+          "Sécurité"
+        ],
+        [
+          "compare",
+          "Comparatif"
+        ],
+        [
+          "guides",
+          "Guides"
+        ],
+        [
+          "faq",
+          "FAQ"
+        ]
+      ],
+      "demo": {
+        "label": "Démo de Kleaner",
+        "note": "Démo avec des données d'exemple. Rien n'est lu ni supprimé sur ton PC.",
+        "tour_label": "Visite guidée",
+        "tour": [
+          "1. Analyser",
+          "2. Vérifier",
+          "3. Nettoyer"
+        ],
+        "views_label": "Vue de l'ordinateur",
+        "views": [
+          [
+            "face",
+            "De face"
+          ],
+          [
+            "quart",
+            "De trois quarts"
+          ],
+          [
+            "cote",
+            "De côté"
+          ],
+          [
+            "ferme",
+            "Fermer"
+          ]
+        ],
+        "grab": "Attrape l'ordinateur par le clavier ou le bord pour le faire tourner.",
+        "canvas": "Ordinateur portable en 3D, à faire tourner",
+        "screens_label": "Écrans de Kleaner",
+        "screens": [
+          [
+            "home",
+            "Accueil"
+          ],
+          [
+            "scan",
+            "Analyse"
+          ],
+          [
+            "clean",
+            "Nettoyage"
+          ],
+          [
+            "health",
+            "Santé et sécurité"
+          ]
+        ],
+        "drives": "Tes disques",
+        "free_of": "{free} Go libres sur {total} Go",
+        "used": "{n} % utilisé",
+        "todo": "Ce que tu peux faire",
+        "safe": "Nettoyer sans risque",
+        "safe_note": "Coche les éléments sans risque et te montre la liste : rien n'est supprimé avant ta confirmation.",
+        "big": "Passer en revue tes plus gros fichiers",
+        "see": "Voir",
+        "scan_hint": "Clique sur un fichier pour lire son verdict.",
+        "gb": "Go",
+        "by_type": "Espace récupérable par type",
+        "recoverable": "Récupérable",
+        "selection": "Sélection",
+        "cats": {
+          "dev": "Outils de développement",
+          "windows": "Windows",
+          "apps": "Applications",
+          "browsers": "Navigateurs"
+        },
+        "tick": "Cocher les éléments sans risque",
+        "run": "Nettoyer {n} Go",
+        "reset": "Recommencer",
+        "nothing": "Rien de coché pour l'instant",
+        "freed": "{n} Go libérés : C: a maintenant {free} Go libres.",
+        "verdicts": {
+          "safe": "Supprimable",
+          "cleanup": "À nettoyer",
+          "uninstall": "À désinstaller",
+          "breaks": "Casse",
+          "personal": "Perso",
+          "system": "Système"
+        },
+        "why": [
+          "Disque virtuel de Docker Desktop. Si tu le supprimes, tous les conteneurs et les données de leurs volumes sont perdus.",
+          "Jeu Steam. Supprimer à la main casse le jeu et Steam le croit toujours installé : désinstalle-le depuis Steam.",
+          "Modèle d'IA téléchargé par Hugging Face. Il est retéléchargé la prochaine fois qu'un programme en a besoin.",
+          "Tes fichiers personnels. Toi seul sais si tu en as encore besoin.",
+          "Mémoire virtuelle de Windows, utilisée quand la RAM est pleine. Laisse-la.",
+          "Copie de la mémoire écrite après un écran bleu. Inutile, sauf si quelqu'un doit analyser ce plantage."
+        ],
+        "health_intro": "Un bilan en lecture seule : Kleaner ne change rien ici et n'est pas un antivirus.",
+        "health": [
+          [
+            "Plantages d'applications (30 jours)",
+            "OldPlayer.exe ×14, Overlay.exe ×3",
+            "warn"
+          ],
+          [
+            "Redémarrage en attente",
+            "Windows attend un redémarrage pour finir ses mises à jour.",
+            "warn"
+          ],
+          [
+            "Écrans bleus (30 jours)",
+            "Aucun",
+            "ok"
+          ],
+          [
+            "Disque SSD",
+            "Sain, usure 6 %",
+            "ok"
+          ]
+        ],
+        "ok": "OK",
+        "warn": "À voir"
+      },
+      "def_h": "Qu'est-ce que Kleaner ?",
+      "def_p": "Kleaner est un logiciel gratuit et open source qui libère de l'espace disque sur Windows 10 et 11. Il repère les caches, les fichiers temporaires, les doublons et les restes de programmes, explique chaque élément, puis supprime seulement ce que tu valides. Tes fichiers personnels ne vont qu'à la Corbeille.",
+      "facts": [
+        [
+          "Prix",
+          "Gratuit, sans pub"
+        ],
+        [
+          "Licence",
+          "MIT, code public"
+        ],
+        [
+          "Système",
+          "Windows 10 et 11, 64 bits"
+        ],
+        [
+          "Compte",
+          "Aucun"
+        ],
+        [
+          "Langues",
+          "8"
+        ],
+        [
+          "Dernière version",
+          "{version}"
+        ]
+      ],
+      "map_h": "Ce que Kleaner nettoie",
+      "map_p": "Chaque bloc a la taille de ce qu'il occupe sur un PC d'exemple. Clique pour savoir ce que c'est.",
+      "map": {
+        "dev": [
+          "Outils de développement",
+          "Caches de npm, pip, NuGet, Gradle ou Cargo. Les paquets se retéléchargent au besoin."
+        ],
+        "projects": [
+          "Vieux projets de code",
+          "Dossiers node_modules, .venv ou de build pas touchés depuis 3 mois. Tes outils les recréent, et Kleaner te donne la commande."
+        ],
+        "leftovers": [
+          "Restes de programmes",
+          "Dossiers qu'aucun programme installé n'utilise plus. Ils vont à la Corbeille."
+        ],
+        "windows": [
+          "Windows",
+          "Fichiers temporaires, miniatures, rapports de plantage, cache de Windows Update et anciens fichiers d'installation."
+        ],
+        "apps": [
+          "Applications",
+          "Caches de Discord, Slack, Teams, VS Code ou Steam. Environ 1 100 autres programmes sont couverts par le catalogue communautaire."
+        ],
+        "browsers": [
+          "Navigateurs",
+          "Caches de Chrome, Edge, Brave, Opera ou Firefox, sans te déconnecter de tes sites."
+        ]
+      },
+      "map_also": "Aussi : Corbeille, vidages mémoire, et doublons de photos, vidéos et documents.",
+      "quiz_h": "Supprimer ou garder ?",
+      "quiz_p": "Kleaner répond pour chaque gros fichier. À toi d'essayer sans lui.",
+      "quiz_n": "Fichier {n} sur {t}",
+      "quiz_score": "Score : {n}",
+      "delete": "Supprimer",
+      "keep": "Garder",
+      "right": "Bien vu.",
+      "wrong": "Raté.",
+      "next": "Fichier suivant",
+      "again": "Rejouer",
+      "quiz": [
+        "Tu peux le supprimer. C'est l'ancienne version de Windows, gardée après une grosse mise à jour : sans elle, plus de retour en arrière. Passe par Kleaner ou les Paramètres, car l'Explorateur refuse.",
+        "À garder. C'est le magasin de composants de Windows : supprimer quoi que ce soit dedans casse Windows et ses mises à jour.",
+        "Tu peux le supprimer. C'est une copie de la mémoire écrite après un écran bleu.",
+        "À garder. Ce dossier contient tes mots de passe, ton historique, tes cookies et tes extensions. Seul son cache est sans risque.",
+        "À garder. C'est la mémoire virtuelle de Windows, utilisée quand la RAM est pleine.",
+        "Tu peux le supprimer. C'est un cache : npm retélécharge les paquets au besoin."
+      ],
+      "sec_h": "Est-ce que Kleaner est sûr ?",
+      "sec_p": "Oui. Le code est public, rien n'est coché d'avance et tes fichiers personnels passent par la Corbeille.",
+      "sec": [
+        [
+          "Code public",
+          "Tout le monde peut lire ce que fait Kleaner, sur GitHub."
+        ],
+        [
+          "Construit par GitHub",
+          "Aucun fichier n'est fabriqué ni envoyé à la main."
+        ],
+        [
+          "Empreinte publiée",
+          "Un SHA-256 à côté de chaque fichier, pour vérifier ton téléchargement."
+        ],
+        [
+          "Hors ligne chez toi",
+          "Seul accès réseau : la vérification de mise à jour, facultative et désactivée par défaut."
+        ]
+      ],
+      "cmp_h": "Kleaner, CCleaner ou l'outil de Windows ?",
+      "cmp_p": "Les trois libèrent de la place. La différence est dans ce qu'ils t'expliquent et ce qu'ils font sans toi.",
+      "cmp": [
+        [
+          "",
+          "Kleaner",
+          "CCleaner",
+          "Assistant de stockage"
+        ],
+        [
+          "Prix",
+          "Gratuit",
+          "Version gratuite, options payantes",
+          "Inclus dans Windows"
+        ],
+        [
+          "Code source public",
+          "Oui, licence MIT",
+          "Non",
+          "Non"
+        ],
+        [
+          "Verdict sur chaque gros fichier",
+          "Oui",
+          "Non",
+          "Non"
+        ],
+        [
+          "Nettoyeur de registre",
+          "Non, volontairement",
+          "Oui",
+          "Non"
+        ],
+        [
+          "Statistiques d'usage envoyées",
+          "Aucune",
+          "Oui, désactivables",
+          "Non précisé par Microsoft"
+        ],
+        [
+          "Nettoyage automatique",
+          "Non, toujours à ta demande",
+          "Oui, en version Pro",
+          "Oui"
+        ],
+        [
+          "Version portable",
+          "Oui",
+          "Oui",
+          "Intégré à Windows"
+        ]
+      ],
+      "cmp_src": "Vérifié le {date}. Sources :",
+      "cmp_more": "Lire le comparatif détaillé",
+      "dl_h": "Télécharger Kleaner pour Windows",
+      "dl_switch": "Version à télécharger",
+      "dl": [
+        [
+          "setup",
+          "Installateur",
+          "S'ajoute au menu Démarrer et aux applications de Windows, et se met à jour en un clic. Recommandé.",
+          "Télécharger l'installateur"
+        ],
+        [
+          "portable",
+          "Portable",
+          "Un seul fichier, qui se lance sans rien installer. Pratique sur une clé USB.",
+          "Télécharger la version portable"
+        ]
+      ],
+      "sha": "SHA-256",
+      "verify": "Vérifier ton téléchargement",
+      "ss_h": "Windows va t'avertir : entraîne-toi",
+      "ss_p": "Kleaner n'est pas encore signé. Voici l'écran que tu verras, en simulation.",
+      "ss_tag": "Simulation",
+      "ss": [
+        [
+          "Windows a protégé votre ordinateur",
+          "Clique sur le lien souligné.",
+          "Informations complémentaires"
+        ],
+        [
+          "Windows a protégé votre ordinateur",
+          "Le bouton apparaît : clique dessus.",
+          "Exécuter quand même"
+        ],
+        [
+          "C'est tout.",
+          "L'installation démarre.",
+          "Revoir"
+        ]
+      ],
+      "guides_h": "Un dossier prend trop de place ?",
+      "guides_p": "Trouve-le dans la liste : chaque ligne ouvre son guide.",
+      "guides": {
+        "delete-windows-old": "Supprimable",
+        "winsxs-temp-windows-bt": "Jamais à la main",
+        "hiberfil-sys": "Avec une commande",
+        "appdata-too-big": "En partie",
+        "free-up-space-windows-11": "Par où commencer",
+        "ccleaner-alternative": "À comparer"
+      },
+      "stats_p": "{total} téléchargements, {stars} étoiles GitHub et {versions} versions publiées, dont {stable} stables, au {date}."
     }
-  }
+  },
+  "demo": {
+    "free": 112.0,
+    "total": 476,
+    "free_d": 611.0,
+    "total_d": 1000,
+    "cats": [
+      [
+        "dev",
+        12.6
+      ],
+      [
+        "windows",
+        5.2
+      ],
+      [
+        "apps",
+        2.9
+      ],
+      [
+        "browsers",
+        2.5
+      ]
+    ],
+    "files": [
+      [
+        "AppData\\Local\\Docker\\docker_data.vhdx",
+        41.2,
+        "breaks"
+      ],
+      [
+        "SteamLibrary\\common\\Big Game\\main.pak",
+        38.4,
+        "uninstall"
+      ],
+      [
+        ".cache\\huggingface\\Llama-3.1-8B",
+        14.9,
+        "cleanup"
+      ],
+      [
+        "Videos\\Holiday 2024.mp4",
+        6.8,
+        "personal"
+      ],
+      [
+        "C:\\pagefile.sys",
+        6.3,
+        "system"
+      ],
+      [
+        "C:\\Windows\\MEMORY.DMP",
+        3.5,
+        "safe"
+      ]
+    ],
+    "map": [
+      [
+        "dev",
+        12.6
+      ],
+      [
+        "projects",
+        9.5
+      ],
+      [
+        "leftovers",
+        8.7
+      ],
+      [
+        "windows",
+        5.2
+      ],
+      [
+        "apps",
+        2.9
+      ],
+      [
+        "browsers",
+        2.5
+      ]
+    ],
+    "quiz": [
+      [
+        "C:\\Windows.old",
+        "delete"
+      ],
+      [
+        "C:\\Windows\\WinSxS",
+        "keep"
+      ],
+      [
+        "C:\\Windows\\MEMORY.DMP",
+        "delete"
+      ],
+      [
+        "Google\\Chrome\\User Data",
+        "keep"
+      ],
+      [
+        "C:\\pagefile.sys",
+        "keep"
+      ],
+      [
+        "npm-cache",
+        "delete"
+      ]
+    ]
+  },
+  "guide_paths": {
+    "delete-windows-old": "C:\\Windows.old",
+    "winsxs-temp-windows-bt": "C:\\Windows\\WinSxS",
+    "hiberfil-sys": "C:\\hiberfil.sys",
+    "appdata-too-big": "C:\\Users\\…\\AppData",
+    "free-up-space-windows-11": "C:\\",
+    "ccleaner-alternative": "CCleaner"
+  },
+  "compare_checked": "2026-12-17",
+  "compare_sources": [
+    [
+      "CCleaner",
+      "https://www.ccleaner.com/ccleaner"
+    ],
+    [
+      "CCleaner Data Factsheet",
+      "https://www.ccleaner.com/about/data-factsheet"
+    ],
+    [
+      "Microsoft Support",
+      "https://support.microsoft.com/en-us/help/5000679"
+    ]
+  ]
 }

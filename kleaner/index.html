@@ -172,6 +172,7 @@
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=7d3578a8ef" />
   <link rel="stylesheet" href="/assets/project.css?v=994a05c530" />
+  <link rel="stylesheet" href="/assets/kleaner.css?v=f3239d7b4e" />
 
   <script type="application/ld+json">
 {
@@ -179,15 +180,27 @@
   "@graph": [
     {
       "@type": "SoftwareApplication",
+      "@id": "https://swaks.org/kleaner/#app",
       "name": "Kleaner",
-      "description": "Free PC cleaner for Windows 10 and 11: Kleaner frees up disk space fast, without breaking anything. Caches, temp files, duplicates. No ads, no account.",
+      "description": "Kleaner is a free, open source program that frees up disk space on Windows 10 and 11. It finds caches, temporary files, duplicates and leftovers of old programs, explains each item, then deletes only what you approve. Your personal files only go to the Recycle Bin.",
       "url": "https://swaks.org/kleaner/",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
       "softwareVersion": "1.3.3",
+      "datePublished": "2026-10-13",
       "dateModified": "2026-12-16",
       "softwareRequirements": "Windows 10 or 11, 64-bit",
       "license": "https://opensource.org/licenses/MIT",
+      "featureList": [
+        "Temporary files of Windows and your apps",
+        "Browser caches (Chrome, Edge, Firefox…), without logging you out of your sites",
+        "Windows Update cache and old Windows installation files",
+        "Recycle Bin, memory dumps and update leftovers",
+        "Leftovers of uninstalled programs",
+        "Duplicate photos, videos and documents",
+        "Old code project folders (node_modules, .venv…)",
+        "About 1,100 programs covered by the community catalog"
+      ],
       "screenshot": [
         "https://swaks.org/img/projects/kleaner-cleanup.webp",
         "https://swaks.org/img/kleaner.webp",
@@ -196,7 +209,14 @@
       ],
       "keywords": "free Windows cleaner, PC cleaner, disk cleanup, free up disk space, Windows 11 cleaner, Windows 10 cleaner, CCleaner alternative, temporary files, browser cache",
       "image": "https://swaks.org/img/projects/kleaner-cleanup.webp",
-      "downloadUrl": "https://github.com/Swaksm/Kleaner/releases",
+      "downloadUrl": "https://github.com/Swaksm/Kleaner/releases/latest/download/kleaner-setup.exe",
+      "installUrl": "https://swaks.org/kleaner/",
+      "releaseNotes": "https://github.com/Swaksm/Kleaner/releases/tag/v1.3.3",
+      "softwareHelp": {
+        "@type": "CreativeWork",
+        "url": "https://swaks.org/kleaner/docs/"
+      },
+      "sameAs": "https://github.com/Swaksm/Kleaner",
       "inLanguage": "en",
       "isAccessibleForFree": true,
       "offers": {
@@ -208,7 +228,29 @@
         "@type": "Person",
         "name": "Matthieu Izac",
         "url": "https://swaks.org/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Matthieu Izac",
+        "url": "https://swaks.org/"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "swaks",
+          "item": "https://swaks.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kleaner",
+          "item": "https://swaks.org/kleaner/"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -275,7 +317,8 @@
   ]
 }
   </script>
-  <script defer src="/assets/site.js?v=dad5c7e0ce"></script>
+  <script defer src="/assets/site.js?v=fc357b8ba8"></script>
+  <script defer src="/assets/kleaner.js?v=06514c9a0a"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="50c62680-6fe2-4654-82fd-813896edce5e" data-domains="swaks.org"></script>
 </head>
 <body class="page">
@@ -299,81 +342,185 @@
     </div>
   </header>
 
-  <main class="install" data-releases="Swaksm/Kleaner">
-    <section class="i-hero" style="--i:0">
-      <span class="i-logo" aria-hidden="true"></span>
-      <h1>Kleaner<span class="i-kicker">Free Windows cleaner</span></h1>
-      <p class="i-tagline">Free up disk space on your PC, fast and without breaking anything.</p>
-      <a class="btn primary dl-big" data-dl="setup" href="https://github.com/Swaksm/Kleaner/releases" data-umami-event="download" data-umami-event-project="kleaner" data-umami-event-variant="setup">Download Kleaner ↓</a>
-      <p class="dl-meta" data-dl="meta">Windows 10 / 11 · 64-bit · free</p>
-      <a class="dl-alt" data-dl="portable" href="https://github.com/Swaksm/Kleaner/releases" data-umami-event="download" data-umami-event-project="kleaner" data-umami-event-variant="portable">Portable version (no install)</a>
+  <main class="kl" data-releases="Swaksm/Kleaner" data-kl="{&quot;lang&quot;: &quot;en&quot;, &quot;free&quot;: 112.0, &quot;total&quot;: 476, &quot;gb&quot;: &quot;GB&quot;, &quot;free_of&quot;: &quot;{free} GB free of {total} GB&quot;, &quot;used&quot;: &quot;{n}% used&quot;, &quot;recoverable&quot;: &quot;Recoverable&quot;, &quot;selection&quot;: &quot;Selected&quot;, &quot;tick&quot;: &quot;Tick risk-free items&quot;, &quot;run&quot;: &quot;Clean {n} GB&quot;, &quot;nothing&quot;: &quot;Nothing ticked yet&quot;, &quot;freed&quot;: &quot;{n} GB freed: C: now has {free} GB free.&quot;, &quot;right&quot;: &quot;Well spotted.&quot;, &quot;wrong&quot;: &quot;Not this time.&quot;, &quot;next&quot;: &quot;Next file&quot;, &quot;again&quot;: &quot;Play again&quot;, &quot;quiz_n&quot;: &quot;File {n} of {t}&quot;, &quot;quiz_score&quot;: &quot;Score: {n}&quot;}">
+    <section class="k-hero" id="top">
+      <div class="k-in">
+        <div class="k-sub"><nav class="k-crumb" aria-label="Breadcrumb"><a href="/">swaks</a> <span aria-hidden="true">/</span> <span aria-current="page">Kleaner</span></nav>
+          <nav class="k-nav" aria-label="Page sections"><a href="#definition">Overview</a><a href="#security">Safety</a><a href="#compare">Comparison</a><a href="#guides">Guides</a><a href="#faq">FAQ</a></nav></div>
+        <h1>Kleaner, the free PC cleaner for Windows</h1>
+        <p class="k-tag">Free up disk space, fast and without breaking anything. Try it here before you download it.</p>
+        <a class="btn primary dl-big" data-dl="setup" href="https://github.com/Swaksm/Kleaner/releases/latest/download/kleaner-setup.exe" data-umami-event="download" data-umami-event-project="kleaner" data-umami-event-variant="setup">Download Kleaner ↓</a>
+        <p class="dl-meta" data-dl="meta">1.3.3 · December 16, 2026 · Windows 10 / 11 · 64-bit · free</p>
+        <div class="k-tour" role="group" aria-label="Guided tour"><button type="button" data-go="home" aria-pressed="true">1. Scan</button><button type="button" data-go="scan" aria-pressed="false">2. Check</button><button type="button" data-go="clean" aria-pressed="false">3. Clean</button></div>
+      </div>
+      <div class="k-stage" data-three="/assets/three.min.js?v=8a5f724990" data-laptop="/assets/laptop3d.js?v=3e7aea05a5" data-logo="/img/kleaner-logo.svg" role="region" aria-label="Kleaner demo">
+        <canvas role="img" aria-label="3D laptop you can turn" hidden></canvas>
+        <div class="k-lid">
+        <div class="kd" data-nosnippet>
+          <div class="kd-nav" role="group" aria-label="Kleaner screens"><p class="kd-brand"><i class="i-mark" aria-hidden="true"></i>Kleaner</p><button type="button" data-go="home" aria-pressed="true">Home</button><button type="button" data-go="scan" aria-pressed="false">Scan</button><button type="button" data-go="clean" aria-pressed="false">Cleanup</button><button type="button" data-go="health" aria-pressed="false">Health &amp; security</button></div>
+          <div class="kd-main">
+            <div data-screen="home">
+              <p class="kd-h">Home</p>
+              <div class="kd-box"><strong>Your drives</strong><div class="kd-row"><span>C:\ · <span data-kd="C-free">112.0 GB free of 476 GB</span></span><span class="mono" data-kd="C-used">76% used</span></div><div class="kd-bar warm"><i data-kd="C-bar" style="width:76.5%"></i></div><div class="kd-row"><span>D:\ · <span data-kd="D-free">611.0 GB free of 1,000 GB</span></span><span class="mono" data-kd="D-used">39% used</span></div><div class="kd-bar cool"><i data-kd="D-bar" style="width:38.9%"></i></div></div>
+              <div class="kd-box"><strong>What you can do</strong><button type="button" class="kd-btn" data-kd="safe">Clean risk-free</button><p>Ticks the risk-free items and shows you the list: nothing is deleted before you confirm.</p>
+                <button type="button" class="kd-line" data-go="scan"><span>Review your largest files</span><span>See →</span></button></div>
+            </div>
+            <div data-screen="scan" hidden>
+              <p class="kd-h">Scan</p><p>Click a file to read its verdict.</p>
+              <ul class="kd-box kd-files"><li><button type="button" class="kd-file" aria-expanded="false"><span class="mono kd-name">AppData\Local\Docker\docker_data.vhdx</span><span class="kd-verdict v-breaks">Breaks</span><span class="mono kd-size">41.2 GB</span></button><p hidden>Docker Desktop virtual disk. If you delete it, every container and the data in its volumes is lost.</p></li><li><button type="button" class="kd-file" aria-expanded="false"><span class="mono kd-name">SteamLibrary\common\Big Game\main.pak</span><span class="kd-verdict v-uninstall">Uninstall</span><span class="mono kd-size">38.4 GB</span></button><p hidden>Steam game. Deleting by hand breaks the game and Steam still thinks it is installed: uninstall it from Steam.</p></li><li><button type="button" class="kd-file" aria-expanded="false"><span class="mono kd-name">.cache\huggingface\Llama-3.1-8B</span><span class="kd-verdict v-cleanup">Clean</span><span class="mono kd-size">14.9 GB</span></button><p hidden>AI model downloaded by Hugging Face. It is downloaded again the next time a program needs it.</p></li><li><button type="button" class="kd-file" aria-expanded="false"><span class="mono kd-name">Videos\Holiday 2024.mp4</span><span class="kd-verdict v-personal">Personal</span><span class="mono kd-size">6.8 GB</span></button><p hidden>Your personal files. Only you know if you still need them.</p></li><li><button type="button" class="kd-file" aria-expanded="false"><span class="mono kd-name">C:\pagefile.sys</span><span class="kd-verdict v-system">System</span><span class="mono kd-size">6.3 GB</span></button><p hidden>Windows virtual memory, used when RAM is full. Leave it.</p></li><li><button type="button" class="kd-file" aria-expanded="true"><span class="mono kd-name">C:\Windows\MEMORY.DMP</span><span class="kd-verdict v-safe">Deletable</span><span class="mono kd-size">3.5 GB</span></button><p>Memory dump written after a blue screen. Useless, unless someone needs to analyse that crash.</p></li></ul>
+            </div>
+            <div data-screen="clean" hidden>
+              <p class="kd-h">Cleanup</p>
+              <div class="kd-box kd-clean"><div class="kd-ring"><svg viewBox="0 0 170 170" aria-hidden="true"><circle class="bg" cx="85" cy="85" r="70"/><circle class="c-dev" data-ring="dev" cx="85" cy="85" r="70" stroke-dasharray="235.9 204.0" stroke-dashoffset="-0.0"/><circle class="c-windows" data-ring="windows" cx="85" cy="85" r="70" stroke-dasharray="95.6 344.2" stroke-dashoffset="-238.9"/><circle class="c-apps" data-ring="apps" cx="85" cy="85" r="70" stroke-dasharray="52.0 387.8" stroke-dashoffset="-337.4"/><circle class="c-browsers" data-ring="browsers" cx="85" cy="85" r="70" stroke-dasharray="44.4 395.4" stroke-dashoffset="-392.4"/></svg><p><span data-kd="ring-label">Recoverable</span><b class="mono" data-kd="ring-value">23.2 GB</b></p></div>
+                <div class="kd-checks"><strong>Recoverable space by type</strong><label><input type="checkbox" data-cat="dev" data-size="12.6" autocomplete="off" /><i class="c-dev"></i><span>Developer tools</span><span class="mono" data-size-of="dev">12.6 GB</span></label><label><input type="checkbox" data-cat="windows" data-size="5.2" autocomplete="off" /><i class="c-windows"></i><span>Windows</span><span class="mono" data-size-of="windows">5.2 GB</span></label><label><input type="checkbox" data-cat="apps" data-size="2.9" autocomplete="off" /><i class="c-apps"></i><span>Apps</span><span class="mono" data-size-of="apps">2.9 GB</span></label><label><input type="checkbox" data-cat="browsers" data-size="2.5" autocomplete="off" /><i class="c-browsers"></i><span>Browsers</span><span class="mono" data-size-of="browsers">2.5 GB</span></label></div></div>
+              <div class="kd-actions"><button type="button" class="kd-btn" data-kd="run">Tick risk-free items</button><button type="button" class="kd-btn ghost" data-kd="reset">Start over</button></div>
+              <p class="kd-msg" data-kd="msg" aria-live="polite">Nothing ticked yet</p>
+            </div>
+            <div data-screen="health" hidden>
+              <p class="kd-h">Health &amp; security</p><p>A read-only check-up: Kleaner changes nothing here and is not an antivirus.</p>
+              <ul class="kd-box kd-health"><li><span><strong>Application crashes (30 days)</strong>OldPlayer.exe ×14, Overlay.exe ×3</span><em class="warn">Check</em></li><li><span><strong>Restart pending</strong>Windows is waiting for a restart to finish installing updates.</span><em class="warn">Check</em></li><li><span><strong>Blue screens (30 days)</strong>None</span><em class="ok">OK</em></li><li><span><strong>SSD drive</strong>Healthy, wear 6%</span><em class="ok">OK</em></li></ul>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="k-base" aria-hidden="true"></div>
+      </div>
+      <div class="k-in">
+        <div class="k-views"><div role="group" aria-label="Laptop view"><button type="button" data-view="face" aria-pressed="false">Front</button><button type="button" data-view="quart" aria-pressed="false">Three-quarter</button><button type="button" data-view="cote" aria-pressed="false">Side</button><button type="button" data-view="ferme" aria-pressed="false">Close</button></div><p>Grab the laptop by its keyboard or edge to turn it.</p></div>
+        <p class="k-note">Demo with sample data. Nothing is read or deleted on your PC.</p>
+      </div>
     </section>
 
-    <figure class="shot" style="--i:1"><img src="/img/projects/kleaner-cleanup.webp" srcset="/img/projects/kleaner-cleanup-640.webp 640w, /img/projects/kleaner-cleanup.webp 1280w" sizes="(max-width: 600px) calc(100vw - 2.4rem), (max-width: 760px) calc(100vw - 3.2rem), 709px" alt="Kleaner, free Windows cleaner: recoverable disk space by type" width="1280" height="800" data-tilt /></figure>
+    <section class="k-alt" id="definition"><div class="k-in">
+      <h2>What is Kleaner?</h2>
+      <p class="k-def">Kleaner is a free, open source program that frees up disk space on Windows 10 and 11. It finds caches, temporary files, duplicates and leftovers of old programs, explains each item, then deletes only what you approve. Your personal files only go to the Recycle Bin.</p>
+      <dl class="k-facts"><div><dt>Price</dt><dd>Free, no ads</dd></div><div><dt>License</dt><dd>MIT, public code</dd></div><div><dt>System</dt><dd>Windows 10 and 11, 64-bit</dd></div><div><dt>Account</dt><dd>None</dd></div><div><dt>Languages</dt><dd>8</dd></div><div><dt>Latest version</dt><dd>1.3.3</dd></div></dl>
+    </div></section>
 
-    <section class="i-points" style="--i:2">
-      <div class="i-point"><h3>Fast and effective</h3><p>Scans your drive in seconds and finds what really takes up space: caches, temporary files, old downloads, duplicates.</p></div>
-      <div class="i-point"><h3>It explains before it deletes</h3><p>Every large file gets a clear verdict: safe to delete, uninstall it properly, or leave it alone.</p></div>
-      <div class="i-point"><h3>Nothing goes behind your back</h3><p>Nothing is ticked in advance. Your own files only go to the Recycle Bin, and can come back.</p></div>
-      <div class="i-point"><h3>Private and free</h3><p>No account, no ads, nothing sent from your PC. Free, for good.</p></div>
-    </section>
-
-    <div class="gallery" style="--i:2">
-      <img src="/img/kleaner.webp" srcset="/img/kleaner-640.webp 640w, /img/kleaner.webp 1280w" sizes="(max-width: 600px) calc(100vw - 2.4rem), (max-width: 760px) calc(50vw - 2.1rem), 346px" alt="Kleaner — largest files, each with its verdict" width="1280" height="800" loading="lazy" decoding="async" data-tilt />
-      <img src="/img/projects/kleaner-home.webp" srcset="/img/projects/kleaner-home-640.webp 640w, /img/projects/kleaner-home.webp 1280w" sizes="(max-width: 600px) calc(100vw - 2.4rem), (max-width: 760px) calc(50vw - 2.1rem), 346px" alt="Kleaner — home: your drives and what you can free" width="1280" height="800" loading="lazy" decoding="async" data-tilt />
-      <img src="/img/projects/kleaner-health.webp" srcset="/img/projects/kleaner-health-640.webp 640w, /img/projects/kleaner-health.webp 1280w" sizes="(max-width: 600px) calc(100vw - 2.4rem), (max-width: 760px) calc(100vw - 3.2rem), 709px" alt="Kleaner — read-only health &amp; security check-up" width="1280" height="800" loading="lazy" decoding="async" data-tilt />
-    </div>
-
-    <section class="i-cleans" style="--i:3">
+    <section class="k-dark" id="cleans"><div class="k-in">
       <h2>What Kleaner cleans</h2>
-      <ul>
-        <li>Temporary files of Windows and your apps</li>
-        <li>Browser caches (Chrome, Edge, Firefox…), without logging you out of your sites</li>
-        <li>Windows Update cache and old Windows installation files</li>
-        <li>Recycle Bin, memory dumps and update leftovers</li>
-        <li>Leftovers of uninstalled programs</li>
-        <li>Duplicate photos, videos and documents</li>
-        <li>Old code project folders (node_modules, .venv…)</li>
-        <li>Over 1,100 programs covered by the community catalog</li>
+      <p class="k-lead">Each block is as big as the space it takes on a sample PC. Click one to see what it is.</p>
+      <ul class="k-map"><li class="m-dev" style="--s:12.6"><button type="button" data-block="dev" aria-pressed="true"><span>Developer tools</span><b>12.6 GB</b></button></li><li class="m-projects" style="--s:9.5"><button type="button" data-block="projects" aria-pressed="false"><span>Old code projects</span><b>9.5 GB</b></button></li><li class="m-leftovers" style="--s:8.7"><button type="button" data-block="leftovers" aria-pressed="false"><span>Program leftovers</span><b>8.7 GB</b></button></li><li class="m-windows" style="--s:5.2"><button type="button" data-block="windows" aria-pressed="false"><span>Windows</span><b>5.2 GB</b></button></li><li class="m-apps" style="--s:2.9"><button type="button" data-block="apps" aria-pressed="false"><span>Apps</span><b>2.9 GB</b></button></li><li class="m-browsers" style="--s:2.5"><button type="button" data-block="browsers" aria-pressed="false"><span>Browsers</span><b>2.5 GB</b></button></li></ul>
+      <dl class="k-why" aria-live="polite"><div data-why="dev" class=on><dt>Developer tools</dt><dd>Caches of npm, pip, NuGet, Gradle or Cargo. Packages download again when needed.</dd></div><div data-why="projects"><dt>Old code projects</dt><dd>node_modules, .venv or build folders untouched for 3 months. Your tools rebuild them, and Kleaner gives you the command.</dd></div><div data-why="leftovers"><dt>Program leftovers</dt><dd>Folders no installed program uses any more. They go to the Recycle Bin.</dd></div><div data-why="windows"><dt>Windows</dt><dd>Temporary files, thumbnails, crash reports, the Windows Update cache and old installation files.</dd></div><div data-why="apps"><dt>Apps</dt><dd>Caches of Discord, Slack, Teams, VS Code or Steam. About 1,100 more programs are covered by the community catalog.</dd></div><div data-why="browsers"><dt>Browsers</dt><dd>Caches of Chrome, Edge, Brave, Opera or Firefox, without logging you out of your sites.</dd></div></dl>
+      <p class="k-small">Also: Recycle Bin, memory dumps, and duplicate photos, videos and documents.</p>
+    </div></section>
+
+    <section id="quiz"><div class="k-in k-split">
+      <div><h2>Delete or keep?</h2><p class="k-lead">Kleaner answers for every large file. Try it without Kleaner first.</p></div>
+      <div class="k-quiz">
+        <p class="kq-top"><span data-kq="n"></span><span data-kq="score"></span></p>
+        <ol aria-live="polite"><li data-answer="delete" class=on><p class="kq-file mono">C:\Windows.old</p><p class="kq-why"><strong></strong> You can delete it. It is the previous Windows version, kept after a major update: without it, you can no longer roll back. Use Kleaner or Settings, because File Explorer refuses.</p></li><li data-answer="keep"><p class="kq-file mono">C:\Windows\WinSxS</p><p class="kq-why"><strong></strong> Keep it. It is the Windows component store: deleting anything inside breaks Windows and its updates.</p></li><li data-answer="delete"><p class="kq-file mono">C:\Windows\MEMORY.DMP</p><p class="kq-why"><strong></strong> You can delete it. It is a memory dump written after a blue screen.</p></li><li data-answer="keep"><p class="kq-file mono">Google\Chrome\User Data</p><p class="kq-why"><strong></strong> Keep it. This folder holds your passwords, history, cookies and extensions. Only its cache is safe to clean.</p></li><li data-answer="keep"><p class="kq-file mono">C:\pagefile.sys</p><p class="kq-why"><strong></strong> Keep it. It is Windows virtual memory, used when RAM is full.</p></li><li data-answer="delete"><p class="kq-file mono">npm-cache</p><p class="kq-why"><strong></strong> You can delete it. It is a cache: npm downloads packages again when needed.</p></li></ol>
+        <div class="kq-ask"><button type="button" class="btn primary" data-kq="delete">Delete</button><button type="button" class="btn" data-kq="keep">Keep</button></div>
+        <button type="button" class="btn" data-kq="next" hidden>Next file</button>
+      </div>
+    </div></section>
+
+    <section class="k-alt" id="security"><div class="k-in">
+      <h2>Is Kleaner safe?</h2>
+      <p class="k-lead">Yes. The code is public, nothing is ticked in advance and your personal files go through the Recycle Bin.</p>
+      <ol class="k-path"><li><h3>Public code</h3><p>Anyone can read what Kleaner does, on GitHub.</p></li><li><h3>Built by GitHub</h3><p>No file is built or uploaded by hand.</p></li><li><h3>Published hash</h3><p>A SHA-256 next to every file, to check your download.</p></li><li><h3>Offline on your PC</h3><p>Its only network access is the update check, optional and off by default.</p></li></ol>
+    </div></section>
+
+    <section id="compare"><div class="k-in">
+      <h2>Kleaner, CCleaner or the Windows tool?</h2>
+      <p class="k-lead">All three free up space. The difference is what they explain and what they do without you.</p>
+      <div class="k-table" tabindex="0" role="region" aria-label="Kleaner, CCleaner or the Windows tool?"><table><thead><tr><td></td><th scope="col">Kleaner</th><th scope="col">CCleaner</th><th scope="col">Storage Sense</th></tr></thead><tbody><tr><th scope="row">Price</th><td>Free</td><td>Free version, paid options</td><td>Included in Windows</td></tr><tr><th scope="row">Public source code</th><td>Yes, MIT license</td><td>No</td><td>No</td></tr><tr><th scope="row">Verdict on every large file</th><td>Yes</td><td>No</td><td>No</td></tr><tr><th scope="row">Registry cleaner</th><td>No, on purpose</td><td>Yes</td><td>No</td></tr><tr><th scope="row">Usage statistics sent</th><td>None</td><td>Yes, can be turned off</td><td>Not stated by Microsoft</td></tr><tr><th scope="row">Automatic cleaning</th><td>No, only when you ask</td><td>Yes, in the Pro version</td><td>Yes</td></tr><tr><th scope="row">Portable version</th><td>Yes</td><td>Yes</td><td>Built into Windows</td></tr></tbody></table></div>
+      <p class="k-small">Checked on December 17, 2026. Sources: <a href="https://www.ccleaner.com/ccleaner" target="_blank" rel="noopener">CCleaner ↗</a>, <a href="https://www.ccleaner.com/about/data-factsheet" target="_blank" rel="noopener">CCleaner Data Factsheet ↗</a>, <a href="https://support.microsoft.com/en-us/help/5000679" target="_blank" rel="noopener">Microsoft Support ↗</a>.<br /><a href="/guides/ccleaner-alternative.html">Read the detailed comparison →</a></p>
+    </div></section>
+
+    <section class="k-dark" id="download"><div class="k-in k-split">
+      <div class="k-dl">
+        <h2>Download Kleaner for Windows</h2>
+        <div class="k-switch" role="group" aria-label="Version to download"><button type="button" data-pick="setup" aria-pressed="true">Installer</button><button type="button" data-pick="portable" aria-pressed="false">Portable</button></div>
+          <div class="dl-panel on" data-panel="setup"><h3>Installer</h3><p>Added to the Start menu and Windows apps, and updates in one click. Recommended.</p>
+            <a class="btn primary dl-big" data-dl="setup" href="https://github.com/Swaksm/Kleaner/releases/latest/download/kleaner-setup.exe" data-umami-event="download" data-umami-event-project="kleaner" data-umami-event-variant="setup">Download the installer ↓</a>
+            <p class="dl-sha" data-sha="setup" hidden>SHA-256 <code></code></p></div>
+          <div class="dl-panel" data-panel="portable"><h3>Portable</h3><p>A single file that runs without installing anything. Handy on a USB stick.</p>
+            <a class="btn primary dl-big" data-dl="portable" href="https://github.com/Swaksm/Kleaner/releases/latest/download/kleaner.exe" data-umami-event="download" data-umami-event-project="kleaner" data-umami-event-variant="portable">Download the portable version ↓</a>
+            <p class="dl-sha" data-sha="portable" hidden>SHA-256 <code></code></p></div>
+        <p class="dl-meta" data-dl="meta">1.3.3 · December 16, 2026 · Windows 10 / 11 · 64-bit · free</p>
+        <p class="k-small"><a href="/kleaner/docs/install.html#check-the-download">Check your download →</a></p>
+        <div class="i-versions"><details>
+          <summary>Previous versions</summary>
+          <ul data-dl="list"><li><a href="https://github.com/Swaksm/Kleaner/releases" target="_blank" rel="noopener">GitHub Releases ↗</a></li></ul>
+        </details></div>
+      </div>
+      <div>
+        <h3>Install Kleaner in 3 steps</h3>
+        <ol class="k-steps">
+            <li>Download the installer, then open it from your Downloads folder.</li>
+            <li>If Windows says “Windows protected your PC”, click “More info”, then “Run anyway”: Kleaner is free and not signed yet.</li>
+            <li>Follow the installer. Kleaner then opens, and stays in the Start menu.</li>
+        </ol>
+        <div class="k-sim" data-nosnippet><h3>Windows will warn you: practise here</h3><p>Kleaner is not signed yet. Here is the screen you will see, simulated.</p>
+          <div class="ss" aria-live="polite"><span>Simulation</span><div><p class="ss-t">Windows protected your PC</p><p>Click the underlined link.</p><button type="button" class="ss-0">More info</button></div><div hidden><p class="ss-t">Windows protected your PC</p><p>The button appears: click it.</p><button type="button" class="ss-1">Run anyway</button></div><div hidden><p class="ss-t">That’s it.</p><p>The installation starts.</p><button type="button" class="ss-2">Start over</button></div></div></div>
+      </div>
+    </div></section>
+
+    <section id="guides"><div class="k-in">
+      <h2>Is a folder taking too much space?</h2>
+      <p class="k-lead">Find it in the list: each row opens its guide.</p>
+      <ul class="k-guides">
+        <li><a href="/guides/delete-windows-old.html"><span class="mono">C:\Windows.old</span><span>Deletable</span><span>How to delete Windows.old safely</span></a></li>
+        <li><a href="/guides/winsxs-temp-windows-bt.html"><span class="mono">C:\Windows\WinSxS</span><span>Never by hand</span><span>WinSxS, Temp, $WINDOWS.~BT: what can you delete?</span></a></li>
+        <li><a href="/guides/hiberfil-sys.html"><span class="mono">C:\hiberfil.sys</span><span>With a command</span><span>hiberfil.sys: what it is and how to remove it</span></a></li>
+        <li><a href="/guides/appdata-too-big.html"><span class="mono">C:\Users\…\AppData</span><span>Partly</span><span>AppData folder too big: what you can delete</span></a></li>
+        <li><a href="/guides/free-up-space-windows-11.html"><span class="mono">C:\</span><span>Where to start</span><span>Free up disk space on Windows 11 without breaking anything</span></a></li>
+        <li><a href="/guides/ccleaner-alternative.html"><span class="mono">CCleaner</span><span>To compare</span><span>A free, open-source alternative to CCleaner</span></a></li>
       </ul>
-    </section>
+      <p class="k-small"><a href="/kleaner/docs/">Documentation (user guide and technical reference) →</a></p>
+    </div></section>
 
-    <section class="i-steps" style="--i:3">
-      <h2>Install Kleaner in 3 steps</h2>
-      <ol>
-        <li>Download the installer, then open it from your Downloads folder.</li>
-        <li>If Windows says “Windows protected your PC”, click “More info”, then “Run anyway”: Kleaner is free and not signed yet.</li>
-        <li>Follow the installer. Kleaner then opens, and stays in the Start menu.</li>
-      </ol>
-    </section>
+    <section class="k-alt" id="numbers"><div class="k-in">
+      <h2>Kleaner in numbers</h2>
+      <p class="k-lead">1,764 downloads, 20 GitHub stars and 35 versions published, 9 of them stable, as of December 17, 2026.</p>
+      <div class="i-stats" data-stats="/data/kleaner-downloads.json" data-s="{&quot;h&quot;: &quot;Kleaner in numbers&quot;, &quot;note&quot;: &quot;Updated daily from GitHub.&quot;, &quot;updated&quot;: &quot;Updated&quot;, &quot;k_downloads&quot;: &quot;Downloads&quot;, &quot;k_stars&quot;: &quot;GitHub stars&quot;, &quot;k_versions&quot;: &quot;Versions published&quot;, &quot;k_days&quot;: &quot;Days since launch&quot;, &quot;k_launch&quot;: &quot;Launched&quot;, &quot;k_versions_sub&quot;: &quot;{n} stable&quot;, &quot;k_downloads_sub&quot;: &quot;all versions&quot;, &quot;t_timeline&quot;: &quot;Timeline&quot;, &quot;t_daily&quot;: &quot;Downloads per day&quot;, &quot;t_versions&quot;: &quot;Downloads per version&quot;, &quot;t_stars&quot;: &quot;GitHub stars&quot;, &quot;launch&quot;: &quot;Launch&quot;, &quot;stable&quot;: &quot;Stable version&quot;, &quot;pre&quot;: &quot;Pre-release&quot;, &quot;latest&quot;: &quot;Latest&quot;, &quot;today&quot;: &quot;Today&quot;, &quot;daily_empty&quot;: &quot;Daily history started on {date}. The chart fills in from tomorrow.&quot;, &quot;downloads&quot;: &quot;downloads&quot;, &quot;star&quot;: &quot;star&quot;, &quot;stars&quot;: &quot;stars&quot;, &quot;table&quot;: &quot;Show the data as a table&quot;, &quot;c_version&quot;: &quot;Version&quot;, &quot;c_date&quot;: &quot;Date&quot;, &quot;c_downloads&quot;: &quot;Downloads&quot;, &quot;c_day&quot;: &quot;Day&quot;, &quot;c_new&quot;: &quot;New downloads&quot;, &quot;c_total&quot;: &quot;Total&quot;, &quot;daily_note&quot;: &quot;Downloads gained each day, all versions together.&quot;, &quot;versions_note&quot;: &quot;Per version, installer and portable together.&quot;, &quot;stars_note&quot;: &quot;Cumulative total since launch.&quot;, &quot;timeline_note&quot;: &quot;Each dot is a release.&quot;}" hidden>
+        <p class="st-note">Updated daily from GitHub. <span data-st="updated"></span></p>
+        <div class="st-kpis" data-st="kpis"></div>
+        <figure class="st-card" data-st="timeline">
+          <figcaption><h3>Timeline</h3><p>Each dot is a release.</p></figcaption>
+          <div class="st-plot"></div>
+        </figure>
+        <div class="st-two">
+        <figure class="st-card" data-st="versions">
+          <figcaption><h3>Downloads per version</h3><p>Per version, installer and portable together.</p></figcaption><ul class="st-legend"><li><i class="st-key"></i>Stable version</li><li><i class="st-key pre"></i>Pre-release</li></ul>
+          <div class="st-plot"></div>
+        </figure>
+        <figure class="st-card" data-st="daily">
+          <figcaption><h3>Downloads per day</h3><p>Downloads gained each day, all versions together.</p></figcaption>
+          <div class="st-plot"></div>
+        </figure></div>
+        <figure class="st-card" data-st="stars">
+          <figcaption><h3>GitHub stars</h3><p>Cumulative total since launch.</p></figcaption>
+          <div class="st-plot"></div>
+        </figure>
+        <details class="st-table">
+          <summary>Show the data as a table</summary>
+          <div data-st="tables"></div>
+        </details>
+      </div>
+    </div></section>
 
-    <section class="i-faq" style="--i:4">
-      <h2>Frequently asked questions</h2>
-      <details><summary>How do I free up disk space on Windows 11?</summary><p>Open Kleaner and click “Clean risk-free”: it ticks the useless caches and temporary files, shows you the list, then deletes them. Then look at your largest files and the leftovers of old programs, each with its explanation.</p></details>
-      <details><summary>Is it really free?</summary><p>Yes. No paid version, no ads, no account. The source code is public.</p></details>
-      <details><summary>Is Kleaner a CCleaner alternative?</summary><p>Yes, a free one with no ads. The difference: Kleaner explains every file before deleting it, never “cleans” the registry and sends nothing over the Internet.</p></details>
-      <details><summary>Is it safe?</summary><p>Nothing is ticked in advance. Permanent deletion is limited to caches that rebuild themselves; your personal files only go to the Recycle Bin and can be restored.</p></details>
-      <details><summary>Why does Windows show a warning?</summary><p>Kleaner is not signed with a paid certificate yet, so Windows does not recognise it. Click “More info”, then “Run anyway”.</p></details>
-      <details><summary>Installer or portable version?</summary><p>The installer adds Kleaner to the Start menu and to Windows apps. The portable version is a single file that runs without installing anything.</p></details>
-      <details><summary>How do I uninstall it?</summary><p>Windows Settings → Apps → Kleaner → Uninstall. Or, in Kleaner: Settings → Remove Kleaner.</p></details>
-    </section>
+    <section id="faq"><div class="k-in k-split">
+      <div><h2>Frequently asked questions</h2></div>
+      <div class="i-faq">
+        <details open><summary>How do I free up disk space on Windows 11?</summary><p>Open Kleaner and click “Clean risk-free”: it ticks the useless caches and temporary files, shows you the list, then deletes them. Then look at your largest files and the leftovers of old programs, each with its explanation.</p></details>
+        <details><summary>Is it really free?</summary><p>Yes. No paid version, no ads, no account. The source code is public.</p></details>
+        <details><summary>Is Kleaner a CCleaner alternative?</summary><p>Yes, a free one with no ads. The difference: Kleaner explains every file before deleting it, never “cleans” the registry and sends nothing over the Internet.</p></details>
+        <details><summary>Is it safe?</summary><p>Nothing is ticked in advance. Permanent deletion is limited to caches that rebuild themselves; your personal files only go to the Recycle Bin and can be restored.</p></details>
+        <details><summary>Why does Windows show a warning?</summary><p>Kleaner is not signed with a paid certificate yet, so Windows does not recognise it. Click “More info”, then “Run anyway”.</p></details>
+        <details><summary>Installer or portable version?</summary><p>The installer adds Kleaner to the Start menu and to Windows apps. The portable version is a single file that runs without installing anything.</p></details>
+        <details><summary>How do I uninstall it?</summary><p>Windows Settings → Apps → Kleaner → Uninstall. Or, in Kleaner: Settings → Remove Kleaner.</p></details>
+      </div>
+    </div></section>
 
-    <section class="i-guides" style="--i:4">
-      <h2>Guides: free up space on Windows</h2>
-      <ul>
-        <li><a href="/guides/free-up-space-windows-11.html">Free up disk space on Windows 11 without breaking anything →</a></li>
-        <li><a href="/guides/winsxs-temp-windows-bt.html">WinSxS, Temp, $WINDOWS.~BT: what can you delete? →</a></li>
-        <li><a href="/guides/ccleaner-alternative.html">A free, open-source alternative to CCleaner →</a></li>
-        <li><a href="/guides/delete-windows-old.html">How to delete Windows.old safely →</a></li>
-        <li><a href="/guides/hiberfil-sys.html">hiberfil.sys: what it is and how to remove it →</a></li>
-        <li><a href="/guides/appdata-too-big.html">AppData folder too big: what you can delete →</a></li>
-      </ul>
-    </section>
-
-    <section class="i-feedback" id="feedback" style="--i:5">
-      <h2>A bug? An idea?</h2>
-      <p class="i-bye" hidden>Kleaner is uninstalled. Thanks for trying it! If you have a second: what was missing or what went wrong? (optional)</p>
-      <p class="i-sub">Tell me here, no account needed. I read every message.</p>
+    <section class="k-alt i-feedback" id="feedback"><div class="k-in k-split">
+      <div>
+        <h2>A bug? An idea?</h2>
+        <p class="i-bye" hidden>Kleaner is uninstalled. Thanks for trying it! If you have a second: what was missing or what went wrong? (optional)</p>
+        <p class="k-lead">Tell me here, no account needed. I read every message.</p>
+        <p class="i-github">Have a GitHub account? You can also <a href="https://github.com/Swaksm/Kleaner/issues/new?template=bug.yml" target="_blank" rel="noopener">report a bug ↗</a> or <a href="https://github.com/Swaksm/Kleaner/issues/new?template=idea.yml" target="_blank" rel="noopener">suggest an idea ↗</a> there.</p>
+      </div>
       <form class="i-form" data-formspree="mojzlrke" data-track="kleaner-feedback" novalidate>
         <fieldset class="i-types">
           <legend>It is about</legend>
@@ -393,37 +540,9 @@
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
         <button type="submit" class="btn primary">Send →</button>
       </form>
-      <p class="i-github">Have a GitHub account? You can also <a href="https://github.com/Swaksm/Kleaner/issues/new?template=bug.yml" target="_blank" rel="noopener">report a bug ↗</a> or <a href="https://github.com/Swaksm/Kleaner/issues/new?template=idea.yml" target="_blank" rel="noopener">suggest an idea ↗</a> there.</p>
-    </section>
+    </div></section>
 
-    <section class="i-stats" data-stats="/data/kleaner-downloads.json" data-s="{&quot;h&quot;: &quot;Kleaner in numbers&quot;, &quot;note&quot;: &quot;Updated daily from GitHub.&quot;, &quot;updated&quot;: &quot;Updated&quot;, &quot;k_downloads&quot;: &quot;Downloads&quot;, &quot;k_stars&quot;: &quot;GitHub stars&quot;, &quot;k_versions&quot;: &quot;Versions published&quot;, &quot;k_days&quot;: &quot;Days since launch&quot;, &quot;k_launch&quot;: &quot;Launched&quot;, &quot;k_versions_sub&quot;: &quot;{n} stable&quot;, &quot;k_downloads_sub&quot;: &quot;all versions&quot;, &quot;t_timeline&quot;: &quot;Timeline&quot;, &quot;t_daily&quot;: &quot;Downloads per day&quot;, &quot;t_versions&quot;: &quot;Downloads per version&quot;, &quot;t_stars&quot;: &quot;GitHub stars&quot;, &quot;launch&quot;: &quot;Launch&quot;, &quot;stable&quot;: &quot;Stable version&quot;, &quot;pre&quot;: &quot;Pre-release&quot;, &quot;latest&quot;: &quot;Latest&quot;, &quot;today&quot;: &quot;Today&quot;, &quot;daily_empty&quot;: &quot;Daily history started on {date}. The chart fills in from tomorrow.&quot;, &quot;downloads&quot;: &quot;downloads&quot;, &quot;star&quot;: &quot;star&quot;, &quot;stars&quot;: &quot;stars&quot;, &quot;table&quot;: &quot;Show the data as a table&quot;, &quot;c_version&quot;: &quot;Version&quot;, &quot;c_date&quot;: &quot;Date&quot;, &quot;c_downloads&quot;: &quot;Downloads&quot;, &quot;c_day&quot;: &quot;Day&quot;, &quot;c_new&quot;: &quot;New downloads&quot;, &quot;c_total&quot;: &quot;Total&quot;, &quot;daily_note&quot;: &quot;Downloads gained each day, all versions together.&quot;, &quot;versions_note&quot;: &quot;Per version, installer and portable together.&quot;, &quot;stars_note&quot;: &quot;Cumulative total since launch.&quot;, &quot;timeline_note&quot;: &quot;Each dot is a release.&quot;}" style="--i:6" hidden>
-      <h2>Kleaner in numbers</h2>
-      <p class="st-note">Updated daily from GitHub. <span data-st="updated"></span></p>
-      <div class="st-kpis" data-st="kpis"></div>
-      <figure class="st-card" data-st="timeline">
-        <figcaption><h3>Timeline</h3><p>Each dot is a release.</p></figcaption>
-        <div class="st-plot"></div>
-      </figure>
-      <figure class="st-card" data-st="versions">
-        <figcaption><h3>Downloads per version</h3><p>Per version, installer and portable together.</p></figcaption>
-        <ul class="st-legend"><li><i class="st-key"></i>Stable version</li><li><i class="st-key pre"></i>Pre-release</li></ul>
-        <div class="st-plot"></div>
-      </figure>
-      <figure class="st-card" data-st="daily">
-        <figcaption><h3>Downloads per day</h3><p>Downloads gained each day, all versions together.</p></figcaption>
-        <div class="st-plot"></div>
-      </figure>
-      <figure class="st-card" data-st="stars">
-        <figcaption><h3>GitHub stars</h3><p>Cumulative total since launch.</p></figcaption>
-        <div class="st-plot"></div>
-      </figure>
-      <details class="st-table">
-        <summary>Show the data as a table</summary>
-        <div data-st="tables"></div>
-      </details>
-    </section>
-
-    <section class="i-signing" id="code-signing-policy" style="--i:7">
+    <section class="i-signing" id="code-signing-policy"><div class="k-in">
       <h2>Code signing policy</h2>
       <ul>
         <li>Every release file (kleaner.exe, kleaner-setup.exe) is built by GitHub Actions from the tagged source code of the public repository, with its SHA-256 hash published next to it. Nothing is built or uploaded by hand. <a href="https://github.com/Swaksm/Kleaner/blob/main/.github/workflows/release.yml" target="_blank" rel="noopener">Release workflow ↗</a></li>
@@ -431,16 +550,8 @@
         <li>This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. Its only network access is the optional update check (off by default), which reads the public list of releases on GitHub. <a href="/kleaner/privacy/">Privacy policy</a></li>
         <li>Releases are not code-signed yet, so Windows SmartScreen shows a warning the first time.</li>
       </ul>
-    </section>
-
-    <section class="i-versions" style="--i:7">
-      <details>
-        <summary>Previous versions</summary>
-        <ul data-dl="list"><li><a href="https://github.com/Swaksm/Kleaner/releases" target="_blank" rel="noopener">GitHub Releases ↗</a></li></ul>
-      </details>
-      <p class="i-more"><a href="/kleaner/docs/">Documentation (user guide and technical reference) →</a></p>
-      <p class="i-more"><a href="/projects/kleaner.html">How Kleaner is built →</a></p>
-    </section>
+      <p class="k-small"><a href="/projects/kleaner.html">How Kleaner is built →</a></p>
+    </div></section>
   </main>
 
   <footer class="page-footer">© swaks — All rights reserved · <a href="/mentions-legales.html">Legal notice</a></footer>
