@@ -69,6 +69,7 @@
   .k-stage { display: flex; flex-direction: column; justify-content: center; height: clamp(580px, 61vw, 860px); margin: 0 auto; }
 }
 .k-stage.is-3d { display: block; max-width: 1560px; margin: 0 calc(50% - min(50% + 1.6rem, 780px)); }
+@media (max-width: 899px) { .k-stage.is-3d { height: 64vw; } }
 .is-3d .k-lid { position: absolute; top: 0; left: 0; width: 1000px; height: 600px; padding: 0; border-radius: 8px; overflow: hidden; transform-origin: 0 0; will-change: transform; }
 .is-3d .k-base { display: none; }
 .is-3d .kd { height: 100%; }
@@ -198,7 +199,8 @@
 .dl-panel { margin-bottom: 1rem; }
 .js .dl-panel:not(.on), .js .dl-panel h3 { display: none; }
 .k-dark .dl-panel > p:not(.dl-sha) { max-width: 30em; margin: 0 0 1.2rem; font-size: 1.1rem; color: var(--ink-text); }
-.dl-sha { margin-top: 1rem; font-size: 0.9rem; }
+.dl-panel .dl-meta { margin-top: 1rem; }
+.dl-sha { margin-top: 0.4rem; font-size: 0.9rem; }
 .dl-sha code { font-family: var(--mono); overflow-wrap: anywhere; color: var(--ink-text); }
 .k-dark .i-versions { margin-top: 1.4rem; }
 .k-dark .i-versions summary, .k-dark .i-versions a { color: var(--pink); }

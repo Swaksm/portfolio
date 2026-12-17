@@ -125,7 +125,7 @@
 
   /* ---------- Ordinateur 3D ---------- */
   const stage = $('.k-stage'), canvas = $('canvas', stage), lid = $('.k-lid', stage), views = $$('[data-view]');
-  const wide = matchMedia('(min-width: 900px)');
+  const wide = matchMedia('(min-width: 700px)');
   const POSES = { face: { ry: 0, el: 0.2, op: 1 }, quart: { ry: -0.3, el: 0.24, op: 1 }, cote: { ry: -1.05, el: 0.3, op: 1 }, ferme: { ry: 2.75, el: 0.55, op: 0 } };
   let pc = null, loading = false, view = '';
   function look(name) {
@@ -143,7 +143,7 @@
   });
   function webgl() {
     try {
-      const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+      const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
       if (gl) { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
       return !!gl;
     } catch (e) { return false; }
@@ -158,15 +158,16 @@
     if (!wide.matches) { if (pc) { pc.pause(true); flat(); } return; }
     if (!pc) {
       const net = navigator.connection;
-      if ((net && net.saveData) || !webgl()) { loading = true; return; } // dessin plat gardé
       loading = true;
+      const why = net && net.saveData ? 'data' : webgl() ? '' : 'webgl';
+      if (why) { stage.dataset.flat = why; return; } // dessin plat gardé, raison lisible dans la page
       try {
         const [, , svg] = await Promise.all([script(stage.dataset.three), script(stage.dataset.laptop), fetch(stage.dataset.logo).then((r) => r.text())]);
         if (document.fonts) await document.fonts.load('600 30px Outfit');
         canvas.hidden = false;
         stage.classList.add('is-3d');
         pc = window.Laptop3D(stage, canvas, lid, { pw: 1000, ph: 600, logo: [...svg.matchAll(/\sd="([^"]+)"/g)].map((m) => m[1]), onMove: () => look('') });
-      } catch (e) { flat(); return; } // échec : dessin plat, pas de nouvel essai
+      } catch (e) { stage.dataset.flat = 'error ' + e; flat(); return; } // échec : dessin plat, pas de nouvel essai
       loading = false;
       if (!wide.matches) return start();
       setTimeout(() => look('quart'), 350); // s'ouvre à l'arrivée
@@ -180,7 +181,7 @@
   wide.addEventListener('change', start);
   // Après le chargement, quand l'ordinateur approche de l'écran
   const arm = () => new IntersectionObserver((en, io) => {
-    if (en.some((x) => x.isIntersecting)) { io.disconnect(); (window.requestIdleCallback || setTimeout)(start); }
+    if (en.some((x) => x.isIntersecting)) { io.disconnect(); if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 1200 }); else start(); }
   }, { rootMargin: '300px' }).observe(stage);
   if (document.readyState === 'complete') arm(); else addEventListener('load', arm);
 })();

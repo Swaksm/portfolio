@@ -239,8 +239,9 @@
     });
     if (main) point('setup', main);
     if (portable) point('portable', portable);
-    const meta = [version, day(latest.date), main && mb(main.size), latest.pre && t('ui.dl.pre'), t('ui.dl.req')].filter(Boolean).join(' · ');
-    box.querySelectorAll('[data-dl="meta"]').forEach((el) => { el.textContent = meta; });
+    // data-file : taille du fichier proposé juste à côté (installateur par défaut)
+    const meta = (a) => [version, day(latest.date), a && mb(a.size), latest.pre && t('ui.dl.pre'), t('ui.dl.req')].filter(Boolean).join(' · ');
+    box.querySelectorAll('[data-dl="meta"]').forEach((el) => { el.textContent = meta(el.dataset.file === 'portable' ? portable : main); });
     // Empreinte calculée par GitHub pour chaque fichier (« sha256:… »)
     [['setup', main], ['portable', portable]].forEach(([kind, a]) => {
       const el = box.querySelector(`[data-sha="${kind}"]`);

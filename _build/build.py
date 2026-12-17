@@ -539,6 +539,7 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
     panels = ''.join(f"""
           <div class="dl-panel{' on' if n == 0 else ''}" data-panel="{x[0]}"><h3>{text(x[1])}</h3><p>{text(x[2])}</p>
             {dl(x[0], x[3] + ' ↓', 'btn primary dl-big')}
+            <p class="dl-meta" data-dl="meta" data-file="{x[0]}">{text(meta)}</p>
             <p class="dl-sha" data-sha="{x[0]}" hidden>{text(p['sha'])} <code></code></p></div>""" for n, x in enumerate(p['dl']))
     steps = ''.join(f'\n            <li>{text(d[f"ui.dl.step{n}"])}</li>' for n in (1, 2, 3))
     sim = ''.join(f'<div{"" if n == 0 else " hidden"}><p class="ss-t">{text(x[0])}</p><p>{text(x[1])}</p><button type="button" class="ss-{n}">{text(x[2])}</button></div>' for n, x in enumerate(p['ss']))
@@ -630,7 +631,6 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
       <div class="k-dl">
         <h2>{text(p['dl_h'])}</h2>
         <div class="k-switch" role="group" aria-label="{attr(p['dl_switch'])}">{switch}</div>{panels}
-        <p class="dl-meta" data-dl="meta">{text(meta)}</p>
         <p class="k-small"><a href="{doc_url('install', lang)}#{'verifier-le-telechargement' if lang == 'fr' else 'check-the-download'}">{text(p['verify'])} →</a></p>
         <div class="i-versions"><details>
           <summary>{text(c['versions'])}</summary>
