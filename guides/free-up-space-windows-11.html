@@ -146,14 +146,14 @@
       };
       // Anglais par défaut, français si choisi ou si le navigateur est en français (robots exclus)
       if (!pref) pref = /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'fr' : 'en';
-      if (pref !== lang && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) {
+      if (pref !== lang && !/bot|crawl|spider|slurp|lighthouse|google|bing|gpt|claude|perplexity|mistral|facebook|whatsapp/i.test(navigator.userAgent)) {
         var p = location.pathname;
         location.replace((lang === 'fr' ? p.replace(/^\/fr(\/|$)/, '/') : '/fr' + p) + location.search + location.hash);
       }
     })();
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=7d3578a8ef" />
-  <link rel="stylesheet" href="/assets/project.css?v=994a05c530" />
+  <link rel="stylesheet" href="/assets/project.css?v=82f92ec811" />
 
   <script type="application/ld+json">
 {
@@ -178,7 +178,7 @@
         "url": "https://swaks.org/"
       },
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "FAQPage",
@@ -240,6 +240,7 @@
   <main class="project guide">
     <p class="kicker" style="--i:0">Guide · Windows</p>
     <h1 style="--i:0">Free up disk space on Windows 11 without breaking anything</h1>
+    <p class="guide-by" style="--i:0"><a href="/about.html" rel="author">By Matthieu Izac, creator of Kleaner</a>, <time datetime="2026-12-17">updated December 17, 2026</time></p>
     <p class="lead" style="--i:1">Windows says your drive is almost full. Before deleting things at random, look at what takes the space, then clean in order: what is free and safe first, what has a cost last.</p>
     <section style="--i:2">
       <h2>1. See what takes the space</h2>
@@ -280,6 +281,10 @@
       </ul>
     </section>
     <section style="--i:6">
+      <h2>A real case</h2>
+      <p>On the PC of Kleaner's author, the scan found 25 GB of old code projects and 8 GB left behind by an Arduino install that had already been removed.</p>
+    </section>
+    <section style="--i:7">
       <h2>What not to do</h2>
       <ul>
         <li>Delete things by hand in <code>C:\Windows</code>, <code>WinSxS</code> or <code>Program Files</code>: it breaks updates or programs.</li>
@@ -289,20 +294,20 @@
       </ul>
     </section>
 
-    <section class="guide-cta" style="--i:7">
+    <section class="guide-cta" style="--i:8">
       <h2>Do it with Kleaner</h2>
       <p>Kleaner does these four steps for you. It scans your drives and gives every large file a verdict: what it is, what breaks if you delete it, how to free the space properly. Nothing is ticked in advance, your files only go to the Recycle Bin, and a restore point is created before the heavy cleanups. Free, open source, no account, no telemetry.</p>
       <div class="actions"><a class="btn primary" href="/kleaner/" data-umami-event="visit" data-umami-event-project="kleaner" data-umami-event-guide="free-up-space-windows-11">Download Kleaner →</a></div>
     </section>
 
-    <section class="i-faq" style="--i:8">
+    <section class="i-faq" style="--i:9">
       <h2>Questions</h2>
       <details><summary>Is it safe to delete temporary files on Windows 11?</summary><p>Yes for files that are not in use: Windows and programs recreate what they need. Files in use are locked and simply skipped. To be extra safe, only delete those older than 24 hours.</p></details>
       <details><summary>Why is my C: drive full when I have not installed anything?</summary><p>Updates, caches and the hibernation file grow on their own. After a major Windows update, the previous version (Windows.old) can also take tens of gigabytes for about 10 days.</p></details>
       <details><summary>How much free space does Windows 11 need?</summary><p>Microsoft asks for 64 GB of storage to install Windows 11. Day to day, keep at least 10 to 15% of the drive free so updates install and the PC stays fast.</p></details>
     </section>
 
-    <nav class="guide-related" style="--i:9">
+    <nav class="guide-related" style="--i:10">
       <h2>Other guides</h2>
       <ul>
         <li><a href="/guides/winsxs-temp-windows-bt.html">WinSxS, Temp, $WINDOWS.~BT: what can you delete? →</a></li>

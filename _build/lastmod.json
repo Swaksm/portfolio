@@ -1,0 +1,290 @@
+{
+ "/": {
+  "hash": "11f0e118ee45",
+  "date": "2026-12-01"
+ },
+ "/fr/": {
+  "hash": "ebda8a87bced",
+  "date": "2026-12-01"
+ },
+ "/about.html": {
+  "hash": "2d01ba9bae70",
+  "date": "2026-10-22"
+ },
+ "/fr/about.html": {
+  "hash": "78ae73771040",
+  "date": "2026-10-22"
+ },
+ "/kleaner/": {
+  "hash": "9005bcce1740",
+  "date": "2026-12-17"
+ },
+ "/fr/kleaner/": {
+  "hash": "e2bc88e28b30",
+  "date": "2026-12-17"
+ },
+ "/projects/kleaner.html": {
+  "hash": "e27534e1fec9",
+  "date": "2026-12-01"
+ },
+ "/fr/projects/kleaner.html": {
+  "hash": "c53bf387b133",
+  "date": "2026-12-01"
+ },
+ "/projects/autosu.html": {
+  "hash": "8e8aa33f4784",
+  "date": "2026-11-23"
+ },
+ "/fr/projects/autosu.html": {
+  "hash": "6858f261a818",
+  "date": "2026-11-23"
+ },
+ "/projects/popperz.html": {
+  "hash": "bf8e74ba4d7f",
+  "date": "2026-11-23"
+ },
+ "/fr/projects/popperz.html": {
+  "hash": "a5444ec867ea",
+  "date": "2026-11-23"
+ },
+ "/projects/lion-meme.html": {
+  "hash": "eb67189afc9a",
+  "date": "2026-11-23"
+ },
+ "/fr/projects/lion-meme.html": {
+  "hash": "5a14fc9e4223",
+  "date": "2026-11-23"
+ },
+ "/projects/cordesortie.html": {
+  "hash": "423362990adf",
+  "date": "2026-11-23"
+ },
+ "/fr/projects/cordesortie.html": {
+  "hash": "d53d7f07fa10",
+  "date": "2026-11-23"
+ },
+ "/projects/video-grabber.html": {
+  "hash": "53a38c8de967",
+  "date": "2026-11-23"
+ },
+ "/fr/projects/video-grabber.html": {
+  "hash": "0cda2c349fe6",
+  "date": "2026-11-23"
+ },
+ "/projects/timetableur.html": {
+  "hash": "7a65d3baef14",
+  "date": "2026-11-23"
+ },
+ "/fr/projects/timetableur.html": {
+  "hash": "e80ccbba95a8",
+  "date": "2026-11-23"
+ },
+ "/projects/melty.html": {
+  "hash": "62578130c687",
+  "date": "2026-11-23"
+ },
+ "/fr/projects/melty.html": {
+  "hash": "58f9c3c1afb8",
+  "date": "2026-11-23"
+ },
+ "/projects/swaks-org.html": {
+  "hash": "a8eb2c1a9a88",
+  "date": "2026-11-23"
+ },
+ "/fr/projects/swaks-org.html": {
+  "hash": "1690fbc6412d",
+  "date": "2026-11-23"
+ },
+ "/guides/free-up-space-windows-11.html": {
+  "hash": "f8b17c241b43",
+  "date": "2026-12-17"
+ },
+ "/fr/guides/free-up-space-windows-11.html": {
+  "hash": "ffacb4c2de37",
+  "date": "2026-12-17"
+ },
+ "/guides/winsxs-temp-windows-bt.html": {
+  "hash": "045787725658",
+  "date": "2026-12-17"
+ },
+ "/fr/guides/winsxs-temp-windows-bt.html": {
+  "hash": "df5a5f3261d7",
+  "date": "2026-12-17"
+ },
+ "/guides/ccleaner-alternative.html": {
+  "hash": "c451724f5326",
+  "date": "2026-12-17"
+ },
+ "/fr/guides/ccleaner-alternative.html": {
+  "hash": "12a7c0974bab",
+  "date": "2026-12-17"
+ },
+ "/guides/delete-windows-old.html": {
+  "hash": "9f1f50dfd69e",
+  "date": "2026-12-17"
+ },
+ "/fr/guides/delete-windows-old.html": {
+  "hash": "1b0fcfc65d54",
+  "date": "2026-12-17"
+ },
+ "/guides/hiberfil-sys.html": {
+  "hash": "67e950dca1d9",
+  "date": "2026-12-17"
+ },
+ "/fr/guides/hiberfil-sys.html": {
+  "hash": "dbd059e7cea3",
+  "date": "2026-12-17"
+ },
+ "/guides/appdata-too-big.html": {
+  "hash": "77db36e53cf5",
+  "date": "2026-12-17"
+ },
+ "/fr/guides/appdata-too-big.html": {
+  "hash": "8f72cddac8a6",
+  "date": "2026-12-17"
+ },
+ "/kleaner/docs/": {
+  "hash": "8e9e9f048ccf",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/": {
+  "hash": "088f90245bf9",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/install.html": {
+  "hash": "6b295519ab05",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/install.html": {
+  "hash": "b037be648f9a",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/first-steps.html": {
+  "hash": "b6f7851d22c1",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/first-steps.html": {
+  "hash": "2bddd26ae5e9",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/verdicts.html": {
+  "hash": "8b5c229970bc",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/verdicts.html": {
+  "hash": "5cd2e07ec8d7",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/cleanup.html": {
+  "hash": "74c33e5bb0e8",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/cleanup.html": {
+  "hash": "d5e8b30b55be",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/tools.html": {
+  "hash": "2ad335ca5573",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/tools.html": {
+  "hash": "de2612f1466a",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/log.html": {
+  "hash": "b2e3855c7880",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/log.html": {
+  "hash": "9a833b22ebf5",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/privacy.html": {
+  "hash": "409fea878b08",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/privacy.html": {
+  "hash": "b0a6cb566723",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/troubleshooting.html": {
+  "hash": "9039758eb4bf",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/troubleshooting.html": {
+  "hash": "385f15876677",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/architecture.html": {
+  "hash": "62ddb2e0eaff",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/architecture.html": {
+  "hash": "7172a50f71f7",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/build.html": {
+  "hash": "f8a16218bd20",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/build.html": {
+  "hash": "a433c092ff4b",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/tests.html": {
+  "hash": "74a311e45f15",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/tests.html": {
+  "hash": "7a04efd84b11",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/rules.html": {
+  "hash": "697720d57bfa",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/rules.html": {
+  "hash": "49d2d29a4347",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/catalog.html": {
+  "hash": "89a54cd8870f",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/catalog.html": {
+  "hash": "5111424f954b",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/cli.html": {
+  "hash": "d95b81912883",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/cli.html": {
+  "hash": "29e2127899c7",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/release.html": {
+  "hash": "1a17d47b34c0",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/release.html": {
+  "hash": "f5bb4afbbf6d",
+  "date": "2026-12-01"
+ },
+ "/kleaner/docs/contributing.html": {
+  "hash": "1d928dfe8a81",
+  "date": "2026-12-01"
+ },
+ "/fr/kleaner/docs/contributing.html": {
+  "hash": "fdaae03fc4c9",
+  "date": "2026-12-01"
+ },
+ "/lion-meme/": {
+  "hash": "de61eb37cdaa",
+  "date": "2026-11-23"
+ },
+ "/lion-meme/en/": {
+  "hash": "782b28fd8196",
+  "date": "2026-11-23"
+ }
+}

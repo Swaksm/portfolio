@@ -146,14 +146,14 @@
       };
       // Anglais par défaut, français si choisi ou si le navigateur est en français (robots exclus)
       if (!pref) pref = /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'fr' : 'en';
-      if (pref !== lang && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) {
+      if (pref !== lang && !/bot|crawl|spider|slurp|lighthouse|google|bing|gpt|claude|perplexity|mistral|facebook|whatsapp/i.test(navigator.userAgent)) {
         var p = location.pathname;
         location.replace((lang === 'fr' ? p.replace(/^\/fr(\/|$)/, '/') : '/fr' + p) + location.search + location.hash);
       }
     })();
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=7d3578a8ef" />
-  <link rel="stylesheet" href="/assets/project.css?v=994a05c530" />
+  <link rel="stylesheet" href="/assets/project.css?v=82f92ec811" />
 
   <script type="application/ld+json">
 {
@@ -240,6 +240,7 @@
   <main class="project guide">
     <p class="kicker" style="--i:0">Guide · Windows</p>
     <h1 style="--i:0">WinSxS, Temp, $WINDOWS.~BT : que peut-on supprimer ?</h1>
+    <p class="guide-by" style="--i:0"><a href="/fr/about.html" rel="author">Par Matthieu Izac, créateur de Kleaner</a>, <time datetime="2026-11-23">mis à jour le 23 novembre 2026</time></p>
     <p class="lead" style="--i:1">Quelques dossiers de Windows pèsent des dizaines de gigaoctets. Certains se vident librement, d'autres seulement avec le bon outil, et certains ne se touchent jamais à la main. Dossier par dossier.</p>
     <section style="--i:2">
       <h2>WinSxS : jamais à la main, seulement avec DISM</h2>

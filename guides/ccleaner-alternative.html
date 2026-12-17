@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free, open-source CCleaner alternative · swaks.org</title>
-  <meta name="description" content="A free CCleaner alternative: Kleaner is open source, explains every file before deleting it, ticks nothing in advance and never touches the registry." />
+  <meta name="description" content="A free CCleaner alternative: Kleaner is open source, explains every file before deleting it, ticks nothing in advance and never cleans the registry." />
   <meta name="author" content="Matthieu Izac" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://swaks.org/guides/ccleaner-alternative.html" />
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="swaks.org" />
   <meta property="og:title" content="Free, open-source CCleaner alternative" />
-  <meta property="og:description" content="A free CCleaner alternative: Kleaner is open source, explains every file before deleting it, ticks nothing in advance and never touches the registry." />
+  <meta property="og:description" content="A free CCleaner alternative: Kleaner is open source, explains every file before deleting it, ticks nothing in advance and never cleans the registry." />
   <meta property="og:url" content="https://swaks.org/guides/ccleaner-alternative.html" />
   <meta property="og:image" content="https://swaks.org/img/og/kleaner.png" />
   <meta property="og:image:width" content="1200" />
@@ -146,14 +146,14 @@
       };
       // Anglais par défaut, français si choisi ou si le navigateur est en français (robots exclus)
       if (!pref) pref = /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'fr' : 'en';
-      if (pref !== lang && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) {
+      if (pref !== lang && !/bot|crawl|spider|slurp|lighthouse|google|bing|gpt|claude|perplexity|mistral|facebook|whatsapp/i.test(navigator.userAgent)) {
         var p = location.pathname;
         location.replace((lang === 'fr' ? p.replace(/^\/fr(\/|$)/, '/') : '/fr' + p) + location.search + location.hash);
       }
     })();
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=7d3578a8ef" />
-  <link rel="stylesheet" href="/assets/project.css?v=994a05c530" />
+  <link rel="stylesheet" href="/assets/project.css?v=82f92ec811" />
 
   <script type="application/ld+json">
 {
@@ -162,7 +162,7 @@
     {
       "@type": "Article",
       "headline": "A free, open-source alternative to CCleaner",
-      "description": "A free CCleaner alternative: Kleaner is open source, explains every file before deleting it, ticks nothing in advance and never touches the registry.",
+      "description": "A free CCleaner alternative: Kleaner is open source, explains every file before deleting it, ticks nothing in advance and never cleans the registry.",
       "url": "https://swaks.org/guides/ccleaner-alternative.html",
       "inLanguage": "en",
       "mainEntityOfPage": "https://swaks.org/guides/ccleaner-alternative.html",
@@ -178,7 +178,7 @@
         "url": "https://swaks.org/"
       },
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "FAQPage",
@@ -240,8 +240,15 @@
   <main class="project guide">
     <p class="kicker" style="--i:0">Guide · Windows</p>
     <h1 style="--i:0">A free, open-source alternative to CCleaner</h1>
+    <p class="guide-by" style="--i:0"><a href="/about.html" rel="author">By Matthieu Izac, creator of Kleaner</a>, <time datetime="2026-12-17">updated December 17, 2026</time></p>
     <p class="lead" style="--i:1">CCleaner is the best-known Windows cleaner, but it is a commercial product with a paid Pro version and a registry cleaner. If you want a tool that is free, open and explains what it deletes, here are the options.</p>
     <section style="--i:2">
+      <h2>Free cleaners compared</h2>
+      <p>The essentials at a glance. Rows for the other tools come from <a href="https://www.it-connect.fr/alternative-ccleaner-logiciels-nettoyage/" target="_blank" rel="noopener">IT-Connect's test ↗</a> (in French) of 23 November 2026; Kleaner's row comes from its public code.</p>
+      <div class="table"><table><thead><tr><th scope="col">Tool</th><th scope="col">License</th><th scope="col">Price</th><th scope="col">Registry</th><th scope="col">Runs in background</th><th scope="col">Systems</th></tr></thead><tbody><tr><td><strong>Kleaner</strong></td><td>Open source (MIT)</td><td>Free</td><td>No</td><td>Optional</td><td>Windows 10, 11</td></tr><tr><td>BleachBit</td><td>Open source (GPLv3)</td><td>Free</td><td>No</td><td>No</td><td>Windows, Linux</td></tr><tr><td>FluentCleaner</td><td>Open source (MIT)</td><td>Free</td><td>No</td><td>No</td><td>Windows 10, 11</td></tr><tr><td>Kudu</td><td>Open source (MIT)</td><td>Free, optional cloud</td><td>Yes</td><td>Yes</td><td>Windows, macOS, Linux</td></tr><tr><td>Microsoft PC Manager</td><td>Proprietary</td><td>Free</td><td>No</td><td>Yes</td><td>Windows 10, 11</td></tr><tr><td>CCleaner</td><td>Proprietary</td><td>Free, paid Pro version</td><td>Yes</td><td>Yes</td><td>Windows, macOS, Android</td></tr></tbody></table></div>
+      <p>Which one to pick? Kleaner to know what you are deleting before you do it. BleachBit if you also use Linux. PC Manager if you prefer a Microsoft tool.</p>
+    </section>
+    <section style="--i:3">
       <h2>Why look for an alternative</h2>
       <ul>
         <li>CCleaner is a commercial product (Gen Digital, the group behind Avast and Norton): the free version is limited and regularly offers the paid version.</li>
@@ -249,7 +256,7 @@
         <li>You often do not know why an item is offered for cleaning, or what you lose if you clean it.</li>
       </ul>
     </section>
-    <section style="--i:3">
+    <section style="--i:4">
       <h2>What Kleaner does differently</h2>
       <ul>
         <li>It explains: every large file gets a verdict (safe, clean with its own tool, uninstall, breaks something, your files, system, unknown), with what happens if you delete it. With no rule, it says « unknown » rather than guessing.</li>
@@ -260,11 +267,11 @@
         <li>Free and open source (MIT): the code is on GitHub, and the exe is built from it by GitHub Actions.</li>
       </ul>
     </section>
-    <section style="--i:4">
+    <section style="--i:5">
       <h2>What CCleaner does and Kleaner does not</h2>
       <p>To be fair: Kleaner runs on Windows 10 and 11 only, it does not clean the registry (on purpose), and it has no automatic scheduled cleaning. Its exe is not signed yet, so Windows shows a SmartScreen warning the first time. If you need one of those, CCleaner or the tools below may suit you better.</p>
     </section>
-    <section style="--i:5">
+    <section style="--i:6">
       <h2>Other free options</h2>
       <ul>
         <li>Storage Sense, built into Windows (Settings › System › Storage): automatic cleaning of temporary files and the Recycle Bin. Simple, but it explains little.</li>
@@ -272,7 +279,7 @@
         <li>Kleaner: for those who want to understand what takes the space before deleting it, including developer, gamer and AI folders (node_modules, Docker, Steam, Ollama models…).</li>
       </ul>
     </section>
-    <section style="--i:6">
+    <section style="--i:7">
       <h2>Switching from CCleaner</h2>
       <ul>
         <li>Download Kleaner (installer or portable version) and run a scan: you see your drives and what can be freed.</li>
@@ -281,20 +288,20 @@
       </ul>
     </section>
 
-    <section class="guide-cta" style="--i:7">
+    <section class="guide-cta" style="--i:8">
       <h2>Do it with Kleaner</h2>
       <p>Kleaner is free, open source (MIT) and runs on Windows 10 and 11. It explains every large file, ticks nothing in advance and keeps your personal files in the Recycle Bin.</p>
       <div class="actions"><a class="btn primary" href="/kleaner/" data-umami-event="visit" data-umami-event-project="kleaner" data-umami-event-guide="ccleaner-alternative">Download Kleaner →</a></div>
     </section>
 
-    <section class="i-faq" style="--i:8">
+    <section class="i-faq" style="--i:9">
       <h2>Questions</h2>
       <details><summary>Is Kleaner really free?</summary><p>Yes. Kleaner is free and open source under the MIT license, with no paid version, no ads and no account.</p></details>
       <details><summary>Does Kleaner clean the registry?</summary><p>No, on purpose. Cleaning the registry frees nothing useful and can break programs; Microsoft does not support registry cleaners. Kleaner only writes to the registry when you ask it to turn off a startup item or remove a dead program entry, and saves it first.</p></details>
       <details><summary>Why does Windows warn me when I launch Kleaner?</summary><p>The exe is not signed with a paid certificate yet, so SmartScreen shows « Windows protected your PC ». Click More info then Run anyway. The code is public and the exe is built from it by GitHub Actions; its SHA-256 hash lets you check you got that build.</p></details>
     </section>
 
-    <nav class="guide-related" style="--i:9">
+    <nav class="guide-related" style="--i:10">
       <h2>Other guides</h2>
       <ul>
         <li><a href="/guides/free-up-space-windows-11.html">Free up disk space on Windows 11 without breaking anything →</a></li>

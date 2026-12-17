@@ -146,14 +146,14 @@
       };
       // Anglais par défaut, français si choisi ou si le navigateur est en français (robots exclus)
       if (!pref) pref = /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'fr' : 'en';
-      if (pref !== lang && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) {
+      if (pref !== lang && !/bot|crawl|spider|slurp|lighthouse|google|bing|gpt|claude|perplexity|mistral|facebook|whatsapp/i.test(navigator.userAgent)) {
         var p = location.pathname;
         location.replace((lang === 'fr' ? p.replace(/^\/fr(\/|$)/, '/') : '/fr' + p) + location.search + location.hash);
       }
     })();
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=7d3578a8ef" />
-  <link rel="stylesheet" href="/assets/project.css?v=994a05c530" />
+  <link rel="stylesheet" href="/assets/project.css?v=82f92ec811" />
 
   <script type="application/ld+json">
 {
@@ -178,7 +178,7 @@
         "url": "https://swaks.org/"
       },
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "FAQPage",
@@ -240,6 +240,7 @@
   <main class="project guide">
     <p class="kicker" style="--i:0">Guide · Windows</p>
     <h1 style="--i:0">Libérer de l'espace disque sur Windows 11 sans rien casser</h1>
+    <p class="guide-by" style="--i:0"><a href="/fr/about.html" rel="author">Par Matthieu Izac, créateur de Kleaner</a>, <time datetime="2026-12-17">mis à jour le 17 décembre 2026</time></p>
     <p class="lead" style="--i:1">Windows dit que votre disque est presque plein. Avant de supprimer au hasard, regardez ce qui prend la place, puis nettoyez dans l'ordre : d'abord ce qui est gratuit et sans risque, en dernier ce qui a un coût.</p>
     <section style="--i:2">
       <h2>1. Voir ce qui prend la place</h2>
@@ -280,6 +281,10 @@
       </ul>
     </section>
     <section style="--i:6">
+      <h2>Un cas réel</h2>
+      <p>Sur le PC de l'auteur de Kleaner, l'analyse a trouvé 25 Go de vieux projets de code et 8 Go laissés par un Arduino pourtant désinstallé.</p>
+    </section>
+    <section style="--i:7">
       <h2>Ce qu'il ne faut pas faire</h2>
       <ul>
         <li>Supprimer à la main dans <code>C:\Windows</code>, <code>WinSxS</code> ou <code>Program Files</code> : ça casse les mises à jour ou les programmes.</li>
@@ -289,20 +294,20 @@
       </ul>
     </section>
 
-    <section class="guide-cta" style="--i:7">
+    <section class="guide-cta" style="--i:8">
       <h2>Le faire avec Kleaner</h2>
       <p>Kleaner fait ces quatre étapes pour vous. Il analyse vos disques et donne un verdict à chaque gros fichier : ce que c'est, ce qui casse si on le supprime, comment libérer la place proprement. Rien n'est coché d'avance, vos fichiers ne vont qu'à la Corbeille, et un point de restauration est créé avant les gros nettoyages. Gratuit, open source, sans compte, sans télémétrie.</p>
       <div class="actions"><a class="btn primary" href="/fr/kleaner/" data-umami-event="visit" data-umami-event-project="kleaner" data-umami-event-guide="free-up-space-windows-11">Télécharger Kleaner →</a></div>
     </section>
 
-    <section class="i-faq" style="--i:8">
+    <section class="i-faq" style="--i:9">
       <h2>Questions</h2>
       <details><summary>Peut-on supprimer les fichiers temporaires de Windows 11 sans risque ?</summary><p>Oui pour ceux qui ne sont pas utilisés : Windows et les programmes recréent ce dont ils ont besoin. Les fichiers en cours d'utilisation sont verrouillés et simplement ignorés. Par prudence, ne supprimez que ceux de plus de 24 heures.</p></details>
       <details><summary>Pourquoi mon disque C: est plein alors que je n'ai rien installé ?</summary><p>Les mises à jour, les caches et le fichier de mise en veille prolongée grossissent tout seuls. Après une grosse mise à jour de Windows, l'ancienne version (Windows.old) peut aussi occuper des dizaines de gigaoctets pendant une dizaine de jours.</p></details>
       <details><summary>Combien d'espace libre faut-il pour Windows 11 ?</summary><p>Microsoft demande 64 Go de stockage pour installer Windows 11. Au quotidien, gardez au moins 10 à 15 % du disque libre pour que les mises à jour s'installent et que le PC reste rapide.</p></details>
     </section>
 
-    <nav class="guide-related" style="--i:9">
+    <nav class="guide-related" style="--i:10">
       <h2>Autres guides</h2>
       <ul>
         <li><a href="/fr/guides/winsxs-temp-windows-bt.html">WinSxS, Temp, $WINDOWS.~BT : que peut-on supprimer ? →</a></li>

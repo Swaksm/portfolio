@@ -762,13 +762,17 @@ def guide_page(g: dict, data: dict, lang: str, home_page: str, head_snippet: str
     c, u = g[lang], data['ui'][lang]
     en_path = guide_url(g['slug'], 'en')
     url = SITE + guide_url(g['slug'], lang)
+    updated = g.get('updated', data['published'])  # à changer quand le texte du guide change
     kleaner = '/kleaner/' if lang == 'en' else fr_url('/kleaner/')
     i = iter(range(2, 60))  # ordre d'apparition (animation en cascade)
     sections = ''
     for sec in c['sections']:
-        body = ''.join(f'\n      <p>{inline(x)}</p>' for x in sec.get('p', []))
+        body = ''.join(f'\n      <p>{rich(x, lang)}</p>' for x in sec.get('p', []))
         if sec.get('ul'):
             body += '\n      <ul>' + ''.join(f'\n        <li>{inline(x)}</li>' for x in sec['ul']) + '\n      </ul>'
+        if sec.get('table'):
+            body += doc_blocks([{'table': sec['table']}], {}, lang)
+        body += ''.join(f'\n      <p>{rich(x, lang)}</p>' for x in sec.get('after', []))
         sections += f'\n    <section style="--i:{next(i)}">\n      <h2>{text(sec["h"])}</h2>{body}\n    </section>'
     faq = ''.join(f'\n      <details><summary>{text(x["q"])}</summary><p>{text(x["a"])}</p></details>' for x in c['faq'])
     others = ''.join(f'\n        <li><a href="{guide_url(o["slug"], lang)}">{text(o[lang]["h1"])} →</a></li>'
@@ -776,6 +780,7 @@ def guide_page(g: dict, data: dict, lang: str, home_page: str, head_snippet: str
     main = f'''<main class="project guide">
     <p class="kicker" style="--i:0">{text(u['kicker'])}</p>
     <h1 style="--i:0">{text(c['h1'])}</h1>
+    <p class="guide-by" style="--i:0"><a href="{'/about.html' if lang == 'en' else fr_url('/about.html')}" rel="author">{text(u['by'])}</a>, <time datetime="{updated}">{text(u['updated'].format(date=fmt_day(updated, lang)))}</time></p>
     <p class="lead" style="--i:1">{text(c['lead'])}</p>{sections}
 
     <section class="guide-cta" style="--i:{next(i)}">
@@ -798,7 +803,7 @@ def guide_page(g: dict, data: dict, lang: str, home_page: str, head_snippet: str
     schema = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Article', 'headline': c['h1'], 'description': c['description'], 'url': url, 'inLanguage': lang,
          'mainEntityOfPage': url, 'image': f'{SITE}/img/og/kleaner.png', 'author': author, 'publisher': author,
-         'datePublished': data['published'], 'dateModified': data['published']},
+         'datePublished': data['published'], 'dateModified': updated},
         {'@type': 'FAQPage', 'inLanguage': lang, 'mainEntity': [
             {'@type': 'Question', 'name': x['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': x['a']}} for x in c['faq']]},
     ]}
@@ -1061,20 +1066,49 @@ def build_docs(home_dict: dict) -> list:
 # ---------------------------------------------------------------------------
 #  Sitemap et images d'aperçu
 # ---------------------------------------------------------------------------
+def page_dates(urls: list) -> dict:
+    """Date de dernière vraie modification de chaque page, pour <lastmod> (Google l'ignore si elle change tous les jours).
+    _build/lastmod.json garde l'empreinte du <main> de chaque page ; la date ne bouge que si l'empreinte change.
+    Ignorés : chiffres du jour (#numbers) et versions des fichiers (?v=)."""
+    store = BUILD / 'lastmod.json'
+    old = json.loads(read(store)) if store.exists() else {}
+    new = {}
+    for u in urls:
+        f = ROOT / (u.lstrip('/') + ('index.html' if u.endswith('/') else ''))
+        new[u] = page_date(read(f), old.get(u))
+    if new != old:
+        write(store, json.dumps(new, ensure_ascii=False, indent=1) + '\n')
+    return {u: x['date'] for u, x in new.items()}
+
+
+def page_hash(page: str) -> str:
+    title = re.search(r'<title\b.*?</title>', page, flags=re.S)
+    body = re.search(r'<main\b.*</main>', page, flags=re.S) or re.search(r'<body\b.*</body>', page, flags=re.S)
+    s = (title.group(0) if title else '') + body.group(0)
+    s = re.sub(r'<section id="numbers">.*?</section>|<script\b.*?</script>|\?v=[0-9a-f]+|<span class="age">\d*</span>', '', s, flags=re.S)
+    return hashlib.sha256(re.sub(r'\s+', ' ', s).encode()).hexdigest()[:12]
+
+
+def page_date(page: str, old) -> dict:
+    h = page_hash(page)
+    return old if old and old['hash'] == h else {'hash': h, 'date': TODAY.isoformat()}
+
+
 def build_sitemap(projects: list, guides: list, docs: list) -> None:
     paths = (['/', '/about.html', '/kleaner/'] + [f'/projects/{p["slug"]}.html' for p in projects]
              + [guide_url(g['slug'], 'en') for g in guides] + [doc_url(d, 'en') for d in docs])
     urls = []
+    dates = page_dates([u for en in paths for u in (en, fr_url(en))] + ['/lion-meme/', '/lion-meme/en/'])
     for en in paths:
         alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{u}" />'
                        for h, u in (('en', en), ('fr', fr_url(en)), ('x-default', en)))
         for u in (en, fr_url(en)):
-            urls.append(f'  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{TODAY.isoformat()}</lastmod>{alts}\n  </url>')
+            urls.append(f'  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{dates[u]}</lastmod>{alts}\n  </url>')
     # Générateur Lion Meme, FR (/lion-meme/) et EN (/lion-meme/en/) ; sources : dépôt tucroisquetesunlion
     lion = (('fr', '/lion-meme/'), ('en', '/lion-meme/en/'), ('x-default', '/lion-meme/'))
     alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{u}" />' for h, u in lion)
     for _, u in lion[:2]:
-        urls.append(f'  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{TODAY.isoformat()}</lastmod>{alts}\n  </url>')
+        urls.append(f'  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{dates[u]}</lastmod>{alts}\n  </url>')
     write(ROOT / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
           + '\n'.join(urls) + '\n</urlset>\n')

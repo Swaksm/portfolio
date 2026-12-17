@@ -82,6 +82,12 @@ python _build/build.py --og     # + images d'aperçu (Chrome ou Edge requis)
 - **Avis sur Kleaner** (page d'installation, `#feedback`) : bug / idée / avis, message, email facultatif, sujet « Kleaner : avis » dans l'email reçu. Liens vers les modèles d'issue GitHub `bug.yml` et `idea.yml` du dépôt Kleaner pour ceux qui ont un compte.
 - **Easter egg** : bouton invisible coin haut-gauche → mini-jeu « Flux ».
 
+## Référencement
+
+- `<lastmod>` du sitemap : vraie date de modification. `_build/lastmod.json` garde l'empreinte du contenu de chaque page ; la date ne change que si le contenu change (chiffres du jour ignorés). Fichier écrit par le build, à committer.
+- Guides : auteur et date visibles, repris dans le JSON-LD. Après une modification de texte, mettre `updated` du guide à la date du jour. Une section accepte `p`, `ul`, `table` (1re ligne = en-têtes) et `after`.
+- Redirection de langue : jamais pour les robots et assistants IA (liste dans `_build/head.html` et `index.html`).
+
 ## Ajouter un projet
 
 1. Ajouter l'entrée dans `_build/projects.json` (slug, textes EN/FR, chips, liens, captures).

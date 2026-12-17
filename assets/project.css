@@ -605,3 +605,8 @@ var.ph.filled { background: color-mix(in srgb, var(--mauve-soft) 45%, transparen
   .topbar, .docs-nav, .docs-menu, .code-copy, .docs-pager { display: none !important; }
   .docs-layout { display: block; }
 }
+
+/* Guides : auteur et date */
+.guide-by { margin: -0.4rem 0 1.2rem; font-size: 0.92rem; color: var(--taupe-text); }
+.guide-by a, .guide section:not(.guide-cta) p a { color: var(--mauve-text); }
+.guide .table th { letter-spacing: 0; text-transform: none; font-size: 0.86rem; }
