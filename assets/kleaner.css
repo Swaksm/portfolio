@@ -1,7 +1,7 @@
 /* =========================================================
  *  swaks.org — page de Kleaner (/kleaner/ et /fr/kleaner/)
  *  S'appuie sur site.css (palette, polices) et project.css (formulaire, statistiques, versions).
- *  Les zones sombres (.k-dark, écran .kd) gardent leurs couleurs dans les deux thèmes.
+ *  Les zones sombres (.k-dark) gardent leurs couleurs dans les deux thèmes.
  * ========================================================= */
 .kl {
   --cta: #935683; --cta-text: #F7F3E6;
@@ -61,38 +61,43 @@
 .k-tag { max-width: 27em; font-size: clamp(17px, 1.5vw, 20px); color: var(--muted); text-wrap: balance; }
 .kl .k-pitch .btn { margin-top: 0.4rem; }
 .kl .dl-alt { padding: 0.3rem 0; font-size: 1rem; text-decoration: underline; }
-.k-note { max-width: 36em; margin: 0.9rem auto 0; font-size: 0.94rem; color: var(--taupe-text); text-align: center; text-wrap: balance; }
+.k-note { max-width: 36em; margin: 0.3rem auto 0; font-size: 0.94rem; color: var(--taupe-text); text-align: center; text-wrap: balance; }
 
-/* Ordinateur : image fixe de trois quarts, l'écran est du vrai HTML posé dessus (matrice : voir _build/laptop/).
-   --k = largeur affichée / 1000. Sous 700 px : cadre plat, sinon les textes seraient illisibles. */
-.k-stage img { display: none; }
-.k-lid { padding: 12px; border-radius: 16px; background: #0f0d0c; text-align: left; }
+/* Ordinateur : image fixe de trois quarts. L'écran montre des captures de Kleaner, posées dessus par une matrice (voir _build/laptop/).
+   Que des images et des blocs, jamais de texte : sous la perspective, certains navigateurs dessinent mal les lettres.
+   --k = largeur affichée / 1000. Sous 700 px : cadre plat et carré, cadré de plus près. */
+.k-stage > img { display: none; }
+.k-lid { padding: 10px; border-radius: 16px; background: #0f0d0c; }
+.k-view { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: #1c1917; cursor: var(--pointer); }
+.k-cam { position: absolute; top: 0; left: 0; width: 960px; height: 576px; transform-origin: 0 0; transform: scale(0.75); transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.k-cam img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; opacity: 0; transition: opacity 0.3s; }
+.k-cam img.on { opacity: 1; }
+.k-hot { position: absolute; border-radius: 8px; cursor: var(--pointer); }
+.k-hot:hover { box-shadow: 0 0 0 2px var(--pink); }
+.k-cursor { position: absolute; top: -13px; left: -13px; z-index: 2; width: 26px; height: 26px; border: 2px solid #1c1917; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgb(255 255 255 / 0.3); pointer-events: none; transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s; }
+.k-cursor.tap { box-shadow: 0 0 0 16px rgb(212 157 200 / 0.6); }
 .k-demo { width: 100%; max-width: 560px; }
+@media (prefers-reduced-motion: reduce) { .k-cam, .k-cam img, .k-cursor { transition: none; } }
+
+/* Légende et commandes */
+.k-cap { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px 44px; align-items: center; max-width: 640px; margin: 0.9rem auto 0; }
+.k-cap button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: var(--pointer); }
+.k-cap button:hover { background: var(--parchment); }
+.k-cap svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.k-cap [data-tour-play] svg + svg, .k-cap .off svg:first-child { display: none; }
+.k-cap .off svg + svg { display: block; }
+.k-legend { display: grid; list-style: none; text-align: center; font-size: 1.02rem; line-height: 1.35; color: var(--taupe-text); }
+.k-legend strong { display: block; color: var(--text); font-size: 1.1rem; }
+.js .k-legend li { grid-area: 1 / 1; visibility: hidden; text-wrap: balance; }
+.js .k-legend .on { visibility: visible; }
+html:not(.js) .k-cap button { visibility: hidden; }
+html:not(.js) .k-duo { align-items: start; }
 @media (min-width: 700px) {
   .k-demo { --k: 0.64; width: auto; max-width: none; }
   .k-stage { position: relative; width: calc(var(--k) * 1000px); height: calc(var(--k) * 700.4px); }
-  .k-stage img { display: block; width: 100%; height: 100%; }
+  .k-stage > img { display: block; width: 100%; height: 100%; }
   .k-lid { position: absolute; top: 0; left: 0; width: 720px; height: 432px; padding: 0; border-radius: 0; background: none; transform-origin: 0 0; transform: scale(var(--k)) matrix3d(0.8531692,0.03267284,0,-9.44e-05,-0.04771063,0.9416624,0,1.59e-05,0,0,1,0,229.0747,19.87687,0,1); }
-  .k-lid .kd { flex-wrap: nowrap; height: 100%; border-radius: 3px; font-size: 15px; }
-  .k-lid .kd-nav { flex: 0 0 168px; flex-direction: column; flex-wrap: nowrap; padding: 14px 10px; }
-  .k-lid .kd-nav button { flex: none; min-height: 40px; }
-  .k-lid .kd .kd-brand { flex: none; }
-  .k-lid .kd-main { flex: 1; min-height: 0; padding: 14px 18px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #5a5249 transparent; }
-  .k-lid .kd-main > div { gap: 10px; }
-  .k-lid .kd p { font-size: 14px; line-height: 1.35; }
-  .k-lid .kd .kd-h { font-size: 25px; }
-  .k-lid .kd-box { gap: 7px; padding: 11px 14px; }
-  .k-lid .kd-files, .k-lid .kd-health { gap: 0; padding: 0 14px; }
-  .k-lid .kd-file { flex-wrap: nowrap; min-height: 42px; padding: 5px 0; }
-  .k-lid .kd-name { flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .k-lid .kd-verdict { flex-basis: 118px; font-size: 14px; }
-  .k-lid .kd-size { flex-basis: 70px; font-size: 14px; }
-  .k-lid .kd-clean { flex-wrap: nowrap; }
-  .k-lid .kd-ring { width: 150px; height: 150px; }
-  .k-lid .kd-checks label { min-height: 36px; }
-  .k-lid .kd-btn { min-height: 40px; padding: 6px 16px; }
-  .k-lid .kd-line { min-height: 36px; padding-top: 8px; }
-  .k-lid .kd-health li { padding: 7px 0; }
+  .k-view { height: 100%; aspect-ratio: auto; border-radius: 3px; }
 }
 @media (min-width: 860px) { .k-demo { --k: 0.76; } }
 @media (min-width: 1100px) {
@@ -102,69 +107,11 @@
   .k-demo { --k: 0.62; }
 }
 @media (min-width: 1250px) { .k-demo { --k: 0.7; } }
-@media (min-width: 1400px) { .k-demo { --k: 0.74; } }
-
-/* ---- Écran de Kleaner ---- */
-.kd { display: flex; flex-wrap: wrap; border-radius: 6px; overflow: hidden; background: #1c1917; color: #ece6dc; font-size: 16px; line-height: 1.45; }
-.kd p { color: #b0a597; font-size: 15px; }
-.kd button { cursor: var(--pointer); }
-.kd-nav { flex: 1 1 190px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; padding: 18px 12px; background: #171412; }
-.kd .kd-brand { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; padding: 0 8px 8px; font-family: var(--head); font-weight: 900; font-size: 24px; color: #ece6dc; }
-.i-mark { width: 30px; height: 30px; background: var(--pink); -webkit-mask: url(/img/kleaner-logo.svg) center / contain no-repeat; mask: url(/img/kleaner-logo.svg) center / contain no-repeat; }
-.kd-nav button { flex: 1 1 130px; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 8px; background: none; color: #ece6dc; font-weight: 600; text-align: left; }
-.kd-nav button:hover { background: #26221e; }
-.kd-nav button[aria-pressed="true"] { background: var(--pink); color: #1c1917; }
-.kd-main { flex: 999 1 480px; min-width: 0; min-height: 470px; padding: 22px 24px; }
-.kd-main > div { display: flex; flex-direction: column; gap: 14px; }
-.kd [hidden] { display: none !important; }
-.kd .kd-h { font-family: var(--head); font-weight: 900; font-size: 30px; line-height: 1.1; color: #ece6dc; }
-.kd-box { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border: 1px solid var(--ink-line, #3d3731); border-radius: 10px; background: #26221e; list-style: none; }
-.kd-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
-.kd-bar { height: 9px; border-radius: 5px; background: #12100e; overflow: hidden; }
-.kd-bar i { display: block; height: 100%; border-radius: 5px; background: #dcae5c; transition: width 0.7s var(--ease-expo); }
-.kd-bar.cool i { background: #9dc5a6; }
-.kd-btn { align-self: flex-start; min-height: 46px; padding: 8px 20px; border: 1px solid var(--pink); border-radius: 8px; background: var(--pink); color: #1c1917; font-weight: 600; }
-.kd-btn:hover { background: #e3b4d8; }
-.kd-btn.ghost { border-color: #7f7668; background: none; color: #ece6dc; }
-.kd-line { display: flex; justify-content: space-between; gap: 12px; min-height: 44px; padding: 10px 0 0; border: 0; border-top: 1px solid #3d3731; background: none; color: #ece6dc; text-align: left; }
-.kd-line span:last-child { flex: none; color: var(--pink); }
-.kd-line:hover span:last-child { text-decoration: underline; }
-.kd-files, .kd-health { gap: 0; padding: 2px 16px; }
-.kd-files li + li, .kd-health li + li { border-top: 1px solid #3d3731; }
-.kd-file { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; width: 100%; min-height: 46px; padding: 8px 0; border: 0; background: none; color: #ece6dc; text-align: left; }
-.kd-file:hover .kd-name { text-decoration: underline; }
-.kd-name { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
-.kd-verdict { flex: 0 0 132px; font-size: 15px; font-weight: 600; }
-.kd-verdict::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: #dcae5c; }
-.v-safe::before, .v-cleanup::before { background: #9dc5a6; }
-.v-breaks::before, .v-system::before { background: #e58b7b; }
-.kd-size { flex: 0 0 78px; text-align: right; font-size: 15px; }
-.kd-files p { padding: 0 0 10px; }
-.kd-clean { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 22px; }
-.kd-ring { position: relative; flex: none; width: 170px; height: 170px; margin: 0 auto; }
-.kd-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 20; }
-.kd-ring circle { transition: stroke-width 0.25s, opacity 0.25s; }
-.kd-ring .bg { stroke: #3d3731; stroke-width: 24; }
-.kd-ring .sel { stroke-width: 30; }
-.kd-ring .done { opacity: 0; }
-.kd-ring p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.kd-ring p span { font-size: 13px; }
-.kd-ring p b { font-size: 19px; color: #ece6dc; }
-.c-dev { stroke: #e2c078; background: #e2c078; } .c-windows { stroke: #D49DC8; background: #D49DC8; }
-.c-apps { stroke: #9dc5a6; background: #9dc5a6; } .c-browsers { stroke: #e2a07d; background: #e2a07d; }
-.kd-checks { flex: 1 1 250px; min-width: 0; }
-.kd-checks label { display: flex; align-items: center; gap: 11px; min-height: 44px; }
-.kd-checks input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--pink); }
-.kd-checks i { flex: none; width: 11px; height: 11px; border-radius: 3px; }
-.kd-checks label span:not(.mono) { flex: 1; }
-.kd-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.kd .kd-msg { font-size: 16px; }
-.kd .kd-msg.ok { color: #9dc5a6; }
-.kd-health li { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
-.kd-health span { flex: 1; font-size: 14px; color: #b0a597; }
-.kd-health strong { display: block; font-size: 16px; color: #ece6dc; }
-.kd-health em { flex: none; padding: 3px 12px; border: 1px solid; border-radius: 20px; font-size: 14px; font-style: normal; font-weight: 600; }
-.kd-health .ok { color: #9dc5a6; } .kd-health .warn { color: #e0b467; }
+@media (min-width: 1400px) { .k-demo { --k: 0.76; } }
+@media (min-width: 1500px) { .k-hero .k-in, .k-bar .k-in { max-width: 1420px; } .k-demo { --k: 0.82; } }
+/* Fenêtre basse : la légende reste visible sans défiler */
+@media (min-width: 1250px) and (max-height: 800px) { .k-demo { --k: 0.7; } .kl > .k-hero { padding-top: 0.8rem; } .k-cap { margin-top: 0.4rem; } }
+@media (min-width: 1100px) and (max-height: 690px) { .k-demo { --k: 0.62; } }
 
 /* ---- Définition ---- */
 #definition .k-in { align-items: center; }
@@ -297,6 +244,5 @@
   .kl > section { padding-left: 1.2rem; padding-right: 1.2rem; }
   .k-bar { padding: 0 1.2rem; }
   .k-facts { grid-template-columns: repeat(2, auto); justify-content: start; }
-  .kd-main { padding: 18px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .kl *, .kl *::before { transition: none !important; } }

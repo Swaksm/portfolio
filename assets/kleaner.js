@@ -1,72 +1,112 @@
 /* =========================================================
- *  swaks.org — page de Kleaner : démo dans l'ordinateur, carte du disque, choix de version,
+ *  swaks.org — page de Kleaner : présentation dans l'ordinateur, carte du disque, choix de version,
  *  simulation de l'avertissement Windows. Sans ce fichier, tous les textes restent lisibles.
  * ========================================================= */
 (function () {
   'use strict';
   const page = document.querySelector('[data-kl]');
   if (!page) return;
-  const T = JSON.parse(page.dataset.kl);
   const $ = (s, el) => (el || page).querySelector(s);
   const $$ = (s, el) => [...(el || page).querySelectorAll(s)];
-  const num = (n) => n.toLocaleString(T.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
   const press = (list, on) => list.forEach((b) => b.setAttribute('aria-pressed', String(on(b))));
 
-  /* ---------- Démo : écrans ---------- */
-  const go = $$('[data-go]').filter((b) => !b.classList.contains('kd-line'));
-  function show(name) {
-    $$('[data-screen]').forEach((s) => { s.hidden = s.dataset.screen !== name; });
-    press(go, (b) => b.dataset.go === name);
-  }
-  $$('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go)));
-  $$('.kd-file').forEach((b) => b.addEventListener('click', () => {
-    const open = b.getAttribute('aria-expanded') !== 'true';
-    $$('.kd-file').forEach((x) => { x.setAttribute('aria-expanded', 'false'); x.nextElementSibling.hidden = true; });
-    b.setAttribute('aria-expanded', String(open));
-    b.nextElementSibling.hidden = !open;
-  }));
+  /* ---------- Présentation dans l'ordinateur ---------- */
+  // Les écrans défilent seuls : vue d'ensemble, zoom sur l'essentiel, le curseur clique, écran suivant.
+  // Un clic prend la main : vue d'ensemble, navigation dans l'écran, puis reprise après REST ms.
+  (function tour() {
+    const view = $('.k-view');
+    const { size: [W, H], nav, screens } = JSON.parse(view.dataset.tour);
+    const cam = $('.k-cam'), cursor = $('.k-cursor'), steps = $$('.k-legend li'), play = $('[data-tour-play]');
+    const REST = 12000, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let imgs = $$('img', cam), at = 0, timers = [], seen = false, paused = still, until = 0, zoomed = false;
 
-  /* ---------- Démo : nettoyage ---------- */
-  const kd = (k) => $(`[data-kd="${k}"]`);
-  const boxes = $$('[data-cat]');
-  const size = (b) => Number(b.dataset.size);
-  let freed = 0;
-  function drawClean() {
-    const sel = boxes.filter((b) => b.checked).reduce((n, b) => n + size(b), 0);
-    const left = boxes.filter((b) => !b.disabled).reduce((n, b) => n + size(b), 0);
-    boxes.forEach((b) => {
-      const ring = $(`[data-ring="${b.dataset.cat}"]`);
-      ring.classList.toggle('sel', b.checked);
-      ring.classList.toggle('done', b.disabled);
-      $(`[data-size-of="${b.dataset.cat}"]`).textContent = num(b.disabled ? 0 : size(b)) + ' ' + T.gb;
-    });
-    kd('ring-label').textContent = sel ? T.selection : T.recoverable;
-    kd('ring-value').textContent = num(sel || left) + ' ' + T.gb;
-    kd('run').textContent = sel ? fill(T.run, { n: num(sel) }) : T.tick;
-    kd('run').hidden = !left;
-    const free = T.free + freed, used = (T.total - free) / T.total * 100;
-    kd('C-free').textContent = fill(T.free_of, { free: num(free), total: T.total });
-    kd('C-used').textContent = fill(T.used, { n: Math.round(used) });
-    kd('C-bar').style.width = used + '%';
-    kd('msg').textContent = freed ? fill(T.freed, { n: num(freed), free: num(free) }) : T.nothing;
-    kd('msg').classList.toggle('ok', freed > 0);
-  }
-  const tickAll = () => { boxes.forEach((b) => { b.checked = !b.disabled; }); drawClean(); };
-  boxes.forEach((b) => b.addEventListener('change', drawClean));
-  kd('safe').addEventListener('click', () => { show('clean'); tickAll(); });
-  kd('run').addEventListener('click', () => {
-    const sel = boxes.filter((b) => b.checked);
-    if (!sel.length) return tickAll();
-    sel.forEach((b) => { freed += size(b); b.checked = false; b.disabled = true; });
-    drawClean();
-    if (kd('run').hidden) kd('reset').focus({ preventScroll: true });
-  });
-  kd('reset').addEventListener('click', () => {
-    freed = 0;
-    boxes.forEach((b) => { b.checked = b.disabled = false; });
-    drawClean();
-  });
+    const load = (n) => { const s = screens[n]; s.img = s.img || Object.assign(new Image(), { src: s.src }); return s.img.decode().catch(() => {}); };
+    function aim(rect) {
+      const w = view.clientWidth, h = view.clientHeight, all = Math.max(w / W, h / H);
+      let s = all, x = 0, y = 0;
+      if (rect) {
+        // Assez grand pour être lu : au moins 0,7 fois la taille réelle de l'appli à l'écran
+        const shown = view.getBoundingClientRect().width / w;
+        // (fenêtres de dialogue : montrées en entier)
+        s = Math.max(all, Math.min(w / (rect[2] + 24), h / (rect[3] + 16)), rect[2] < 560 ? 0 : 0.7 / shown);
+        x = Math.max(0, Math.min(rect[0] - 12, W - w / s));
+        y = Math.max(0, Math.min(rect[1] - 8, H - h / s));
+      }
+      zoomed = !!rect;
+      cam.style.transform = `scale(${s}) translate(${-x}px, ${-y}px)`;
+    }
+    function spot(r) { cursor.style.transform = `translate(${r[0] + r[2] / 2}px, ${r[1] + r[3] / 2}px)`; }
+    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const stop = () => { timers.forEach(clearTimeout); timers = []; cursor.hidden = true; cursor.classList.remove('tap'); };
+
+    async function show(n, close) {
+      stop();
+      at = (n + screens.length) % screens.length;
+      const me = at;
+      await load(me);
+      if (me !== at) return;
+      const [front, back] = imgs;
+      if (front.getAttribute('src') !== screens[me].src) {
+        back.src = screens[me].src;
+        await back.decode().catch(() => {});
+        if (me !== at) return;
+        back.classList.add('on'); front.classList.remove('on');
+        imgs = [back, front];
+      }
+      steps.forEach((li, i) => li.classList.toggle('on', i === me));
+      hot();
+      if (close) aim(screens[me].focus); else aim();
+      load((me + 1) % screens.length);
+      plan(close);
+    }
+    /* La suite, si la présentation tourne */
+    function plan(close) {
+      stop();
+      if (paused || !seen || document.hidden) return;
+      const wait = until - Date.now();
+      if (wait > 0) return later(wait, () => show(at + 1));
+      const s = screens[at], next = screens[(at + 1) % screens.length];
+      // Même page et rien à cliquer : on passe directement à l'écran suivant
+      const target = s.hot || (next.nav !== s.nav || next.nav === 'more' ? nav[next.nav] : null);
+      if (!close) later(700, () => aim(s.focus));
+      later(4300, () => { if (target) { aim(); cursor.hidden = false; spot([W * 0.6, H * 0.7, 0, 0]); } });
+      if (target) { later(4500, () => spot(target)); later(5500, () => cursor.classList.add('tap')); }
+      later(target ? 5800 : 4800, () => show(at + 1, !target));
+    }
+    const take = () => { until = Date.now() + REST; };
+
+    /* Zones à cliquer : le menu de Kleaner et le bouton de l'écran affiché */
+    const zone = (r, fn) => {
+      const b = document.createElement('i');
+      b.className = 'k-hot';
+      Object.assign(b.style, { left: r[0] + 'px', top: r[1] + 'px', width: r[2] + 'px', height: r[3] + 'px' });
+      b.addEventListener('click', (e) => { e.stopPropagation(); take(); fn(); });
+      cam.append(b);
+      return b;
+    };
+    Object.keys(nav).forEach((k) => zone(nav[k], () => {
+      // « Plus d'outils » : un outil de plus à chaque clic
+      const list = screens.map((s, i) => i).filter((i) => screens[i].nav === k);
+      show(list[k === 'more' ? (list.indexOf(at) + 1) % list.length : 0]);
+    }));
+    let button = null;
+    function hot() {
+      if (button) button.remove();
+      button = screens[at].hot ? zone(screens[at].hot, () => show(at + 1)) : null;
+    }
+    view.addEventListener('click', () => { take(); if (zoomed) { stop(); aim(); plan(); } else show(at + 1); });
+    $$('[data-tour-go]').forEach((b) => b.addEventListener('click', () => { take(); show(at + Number(b.dataset.tourGo), true); }));
+    play.addEventListener('click', () => { paused = !paused; until = 0; label(); if (paused) { stop(); aim(screens[at].focus); } else plan(zoomed); });
+    const label = () => { play.setAttribute('aria-label', play.dataset[paused ? 'play' : 'pause']); play.classList.toggle('off', paused); };
+
+    play.hidden = false;
+    label();
+    hot();
+    aim(still ? screens[0].focus : null);
+    new ResizeObserver(() => aim(zoomed ? screens[at].focus : null)).observe(view);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) plan(zoomed); else stop(); }, { threshold: 0.4 }).observe(view);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else plan(zoomed); });
+  })();
 
   /* ---------- Carte du disque ---------- */
   const blocks = $$('[data-block]');

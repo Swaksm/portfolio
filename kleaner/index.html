@@ -172,7 +172,7 @@
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=7d3578a8ef" />
   <link rel="stylesheet" href="/assets/project.css?v=82f92ec811" />
-  <link rel="stylesheet" href="/assets/kleaner.css?v=6c79fd69da" />
+  <link rel="stylesheet" href="/assets/kleaner.css?v=9fb75b7345" />
 
   <script type="application/ld+json">
 {
@@ -318,7 +318,7 @@
 }
   </script>
   <script defer src="/assets/site.js?v=f649c7395a"></script>
-  <script defer src="/assets/kleaner.js?v=89a7428e39"></script>
+  <script defer src="/assets/kleaner.js?v=fd2c910e50"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="50c62680-6fe2-4654-82fd-813896edce5e" data-domains="swaks.org"></script>
 </head>
 <body class="page">
@@ -342,7 +342,7 @@
     </div>
   </header>
 
-  <main class="kl" data-releases="Swaksm/Kleaner" data-kl="{&quot;lang&quot;: &quot;en&quot;, &quot;free&quot;: 112.0, &quot;total&quot;: 476, &quot;gb&quot;: &quot;GB&quot;, &quot;free_of&quot;: &quot;{free} GB free of {total} GB&quot;, &quot;used&quot;: &quot;{n}% used&quot;, &quot;recoverable&quot;: &quot;Recoverable&quot;, &quot;selection&quot;: &quot;Selected&quot;, &quot;tick&quot;: &quot;Tick risk-free items&quot;, &quot;run&quot;: &quot;Clean {n} GB&quot;, &quot;nothing&quot;: &quot;Nothing ticked yet&quot;, &quot;freed&quot;: &quot;{n} GB freed: C: now has {free} GB free.&quot;}">
+  <main class="kl" data-releases="Swaksm/Kleaner" data-kl>
     <div class="k-bar"><div class="k-in"><nav class="k-crumb" aria-label="Breadcrumb"><a href="/">swaks</a> <span aria-hidden="true">/</span> <a href="#top" aria-current="page">Kleaner</a></nav>
       <nav class="k-nav" aria-label="Page sections"><a href="#cleans">Cleaning</a><a href="#security">Safety</a><a href="#compare">Comparison</a><a href="#guides">Guides</a><a href="#faq">Questions</a><a href="#feedback">Feedback</a></nav>
       <a class="k-bar-dl" href="#download">Download ↓</a></div></div>
@@ -352,44 +352,23 @@
         <div class="k-duo">
           <div class="k-pitch">
             <h1>Kleaner, the free PC cleaner for Windows</h1>
-            <p class="k-tag">Free up disk space, fast and without breaking anything. Try it here before you download it.</p>
+            <p class="k-tag">Free up disk space, fast and without breaking anything.</p>
             <a class="btn primary dl-big" data-dl="setup" href="https://github.com/Swaksm/Kleaner/releases/latest/download/kleaner-setup.exe" data-umami-event="download" data-umami-event-project="kleaner" data-umami-event-variant="setup">Download Kleaner ↓</a>
             <a class="dl-alt" data-dl="portable" href="https://github.com/Swaksm/Kleaner/releases/latest/download/kleaner.exe" data-umami-event="download" data-umami-event-project="kleaner" data-umami-event-variant="portable">Portable version (no install)</a>
             <p class="dl-meta" data-dl="meta">1.3.3 · December 16, 2026 · Windows 10 / 11 · 64-bit · free</p>
           </div>
-          <div class="k-demo" role="region" aria-label="Kleaner demo">
+          <div class="k-demo" role="region" aria-label="Kleaner tour">
             <div class="k-stage">
               <img src="/img/kleaner-laptop.webp" srcset="/img/kleaner-laptop-820.webp 820w, /img/kleaner-laptop.webp 1640w" sizes="(min-width: 1400px) 780px, (min-width: 1100px) 620px, 760px" alt="" width="1640" height="1149" fetchpriority="high" />
               <div class="k-lid">
-              <div class="kd" data-nosnippet>
-          <div class="kd-nav" role="group" aria-label="Kleaner screens"><p class="kd-brand"><i class="i-mark" aria-hidden="true"></i>Kleaner</p><button type="button" data-go="home" aria-pressed="true">Home</button><button type="button" data-go="scan" aria-pressed="false">Scan</button><button type="button" data-go="clean" aria-pressed="false">Cleanup</button><button type="button" data-go="health" aria-pressed="false">Health &amp; security</button></div>
-          <div class="kd-main">
-            <div data-screen="home">
-              <p class="kd-h">Home</p>
-              <div class="kd-box"><strong>Your drives</strong><div class="kd-row"><span>C:\ · <span data-kd="C-free">112.0 GB free of 476 GB</span></span><span class="mono" data-kd="C-used">76% used</span></div><div class="kd-bar warm"><i data-kd="C-bar" style="width:76.5%"></i></div><div class="kd-row"><span>D:\ · <span data-kd="D-free">611.0 GB free of 1,000 GB</span></span><span class="mono" data-kd="D-used">39% used</span></div><div class="kd-bar cool"><i data-kd="D-bar" style="width:38.9%"></i></div></div>
-              <div class="kd-box"><strong>What you can do</strong><button type="button" class="kd-btn" data-kd="safe">Clean risk-free</button><p>Ticks the risk-free items and shows you the list: nothing is deleted before you confirm.</p>
-                <button type="button" class="kd-line" data-go="scan"><span>Review your largest files</span><span>See →</span></button></div>
-            </div>
-            <div data-screen="scan" hidden>
-              <p class="kd-h">Scan</p><p>Click a file to read its verdict.</p>
-              <ul class="kd-box kd-files"><li><button type="button" class="kd-file" aria-expanded="false"><span class="mono kd-name">AppData\Local\Docker\docker_data.vhdx</span><span class="kd-verdict v-breaks">Breaks</span><span class="mono kd-size">41.2 GB</span></button><p hidden>Docker Desktop virtual disk. If you delete it, every container and the data in its volumes is lost.</p></li><li><button type="button" class="kd-file" aria-expanded="false"><span class="mono kd-name">SteamLibrary\common\Big Game\main.pak</span><span class="kd-verdict v-uninstall">Uninstall</span><span class="mono kd-size">38.4 GB</span></button><p hidden>Steam game. Deleting by hand breaks the game and Steam still thinks it is installed: uninstall it from Steam.</p></li><li><button type="button" class="kd-file" aria-expanded="false"><span class="mono kd-name">.cache\huggingface\Llama-3.1-8B</span><span class="kd-verdict v-cleanup">Clean</span><span class="mono kd-size">14.9 GB</span></button><p hidden>AI model downloaded by Hugging Face. It is downloaded again the next time a program needs it.</p></li><li><button type="button" class="kd-file" aria-expanded="false"><span class="mono kd-name">Videos\Holiday 2024.mp4</span><span class="kd-verdict v-personal">Personal</span><span class="mono kd-size">6.8 GB</span></button><p hidden>Your personal files. Only you know if you still need them.</p></li><li><button type="button" class="kd-file" aria-expanded="false"><span class="mono kd-name">C:\pagefile.sys</span><span class="kd-verdict v-system">System</span><span class="mono kd-size">6.3 GB</span></button><p hidden>Windows virtual memory, used when RAM is full. Leave it.</p></li><li><button type="button" class="kd-file" aria-expanded="true"><span class="mono kd-name">C:\Windows\MEMORY.DMP</span><span class="kd-verdict v-safe">Deletable</span><span class="mono kd-size">3.5 GB</span></button><p>Memory dump written after a blue screen. Useless, unless someone needs to analyse that crash.</p></li></ul>
-            </div>
-            <div data-screen="clean" hidden>
-              <p class="kd-h">Cleanup</p>
-              <div class="kd-box kd-clean"><div class="kd-ring"><svg viewBox="0 0 170 170" aria-hidden="true"><circle class="bg" cx="85" cy="85" r="70"/><circle class="c-dev" data-ring="dev" cx="85" cy="85" r="70" stroke-dasharray="235.9 204.0" stroke-dashoffset="-0.0"/><circle class="c-windows" data-ring="windows" cx="85" cy="85" r="70" stroke-dasharray="95.6 344.2" stroke-dashoffset="-238.9"/><circle class="c-apps" data-ring="apps" cx="85" cy="85" r="70" stroke-dasharray="52.0 387.8" stroke-dashoffset="-337.4"/><circle class="c-browsers" data-ring="browsers" cx="85" cy="85" r="70" stroke-dasharray="44.4 395.4" stroke-dashoffset="-392.4"/></svg><p><span data-kd="ring-label">Recoverable</span><b class="mono" data-kd="ring-value">23.2 GB</b></p></div>
-                <div class="kd-checks"><strong>Recoverable space by type</strong><label><input type="checkbox" data-cat="dev" data-size="12.6" autocomplete="off" /><i class="c-dev"></i><span>Developer tools</span><span class="mono" data-size-of="dev">12.6 GB</span></label><label><input type="checkbox" data-cat="windows" data-size="5.2" autocomplete="off" /><i class="c-windows"></i><span>Windows</span><span class="mono" data-size-of="windows">5.2 GB</span></label><label><input type="checkbox" data-cat="apps" data-size="2.9" autocomplete="off" /><i class="c-apps"></i><span>Apps</span><span class="mono" data-size-of="apps">2.9 GB</span></label><label><input type="checkbox" data-cat="browsers" data-size="2.5" autocomplete="off" /><i class="c-browsers"></i><span>Browsers</span><span class="mono" data-size-of="browsers">2.5 GB</span></label></div></div>
-              <div class="kd-actions"><button type="button" class="kd-btn" data-kd="run">Tick risk-free items</button><button type="button" class="kd-btn ghost" data-kd="reset">Start over</button></div>
-              <p class="kd-msg" data-kd="msg" aria-live="polite">Nothing ticked yet</p>
-            </div>
-            <div data-screen="health" hidden>
-              <p class="kd-h">Health &amp; security</p><p>A read-only check-up: Kleaner changes nothing here and is not an antivirus.</p>
-              <ul class="kd-box kd-health"><li><span><strong>Application crashes (30 days)</strong>OldPlayer.exe ×14, Overlay.exe ×3</span><em class="warn">Check</em></li><li><span><strong>Restart pending</strong>Windows is waiting for a restart to finish installing updates.</span><em class="warn">Check</em></li><li><span><strong>Blue screens (30 days)</strong>None</span><em class="ok">OK</em></li><li><span><strong>SSD drive</strong>Healthy, wear 6%</span><em class="ok">OK</em></li></ul>
-            </div>
-          </div>
-        </div>
+              <div class="k-view" data-tour="{&quot;size&quot;: [960, 576], &quot;nav&quot;: {&quot;home&quot;: [12, 110, 195, 37], &quot;analyse&quot;: [12, 151, 195, 37], &quot;cleanup&quot;: [12, 194, 195, 37], &quot;media&quot;: [12, 237, 195, 37], &quot;programs&quot;: [12, 278, 195, 37], &quot;startup&quot;: [12, 319, 195, 37], &quot;health&quot;: [12, 360, 195, 37], &quot;updates&quot;: [12, 401, 195, 37], &quot;more&quot;: [12, 450, 195, 36]}, &quot;screens&quot;: [{&quot;id&quot;: &quot;home&quot;, &quot;nav&quot;: &quot;home&quot;, &quot;focus&quot;: [246, 122, 690, 330], &quot;hot&quot;: [285, 348, 231, 50], &quot;src&quot;: &quot;/img/kleaner-app/en-home.webp?v=694e2673&quot;}, {&quot;id&quot;: &quot;clean&quot;, &quot;nav&quot;: &quot;cleanup&quot;, &quot;focus&quot;: [246, 270, 690, 306], &quot;hot&quot;: [425, 280, 161, 37], &quot;src&quot;: &quot;/img/kleaner-app/en-clean.webp?v=b31de7d5&quot;}, {&quot;id&quot;: &quot;preview&quot;, &quot;nav&quot;: &quot;cleanup&quot;, &quot;focus&quot;: [220, 17, 520, 542], &quot;src&quot;: &quot;/img/kleaner-app/en-preview.webp?v=88ca62d2&quot;}, {&quot;id&quot;: &quot;done&quot;, &quot;nav&quot;: &quot;cleanup&quot;, &quot;focus&quot;: [246, 0, 690, 330], &quot;src&quot;: &quot;/img/kleaner-app/en-done.webp?v=768bdb25&quot;}, {&quot;id&quot;: &quot;scan&quot;, &quot;nav&quot;: &quot;analyse&quot;, &quot;focus&quot;: [246, 0, 690, 340], &quot;src&quot;: &quot;/img/kleaner-app/en-scan.webp?v=8bb2e888&quot;}, {&quot;id&quot;: &quot;map&quot;, &quot;nav&quot;: &quot;analyse&quot;, &quot;focus&quot;: [246, 0, 690, 400], &quot;src&quot;: &quot;/img/kleaner-app/en-map.webp?v=bd5c5b31&quot;}, {&quot;id&quot;: &quot;verdict&quot;, &quot;nav&quot;: &quot;analyse&quot;, &quot;focus&quot;: [220, 81, 520, 414], &quot;src&quot;: &quot;/img/kleaner-app/en-verdict.webp?v=dc603200&quot;}, {&quot;id&quot;: &quot;projects&quot;, &quot;nav&quot;: &quot;more&quot;, &quot;focus&quot;: [246, 150, 690, 426], &quot;src&quot;: &quot;/img/kleaner-app/en-projects.webp?v=6ac103d8&quot;}, {&quot;id&quot;: &quot;duplicates&quot;, &quot;nav&quot;: &quot;more&quot;, &quot;focus&quot;: [246, 150, 690, 426], &quot;src&quot;: &quot;/img/kleaner-app/en-duplicates.webp?v=39b94320&quot;}, {&quot;id&quot;: &quot;media&quot;, &quot;nav&quot;: &quot;media&quot;, &quot;focus&quot;: [246, 250, 690, 326], &quot;src&quot;: &quot;/img/kleaner-app/en-media.webp?v=a87c62cd&quot;}, {&quot;id&quot;: &quot;programs&quot;, &quot;nav&quot;: &quot;programs&quot;, &quot;focus&quot;: [246, 0, 690, 400], &quot;src&quot;: &quot;/img/kleaner-app/en-programs.webp?v=d530ff42&quot;}, {&quot;id&quot;: &quot;startup&quot;, &quot;nav&quot;: &quot;startup&quot;, &quot;focus&quot;: [246, 170, 690, 400], &quot;src&quot;: &quot;/img/kleaner-app/en-startup.webp?v=9d08ee0f&quot;}, {&quot;id&quot;: &quot;health&quot;, &quot;nav&quot;: &quot;health&quot;, &quot;focus&quot;: [246, 230, 690, 346], &quot;src&quot;: &quot;/img/kleaner-app/en-health.webp?v=99d9d3f1&quot;}, {&quot;id&quot;: &quot;updates&quot;, &quot;nav&quot;: &quot;updates&quot;, &quot;focus&quot;: [246, 150, 690, 426], &quot;src&quot;: &quot;/img/kleaner-app/en-updates.webp?v=d3bb03bd&quot;}, {&quot;id&quot;: &quot;advice&quot;, &quot;nav&quot;: &quot;more&quot;, &quot;focus&quot;: [246, 150, 690, 426], &quot;src&quot;: &quot;/img/kleaner-app/en-advice.webp?v=b25e24a1&quot;}, {&quot;id&quot;: &quot;journal&quot;, &quot;nav&quot;: &quot;more&quot;, &quot;focus&quot;: [246, 150, 690, 426], &quot;src&quot;: &quot;/img/kleaner-app/en-journal.webp?v=6d5273ef&quot;}]}" data-nosnippet><div class="k-cam"><img class="on" src="/img/kleaner-app/en-home.webp?v=694e2673" alt="" width="960" height="576" decoding="async" /><img alt="" width="960" height="576" decoding="async" /><i class="k-cursor" hidden></i></div></div>
               </div>
             </div>
-            <p class="k-note">Click inside the screen to try Kleaner. Sample data: nothing is read or deleted on your PC.</p>
+            <div class="k-cap"><button type="button" data-tour-go="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <ol class="k-legend"><li class=on><strong>Home</strong> Your drives and what you can free, at a glance.</li><li><strong>Cleanup</strong> The risk-free items, ticked in one click.</li><li><strong>Exact list</strong> See what would be deleted before you confirm.</li><li><strong>Result</strong> The space is back, and you stay logged in everywhere.</li><li><strong>Scan</strong> What fills your drives, by type and by folder.</li><li><strong>Disk map</strong> The biggest folders at a glance.</li><li><strong>Verdicts</strong> For every big file: what it is, and what breaks if you delete it.</li><li><strong>Old projects</strong> Code folders your tools can rebuild.</li><li><strong>Duplicates</strong> Identical files, with one copy always kept.</li><li><strong>Photos and videos</strong> Heaviest first, so sorting is quick.</li><li><strong>Programs</strong> Their real size and when you last used them.</li><li><strong>Startup</strong> What slows down your PC's start, off in one click.</li><li><strong>Health and security</strong> A read-only check-up of your PC.</li><li><strong>Updates</strong> Windows and your apps, only when you click.</li><li><strong>Tips</strong> Old installers, extracted archives, forgotten games.</li><li><strong>Log</strong> Everything is recorded, and the Recycle Bin can be restored.</li></ol>
+              <button type="button" data-tour-go="1" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              <button type="button" data-tour-play aria-label="Pause" data-play="Play the tour" data-pause="Pause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
+            <p class="k-note">Real Kleaner screens, with sample data. Click the screen to look around.</p>
           </div>
         </div>
       </div>
@@ -441,7 +420,7 @@
       </div>
       <div>
         <h3>Install Kleaner in 3 steps</h3>
-        <ol class="k-steps">
+        <ol class="k-legend">
             <li>Download the installer, then open it from your Downloads folder.</li>
             <li>If Windows says “Windows protected your PC”, click “More info”, then “Run anyway”: Kleaner is free and not signed yet.</li>
             <li>Follow the installer. Kleaner then opens, and stays in the Start menu.</li>

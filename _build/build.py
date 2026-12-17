@@ -423,7 +423,7 @@ def build_about(home_dict: dict) -> None:
 # ---------------------------------------------------------------------------
 #  Page d'installation de Kleaner : _build/install.json -> kleaner/index.html, fr/kleaner/index.html
 #  Page produit. Boutons : lien direct vers la dernière version stable ; site.js met la version exacte, la taille,
-#  l'empreinte et la liste des versions. Démo, carte, jeu et simulation : kleaner.js. Ordinateur : image fixe (_build/laptop/).
+#  l'empreinte et la liste des versions. Présentation, carte et simulation : kleaner.js. Ordinateur et écrans : images (_build/laptop/).
 # ---------------------------------------------------------------------------
 def fmt_num(x: float, lang: str, dec: int = 1) -> str:
     """22.7 -> « 22,7 » ; 1764 -> « 1 764 » (fr) ou « 1,764 » (en)."""
@@ -442,57 +442,26 @@ def fmt_day(iso: str, lang: str) -> str:
     return f'{MONTHS[lang][m - 1]} {d}, {y}'
 
 
-def kleaner_demo(data: dict, t: dict, lang: str) -> str:
-    """Écrans de Kleaner dans l'ordinateur de l'accroche. Données d'exemple : celles du mode démo de l'appli (captures)."""
-    D, gb = data['demo'], t['gb']
-    num = lambda x: fmt_num(x, lang)
-    nav = ''.join(f'<button type="button" data-go="{k}" aria-pressed="{"true" if n == 0 else "false"}">{text(v)}</button>'
-                  for n, (k, v) in enumerate(t['screens']))
-    title = dict(t['screens'])
-    def drive(letter, free, total, cls):
-        used = (total - free) / total * 100
-        return (f'<div class="kd-row"><span>{letter}:\\ · <span data-kd="{letter}-free">{text(t["free_of"].format(free=num(free), total=fmt_num(total, lang, 0)))}</span></span>'
-                f'<span class="mono" data-kd="{letter}-used">{text(t["used"].format(n=round(used)))}</span></div>'
-                f'<div class="kd-bar {cls}"><i data-kd="{letter}-bar" style="width:{used:.1f}%"></i></div>')
-    files = ''.join(
-        f'<li><button type="button" class="kd-file" aria-expanded="{"true" if n == 5 else "false"}"><span class="mono kd-name">{text(f)}</span>'
-        f'<span class="kd-verdict v-{v}">{text(t["verdicts"][v])}</span><span class="mono kd-size">{num(size)} {gb}</span></button>'
-        f'<p{"" if n == 5 else " hidden"}>{text(t["why"][n])}</p></li>' for n, (f, size, v) in enumerate(D['files']))
-    total, arc, circ = sum(x for _, x in D['cats']), 0.0, 439.82  # 2π × 70
-    rings = checks = ''
-    for k, size in D['cats']:
-        length = size / total * circ
-        rings += f'<circle class="c-{k}" data-ring="{k}" cx="85" cy="85" r="70" stroke-dasharray="{length - 3:.1f} {circ - length + 3:.1f}" stroke-dashoffset="{-arc:.1f}"/>'
-        arc += length
-        checks += (f'<label><input type="checkbox" data-cat="{k}" data-size="{size}" autocomplete="off" /><i class="c-{k}"></i><span>{text(t["cats"][k])}</span>'
-                   f'<span class="mono" data-size-of="{k}">{num(size)} {gb}</span></label>')
-    health = ''.join(f'<li><span><strong>{text(h)}</strong>{text(p)}</span><em class="{st}">{text(t[st])}</em></li>' for h, p, st in t['health'])
-    return f"""<div class="kd" data-nosnippet>
-          <div class="kd-nav" role="group" aria-label="{attr(t['screens_label'])}"><p class="kd-brand"><i class="i-mark" aria-hidden="true"></i>Kleaner</p>{nav}</div>
-          <div class="kd-main">
-            <div data-screen="home">
-              <p class="kd-h">{text(title['home'])}</p>
-              <div class="kd-box"><strong>{text(t['drives'])}</strong>{drive('C', D['free'], D['total'], 'warm')}{drive('D', D['free_d'], D['total_d'], 'cool')}</div>
-              <div class="kd-box"><strong>{text(t['todo'])}</strong><button type="button" class="kd-btn" data-kd="safe">{text(t['safe'])}</button><p>{text(t['safe_note'])}</p>
-                <button type="button" class="kd-line" data-go="scan"><span>{text(t['big'])}</span><span>{text(t['see'])} →</span></button></div>
-            </div>
-            <div data-screen="scan" hidden>
-              <p class="kd-h">{text(title['scan'])}</p><p>{text(t['scan_hint'])}</p>
-              <ul class="kd-box kd-files">{files}</ul>
-            </div>
-            <div data-screen="clean" hidden>
-              <p class="kd-h">{text(title['clean'])}</p>
-              <div class="kd-box kd-clean"><div class="kd-ring"><svg viewBox="0 0 170 170" aria-hidden="true"><circle class="bg" cx="85" cy="85" r="70"/>{rings}</svg><p><span data-kd="ring-label">{text(t['recoverable'])}</span><b class="mono" data-kd="ring-value">{num(total)} {gb}</b></p></div>
-                <div class="kd-checks"><strong>{text(t['by_type'])}</strong>{checks}</div></div>
-              <div class="kd-actions"><button type="button" class="kd-btn" data-kd="run">{text(t['tick'])}</button><button type="button" class="kd-btn ghost" data-kd="reset">{text(t['reset'])}</button></div>
-              <p class="kd-msg" data-kd="msg" aria-live="polite">{text(t['nothing'])}</p>
-            </div>
-            <div data-screen="health" hidden>
-              <p class="kd-h">{text(title['health'])}</p><p>{text(t['health_intro'])}</p>
-              <ul class="kd-box kd-health">{health}</ul>
-            </div>
-          </div>
-        </div>"""
+def kleaner_demo(t: dict, lang: str) -> tuple[str, str]:
+    """Présentation dans l'ordinateur : captures de la vraie interface (_build/laptop/captures.py), jouées par kleaner.js.
+    Des images, pas du texte HTML : sous la perspective, certains navigateurs dessinent mal les lettres.
+    Renvoie (écran, légendes)."""
+    S = json.loads((ROOT / '_build/laptop/screens.json').read_text(encoding='utf-8'))
+    (w, h), me = S['size'], S[lang]
+    def src(name):
+        f = ROOT / f'img/kleaner-app/{lang}-{name}.webp'
+        return f'/img/kleaner-app/{f.name}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
+    tour = {'size': S['size'], 'nav': me['nav'], 'screens': [{**x, 'src': src(x['id'])} for x in me['screens']]}
+    first = me['screens'][0]['id']
+    screen = (f'<div class="k-view" data-tour="{attr(json.dumps(tour))}" data-nosnippet><div class="k-cam">'
+              f'<img class="on" src="{src(first)}" alt="" width="{w}" height="{h}" decoding="async" /><img alt="" width="{w}" height="{h}" decoding="async" /><i class="k-cursor" hidden></i></div></div>')
+    steps = ''.join(f'<li{" class=on" if n == 0 else ""}><strong>{text(t["steps"][x["id"]][0])}</strong> {text(t["steps"][x["id"]][1])}</li>' for n, x in enumerate(me['screens']))
+    ico = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
+    bar = f"""<div class="k-cap"><button type="button" data-tour-go="-1" aria-label="{attr(t['prev'])}">{ico('M15 5l-7 7 7 7')}</button>
+              <ol class="k-legend">{steps}</ol>
+              <button type="button" data-tour-go="1" aria-label="{attr(t['next'])}">{ico('M9 5l7 7-7 7')}</button>
+              <button type="button" data-tour-play aria-label="{attr(t['pause'])}" data-play="{attr(t['play'])}" data-pause="{attr(t['pause'])}" hidden>{ico('M9 5v14M15 5v14')}{ico('M8 5l11 7-11 7z')}</button></div>"""
+    return screen, bar
 
 
 def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_dict: dict) -> str:
@@ -557,11 +526,9 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
           <div class="st-plot"></div>
         </figure>""")
     legend = f'<ul class="st-legend"><li><i class="st-key"></i>{text(st["stable"])}</li><li><i class="st-key pre"></i>{text(st["pre"])}</li></ul>'
-    # Textes utiles à kleaner.js
-    js = {'lang': lang, 'free': data['demo']['free'], 'total': data['demo']['total'],
-          **{k: t[k] for k in ('gb', 'free_of', 'used', 'recoverable', 'selection', 'tick', 'run', 'nothing', 'freed')}}
+    screen, bar = kleaner_demo(t, lang)
 
-    main = f"""<main class="kl" data-releases="{data['repo']}" data-kl="{attr(json.dumps(js, ensure_ascii=False))}">
+    main = f"""<main class="kl" data-releases="{data['repo']}" data-kl>
     <div class="k-bar"><div class="k-in"><nav class="k-crumb" aria-label="{attr(p['crumb'])}"><a href="{home}">swaks</a> <span aria-hidden="true">/</span> <a href="#top" aria-current="page">Kleaner</a></nav>
       <nav class="k-nav" aria-label="{attr(p['nav_label'])}">{''.join(f'<a href="#{k}">{text(v)}</a>' for k, v in p['nav'])}</nav>
       <a class="k-bar-dl" href="#download">{text(p['bar_dl'])} ↓</a></div></div>
@@ -580,9 +547,10 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
             <div class="k-stage">
               <img src="/img/kleaner-laptop.webp" srcset="/img/kleaner-laptop-820.webp 820w, /img/kleaner-laptop.webp 1640w" sizes="(min-width: 1400px) 780px, (min-width: 1100px) 620px, 760px" alt="" width="1640" height="1149" fetchpriority="high" />
               <div class="k-lid">
-              {kleaner_demo(data, t, lang)}
+              {screen}
               </div>
             </div>
+            {bar}
             <p class="k-note">{text(t['note'])}</p>
           </div>
         </div>
@@ -627,7 +595,7 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
       </div>
       <div>
         <h3>{text(c['steps'])}</h3>
-        <ol class="k-steps">{steps}
+        <ol class="k-legend">{steps}
         </ol>
         <details class="k-sim" data-nosnippet><summary>{text(p['ss_h'])}</summary><p>{text(p['ss_p'])}</p>
           <div class="ss" aria-live="polite"><span>{text(p['ss_tag'])}</span>{sim}</div></details>

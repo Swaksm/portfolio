@@ -144,7 +144,7 @@
     },
     "page": {
       "h1": "Kleaner, the free PC cleaner for Windows",
-      "tagline": "Free up disk space, fast and without breaking anything. Try it here before you download it.",
+      "tagline": "Free up disk space, fast and without breaking anything.",
       "crumb": "Breadcrumb",
       "nav_label": "Page sections",
       "nav": [
@@ -174,92 +174,79 @@
         ]
       ],
       "demo": {
-        "label": "Kleaner demo",
-        "note": "Click inside the screen to try Kleaner. Sample data: nothing is read or deleted on your PC.",
-        "screens_label": "Kleaner screens",
-        "screens": [
-          [
-            "home",
-            "Home"
-          ],
-          [
-            "scan",
-            "Scan"
-          ],
-          [
-            "clean",
-            "Cleanup"
-          ],
-          [
-            "health",
-            "Health & security"
-          ]
-        ],
-        "drives": "Your drives",
-        "free_of": "{free} GB free of {total} GB",
-        "used": "{n}% used",
-        "todo": "What you can do",
-        "safe": "Clean risk-free",
-        "safe_note": "Ticks the risk-free items and shows you the list: nothing is deleted before you confirm.",
-        "big": "Review your largest files",
-        "see": "See",
-        "scan_hint": "Click a file to read its verdict.",
+        "label": "Kleaner tour",
+        "note": "Real Kleaner screens, with sample data. Click the screen to look around.",
+        "prev": "Previous screen",
+        "next": "Next screen",
+        "pause": "Pause",
+        "play": "Play the tour",
         "gb": "GB",
-        "by_type": "Recoverable space by type",
-        "recoverable": "Recoverable",
-        "selection": "Selected",
-        "cats": {
-          "dev": "Developer tools",
-          "windows": "Windows",
-          "apps": "Apps",
-          "browsers": "Browsers"
-        },
-        "tick": "Tick risk-free items",
-        "run": "Clean {n} GB",
-        "reset": "Start over",
-        "nothing": "Nothing ticked yet",
-        "freed": "{n} GB freed: C: now has {free} GB free.",
-        "verdicts": {
-          "safe": "Deletable",
-          "cleanup": "Clean",
-          "uninstall": "Uninstall",
-          "breaks": "Breaks",
-          "personal": "Personal",
-          "system": "System"
-        },
-        "why": [
-          "Docker Desktop virtual disk. If you delete it, every container and the data in its volumes is lost.",
-          "Steam game. Deleting by hand breaks the game and Steam still thinks it is installed: uninstall it from Steam.",
-          "AI model downloaded by Hugging Face. It is downloaded again the next time a program needs it.",
-          "Your personal files. Only you know if you still need them.",
-          "Windows virtual memory, used when RAM is full. Leave it.",
-          "Memory dump written after a blue screen. Useless, unless someone needs to analyse that crash."
-        ],
-        "health_intro": "A read-only check-up: Kleaner changes nothing here and is not an antivirus.",
-        "health": [
-          [
-            "Application crashes (30 days)",
-            "OldPlayer.exe ×14, Overlay.exe ×3",
-            "warn"
+        "steps": {
+          "home": [
+            "Home",
+            "Your drives and what you can free, at a glance."
           ],
-          [
-            "Restart pending",
-            "Windows is waiting for a restart to finish installing updates.",
-            "warn"
+          "clean": [
+            "Cleanup",
+            "The risk-free items, ticked in one click."
           ],
-          [
-            "Blue screens (30 days)",
-            "None",
-            "ok"
+          "preview": [
+            "Exact list",
+            "See what would be deleted before you confirm."
           ],
-          [
-            "SSD drive",
-            "Healthy, wear 6%",
-            "ok"
+          "done": [
+            "Result",
+            "The space is back, and you stay logged in everywhere."
+          ],
+          "scan": [
+            "Scan",
+            "What fills your drives, by type and by folder."
+          ],
+          "map": [
+            "Disk map",
+            "The biggest folders at a glance."
+          ],
+          "verdict": [
+            "Verdicts",
+            "For every big file: what it is, and what breaks if you delete it."
+          ],
+          "projects": [
+            "Old projects",
+            "Code folders your tools can rebuild."
+          ],
+          "duplicates": [
+            "Duplicates",
+            "Identical files, with one copy always kept."
+          ],
+          "media": [
+            "Photos and videos",
+            "Heaviest first, so sorting is quick."
+          ],
+          "programs": [
+            "Programs",
+            "Their real size and when you last used them."
+          ],
+          "startup": [
+            "Startup",
+            "What slows down your PC's start, off in one click."
+          ],
+          "health": [
+            "Health and security",
+            "A read-only check-up of your PC."
+          ],
+          "updates": [
+            "Updates",
+            "Windows and your apps, only when you click."
+          ],
+          "advice": [
+            "Tips",
+            "Old installers, extracted archives, forgotten games."
+          ],
+          "journal": [
+            "Log",
+            "Everything is recorded, and the Recycle Bin can be restored."
           ]
-        ],
-        "ok": "OK",
-        "warn": "Check"
+        }
       },
       "def_h": "What is Kleaner?",
       "def_p": "Kleaner is a free, open source program that frees up disk space on Windows 10 and 11. It explains each item, then deletes only what you approve. Your personal files only go to the Recycle Bin.",
@@ -556,7 +543,7 @@
     },
     "page": {
       "h1": "Kleaner, le nettoyeur PC gratuit pour Windows",
-      "tagline": "Libère de l'espace disque, vite et sans rien casser. Essaie-le ici, avant de le télécharger.",
+      "tagline": "Libère de l'espace disque, vite et sans rien casser.",
       "crumb": "Fil d'Ariane",
       "nav_label": "Sections de la page",
       "nav": [
@@ -586,92 +573,79 @@
         ]
       ],
       "demo": {
-        "label": "Démo de Kleaner",
-        "note": "Clique dans l'écran pour essayer Kleaner. Données d'exemple : rien n'est lu ni supprimé sur ton PC.",
-        "screens_label": "Écrans de Kleaner",
-        "screens": [
-          [
-            "home",
-            "Accueil"
-          ],
-          [
-            "scan",
-            "Analyse"
-          ],
-          [
-            "clean",
-            "Nettoyage"
-          ],
-          [
-            "health",
-            "Santé et sécurité"
-          ]
-        ],
-        "drives": "Tes disques",
-        "free_of": "{free} Go libres sur {total} Go",
-        "used": "{n} % utilisé",
-        "todo": "Ce que tu peux faire",
-        "safe": "Nettoyer sans risque",
-        "safe_note": "Coche les éléments sans risque et te montre la liste : rien n'est supprimé avant ta confirmation.",
-        "big": "Passer en revue tes plus gros fichiers",
-        "see": "Voir",
-        "scan_hint": "Clique sur un fichier pour lire son verdict.",
+        "label": "Présentation de Kleaner",
+        "note": "Vrais écrans de Kleaner, avec des données d'exemple. Clique dans l'écran pour naviguer.",
+        "prev": "Écran précédent",
+        "next": "Écran suivant",
+        "pause": "Mettre en pause",
+        "play": "Lire la présentation",
         "gb": "Go",
-        "by_type": "Espace récupérable par type",
-        "recoverable": "Récupérable",
-        "selection": "Sélection",
-        "cats": {
-          "dev": "Outils de développement",
-          "windows": "Windows",
-          "apps": "Applications",
-          "browsers": "Navigateurs"
-        },
-        "tick": "Cocher les éléments sans risque",
-        "run": "Nettoyer {n} Go",
-        "reset": "Recommencer",
-        "nothing": "Rien de coché pour l'instant",
-        "freed": "{n} Go libérés : C: a maintenant {free} Go libres.",
-        "verdicts": {
-          "safe": "Supprimable",
-          "cleanup": "À nettoyer",
-          "uninstall": "À désinstaller",
-          "breaks": "Casse",
-          "personal": "Perso",
-          "system": "Système"
-        },
-        "why": [
-          "Disque virtuel de Docker Desktop. Si tu le supprimes, tous les conteneurs et les données de leurs volumes sont perdus.",
-          "Jeu Steam. Supprimer à la main casse le jeu et Steam le croit toujours installé : désinstalle-le depuis Steam.",
-          "Modèle d'IA téléchargé par Hugging Face. Il est retéléchargé la prochaine fois qu'un programme en a besoin.",
-          "Tes fichiers personnels. Toi seul sais si tu en as encore besoin.",
-          "Mémoire virtuelle de Windows, utilisée quand la RAM est pleine. Laisse-la.",
-          "Copie de la mémoire écrite après un écran bleu. Inutile, sauf si quelqu'un doit analyser ce plantage."
-        ],
-        "health_intro": "Un bilan en lecture seule : Kleaner ne change rien ici et n'est pas un antivirus.",
-        "health": [
-          [
-            "Plantages d'applications (30 jours)",
-            "OldPlayer.exe ×14, Overlay.exe ×3",
-            "warn"
+        "steps": {
+          "home": [
+            "Accueil",
+            "Tes disques et ce que tu peux libérer, d'un coup d'œil."
           ],
-          [
-            "Redémarrage en attente",
-            "Windows attend un redémarrage pour finir ses mises à jour.",
-            "warn"
+          "clean": [
+            "Nettoyage",
+            "Les éléments sans risque, cochés en un clic."
           ],
-          [
-            "Écrans bleus (30 jours)",
-            "Aucun",
-            "ok"
+          "preview": [
+            "Liste exacte",
+            "Tu vois ce qui serait supprimé avant de confirmer."
           ],
-          [
-            "Disque SSD",
-            "Sain, usure 6 %",
-            "ok"
+          "done": [
+            "Résultat",
+            "La place est libérée, tu restes connecté partout."
+          ],
+          "scan": [
+            "Analyse",
+            "Ce qui remplit tes disques, par type et par dossier."
+          ],
+          "map": [
+            "Carte du disque",
+            "Les plus gros dossiers en un regard."
+          ],
+          "verdict": [
+            "Verdicts",
+            "Pour chaque gros fichier : ce que c'est et ce qui casse si tu le supprimes."
+          ],
+          "projects": [
+            "Vieux projets",
+            "Les dossiers de code que tes outils savent recréer."
+          ],
+          "duplicates": [
+            "Doublons",
+            "Les fichiers identiques, une copie est toujours gardée."
+          ],
+          "media": [
+            "Photos et vidéos",
+            "Les plus lourdes d'abord, pour trier vite."
+          ],
+          "programs": [
+            "Programmes",
+            "Leur vraie taille et leur dernier lancement."
+          ],
+          "startup": [
+            "Démarrage",
+            "Ce qui ralentit l'allumage du PC, à désactiver d'un clic."
+          ],
+          "health": [
+            "Santé et sécurité",
+            "Un bilan de ton PC, en lecture seule."
+          ],
+          "updates": [
+            "Mises à jour",
+            "Windows et tes applis, seulement quand tu cliques."
+          ],
+          "advice": [
+            "Conseils",
+            "Vieux installeurs, archives déjà extraites, jeux oubliés."
+          ],
+          "journal": [
+            "Journal",
+            "Tout est noté, et la Corbeille se restaure."
           ]
-        ],
-        "ok": "OK",
-        "warn": "À voir"
+        }
       },
       "def_h": "Qu'est-ce que Kleaner ?",
       "def_p": "Kleaner est un logiciel gratuit et open source qui libère de l'espace disque sur Windows 10 et 11. Il explique chaque élément, puis supprime seulement ce que tu valides. Tes fichiers personnels ne vont qu'à la Corbeille.",
@@ -857,60 +831,6 @@
     }
   },
   "demo": {
-    "free": 112.0,
-    "total": 476,
-    "free_d": 611.0,
-    "total_d": 1000,
-    "cats": [
-      [
-        "dev",
-        12.6
-      ],
-      [
-        "windows",
-        5.2
-      ],
-      [
-        "apps",
-        2.9
-      ],
-      [
-        "browsers",
-        2.5
-      ]
-    ],
-    "files": [
-      [
-        "AppData\\Local\\Docker\\docker_data.vhdx",
-        41.2,
-        "breaks"
-      ],
-      [
-        "SteamLibrary\\common\\Big Game\\main.pak",
-        38.4,
-        "uninstall"
-      ],
-      [
-        ".cache\\huggingface\\Llama-3.1-8B",
-        14.9,
-        "cleanup"
-      ],
-      [
-        "Videos\\Holiday 2024.mp4",
-        6.8,
-        "personal"
-      ],
-      [
-        "C:\\pagefile.sys",
-        6.3,
-        "system"
-      ],
-      [
-        "C:\\Windows\\MEMORY.DMP",
-        3.5,
-        "safe"
-      ]
-    ],
     "map": [
       [
         "dev",
