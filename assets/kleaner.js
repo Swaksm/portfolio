@@ -1,7 +1,6 @@
 /* =========================================================
- *  swaks.org — page de Kleaner : démo dans l'ordinateur, carte du disque, jeu, choix de version,
+ *  swaks.org — page de Kleaner : démo dans l'ordinateur, carte du disque, choix de version,
  *  simulation de l'avertissement Windows. Sans ce fichier, tous les textes restent lisibles.
- *  Le modèle 3D (laptop3d.js + three.min.js) n'est chargé que sur grand écran, après la page.
  * ========================================================= */
 (function () {
   'use strict';
@@ -19,7 +18,6 @@
   function show(name) {
     $$('[data-screen]').forEach((s) => { s.hidden = s.dataset.screen !== name; });
     press(go, (b) => b.dataset.go === name);
-    if (view === 'ferme' || view === 'cote') look('face');
   }
   $$('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go)));
   $$('.kd-file').forEach((b) => b.addEventListener('click', () => {
@@ -77,38 +75,6 @@
     $$('[data-why]').forEach((w) => w.classList.toggle('on', w.dataset.why === b.dataset.block));
   }));
 
-  /* ---------- Supprimer ou garder ---------- */
-  const kq = (k) => $(`[data-kq="${k}"]`);
-  const files = $$('.k-quiz li');
-  const ask = $('.kq-ask');
-  let at = 0, score = 0;
-  function drawQuiz() {
-    files.forEach((li, n) => li.classList.toggle('on', n === at));
-    kq('n').textContent = fill(T.quiz_n, { n: at + 1, t: files.length });
-    kq('score').textContent = fill(T.quiz_score, { n: score });
-  }
-  function answer(a) {
-    const li = files[at], ok = li.dataset.answer === a;
-    if (ok) score++;
-    $('strong', li).textContent = ok ? T.right : T.wrong;
-    li.classList.add('told');
-    ask.hidden = true;
-    kq('next').hidden = false;
-    kq('next').textContent = at === files.length - 1 ? T.again : T.next;
-    drawQuiz();
-    kq('next').focus({ preventScroll: true });
-  }
-  kq('delete').addEventListener('click', () => answer('delete'));
-  kq('keep').addEventListener('click', () => answer('keep'));
-  kq('next').addEventListener('click', () => {
-    if (at === files.length - 1) { at = score = 0; files.forEach((li) => li.classList.remove('told')); } else at++;
-    ask.hidden = false;
-    kq('next').hidden = true;
-    drawQuiz();
-    kq('delete').focus({ preventScroll: true });
-  });
-  drawQuiz();
-
   /* ---------- Installateur ou portable, simulation SmartScreen ---------- */
   const picks = $$('[data-pick]');
   picks.forEach((b) => b.addEventListener('click', () => {
@@ -123,65 +89,22 @@
     $('button', next).focus({ preventScroll: true });
   }));
 
-  /* ---------- Ordinateur 3D ---------- */
-  const stage = $('.k-stage'), canvas = $('canvas', stage), lid = $('.k-lid', stage), views = $$('[data-view]');
-  const wide = matchMedia('(min-width: 700px)');
-  const POSES = { face: { ry: 0, el: 0.2, op: 1 }, quart: { ry: -0.3, el: 0.24, op: 1 }, cote: { ry: -1.05, el: 0.3, op: 1 }, ferme: { ry: 2.75, el: 0.55, op: 0 } };
-  let pc = null, loading = false, view = '';
-  function look(name) {
-    if (!pc) return;
-    view = name;
-    if (POSES[name]) pc.pose(POSES[name]);
-    press(views, (b) => b.dataset.view === name);
-  }
-  views.forEach((b) => b.addEventListener('click', () => look(b.dataset.view)));
+  /* ---------- Menu : partie affichée ---------- */
+  const links = $$('.k-nav a');
+  const spots = links.map((a) => document.getElementById(a.hash.slice(1)));
+  const here = () => {
+    const y = innerHeight * 0.35;
+    let at = -1;
+    spots.forEach((el, n) => { if (el.getBoundingClientRect().top <= y && el.getBoundingClientRect().bottom > 0) at = n; });
+    links.forEach((a, n) => { if (n === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  let wait = 0;
+  addEventListener('scroll', () => { if (!wait) wait = requestAnimationFrame(() => { wait = 0; here(); }); }, { passive: true });
+  here();
 
-  const script = (src) => new Promise((ok, ko) => {
-    const s = document.createElement('script');
-    s.src = src; s.onload = ok; s.onerror = ko;
-    document.head.appendChild(s);
-  });
-  function webgl() {
-    try {
-      const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
-      if (gl) { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
-      return !!gl;
-    } catch (e) { return false; }
-  }
-  function flat() {
-    stage.classList.remove('is-3d');
-    canvas.hidden = true;
-    ['transform', 'visibility', 'opacity'].forEach((k) => { lid.style[k] = ''; });
-  }
-  async function start() {
-    if (loading) return;
-    if (!wide.matches) { if (pc) { pc.pause(true); flat(); } return; }
-    if (!pc) {
-      const net = navigator.connection;
-      loading = true;
-      const why = net && net.saveData ? 'data' : webgl() ? '' : 'webgl';
-      if (why) { stage.dataset.flat = why; return; } // dessin plat gardé, raison lisible dans la page
-      try {
-        const [, , svg] = await Promise.all([script(stage.dataset.three), script(stage.dataset.laptop), fetch(stage.dataset.logo).then((r) => r.text())]);
-        if (document.fonts) await document.fonts.load('600 30px Outfit');
-        canvas.hidden = false;
-        stage.classList.add('is-3d');
-        pc = window.Laptop3D(stage, canvas, lid, { pw: 1000, ph: 600, logo: [...svg.matchAll(/\sd="([^"]+)"/g)].map((m) => m[1]), onMove: () => look('') });
-      } catch (e) { stage.dataset.flat = 'error ' + e; flat(); return; } // échec : dessin plat, pas de nouvel essai
-      loading = false;
-      if (!wide.matches) return start();
-      setTimeout(() => look('quart'), 350); // s'ouvre à l'arrivée
-      return;
-    }
-    canvas.hidden = false;
-    stage.classList.add('is-3d');
-    pc.pause(false);
-    look(view || 'quart');
-  }
-  wide.addEventListener('change', start);
-  // Après le chargement, quand l'ordinateur approche de l'écran
-  const arm = () => new IntersectionObserver((en, io) => {
-    if (en.some((x) => x.isIntersecting)) { io.disconnect(); if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 1200 }); else start(); }
-  }, { rootMargin: '300px' }).observe(stage);
-  if (document.readyState === 'complete') arm(); else addEventListener('load', arm);
+  /* ---------- Parties repliées ---------- */
+  // Lien direct vers la politique de signature : l'ouvrir
+  const reveal = () => { if (location.hash === '#code-signing-policy') $('#code-signing-policy details').open = true; };
+  addEventListener('hashchange', reveal);
+  reveal();
 })();

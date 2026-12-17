@@ -149,8 +149,8 @@
       "nav_label": "Page sections",
       "nav": [
         [
-          "definition",
-          "Overview"
+          "cleans",
+          "Cleaning"
         ],
         [
           "security",
@@ -166,39 +166,16 @@
         ],
         [
           "faq",
-          "FAQ"
+          "Questions"
+        ],
+        [
+          "feedback",
+          "Feedback"
         ]
       ],
       "demo": {
         "label": "Kleaner demo",
-        "note": "Demo with sample data. Nothing is read or deleted on your PC.",
-        "tour_label": "Guided tour",
-        "tour": [
-          "1. Scan",
-          "2. Check",
-          "3. Clean"
-        ],
-        "views_label": "Laptop view",
-        "views": [
-          [
-            "face",
-            "Front"
-          ],
-          [
-            "quart",
-            "Three-quarter"
-          ],
-          [
-            "cote",
-            "Side"
-          ],
-          [
-            "ferme",
-            "Close"
-          ]
-        ],
-        "grab": "Grab the laptop by its keyboard or edge to turn it.",
-        "canvas": "3D laptop you can turn",
+        "note": "Click inside the screen to try Kleaner. Sample data: nothing is read or deleted on your PC.",
         "screens_label": "Kleaner screens",
         "screens": [
           [
@@ -285,7 +262,7 @@
         "warn": "Check"
       },
       "def_h": "What is Kleaner?",
-      "def_p": "Kleaner is a free, open source program that frees up disk space on Windows 10 and 11. It finds caches, temporary files, duplicates and leftovers of old programs, explains each item, then deletes only what you approve. Your personal files only go to the Recycle Bin.",
+      "def_p": "Kleaner is a free, open source program that frees up disk space on Windows 10 and 11. It explains each item, then deletes only what you approve. Your personal files only go to the Recycle Bin.",
       "facts": [
         [
           "Price",
@@ -313,7 +290,7 @@
         ]
       ],
       "map_h": "What Kleaner cleans",
-      "map_p": "Each block is as big as the space it takes on a sample PC. Click one to see what it is.",
+      "map_p": "Block size = space taken on a sample PC. Click one to see what it is.",
       "map": {
         "dev": [
           "Developer tools",
@@ -341,24 +318,6 @@
         ]
       },
       "map_also": "Also: Recycle Bin, memory dumps, and duplicate photos, videos and documents.",
-      "quiz_h": "Delete or keep?",
-      "quiz_p": "Kleaner answers for every large file. Try it without Kleaner first.",
-      "quiz_n": "File {n} of {t}",
-      "quiz_score": "Score: {n}",
-      "delete": "Delete",
-      "keep": "Keep",
-      "right": "Well spotted.",
-      "wrong": "Not this time.",
-      "next": "Next file",
-      "again": "Play again",
-      "quiz": [
-        "You can delete it. It is the previous Windows version, kept after a major update: without it, you can no longer roll back. Use Kleaner or Settings, because File Explorer refuses.",
-        "Keep it. It is the Windows component store: deleting anything inside breaks Windows and its updates.",
-        "You can delete it. It is a memory dump written after a blue screen.",
-        "Keep it. This folder holds your passwords, history, cookies and extensions. Only its cache is safe to clean.",
-        "Keep it. It is Windows virtual memory, used when RAM is full.",
-        "You can delete it. It is a cache: npm downloads packages again when needed."
-      ],
       "sec_h": "Is Kleaner safe?",
       "sec_p": "Yes. The code is public, nothing is ticked in advance and your personal files go through the Recycle Bin.",
       "sec": [
@@ -380,7 +339,6 @@
         ]
       ],
       "cmp_h": "Kleaner, CCleaner or the Windows tool?",
-      "cmp_p": "All three free up space. The difference is what they explain and what they do without you.",
       "cmp": [
         [
           "",
@@ -451,7 +409,7 @@
       ],
       "sha": "SHA-256",
       "verify": "Check your download",
-      "ss_h": "Windows will warn you: practise here",
+      "ss_h": "Practise getting past the Windows warning",
       "ss_p": "Kleaner is not signed yet. Here is the screen you will see, simulated.",
       "ss_tag": "Simulation",
       "ss": [
@@ -472,7 +430,7 @@
         ]
       ],
       "guides_h": "Is a folder taking too much space?",
-      "guides_p": "Find it in the list: each row opens its guide.",
+      "guides_p": "Pick a folder to open its guide.",
       "guides": {
         "delete-windows-old": "Deletable",
         "winsxs-temp-windows-bt": "Never by hand",
@@ -481,7 +439,9 @@
         "free-up-space-windows-11": "Where to start",
         "ccleaner-alternative": "To compare"
       },
-      "stats_p": "{total} downloads, {stars} GitHub stars and {versions} versions published, {stable} of them stable, as of {date}."
+      "stats_p": "{total} downloads, {stars} GitHub stars and {versions} versions published, {stable} of them stable, as of {date}.",
+      "bar_dl": "Download",
+      "charts": "Show the charts"
     }
   },
   "fr": {
@@ -601,8 +561,8 @@
       "nav_label": "Sections de la page",
       "nav": [
         [
-          "definition",
-          "Présentation"
+          "cleans",
+          "Nettoyage"
         ],
         [
           "security",
@@ -618,39 +578,16 @@
         ],
         [
           "faq",
-          "FAQ"
+          "Questions"
+        ],
+        [
+          "feedback",
+          "Avis"
         ]
       ],
       "demo": {
         "label": "Démo de Kleaner",
-        "note": "Démo avec des données d'exemple. Rien n'est lu ni supprimé sur ton PC.",
-        "tour_label": "Visite guidée",
-        "tour": [
-          "1. Analyser",
-          "2. Vérifier",
-          "3. Nettoyer"
-        ],
-        "views_label": "Vue de l'ordinateur",
-        "views": [
-          [
-            "face",
-            "De face"
-          ],
-          [
-            "quart",
-            "De trois quarts"
-          ],
-          [
-            "cote",
-            "De côté"
-          ],
-          [
-            "ferme",
-            "Fermer"
-          ]
-        ],
-        "grab": "Attrape l'ordinateur par le clavier ou le bord pour le faire tourner.",
-        "canvas": "Ordinateur portable en 3D, à faire tourner",
+        "note": "Clique dans l'écran pour essayer Kleaner. Données d'exemple : rien n'est lu ni supprimé sur ton PC.",
         "screens_label": "Écrans de Kleaner",
         "screens": [
           [
@@ -737,7 +674,7 @@
         "warn": "À voir"
       },
       "def_h": "Qu'est-ce que Kleaner ?",
-      "def_p": "Kleaner est un logiciel gratuit et open source qui libère de l'espace disque sur Windows 10 et 11. Il repère les caches, les fichiers temporaires, les doublons et les restes de programmes, explique chaque élément, puis supprime seulement ce que tu valides. Tes fichiers personnels ne vont qu'à la Corbeille.",
+      "def_p": "Kleaner est un logiciel gratuit et open source qui libère de l'espace disque sur Windows 10 et 11. Il explique chaque élément, puis supprime seulement ce que tu valides. Tes fichiers personnels ne vont qu'à la Corbeille.",
       "facts": [
         [
           "Prix",
@@ -765,7 +702,7 @@
         ]
       ],
       "map_h": "Ce que Kleaner nettoie",
-      "map_p": "Chaque bloc a la taille de ce qu'il occupe sur un PC d'exemple. Clique pour savoir ce que c'est.",
+      "map_p": "Taille de chaque bloc = place prise sur un PC d'exemple. Clique pour savoir ce que c'est.",
       "map": {
         "dev": [
           "Outils de développement",
@@ -793,24 +730,6 @@
         ]
       },
       "map_also": "Aussi : Corbeille, vidages mémoire, et doublons de photos, vidéos et documents.",
-      "quiz_h": "Supprimer ou garder ?",
-      "quiz_p": "Kleaner répond pour chaque gros fichier. À toi d'essayer sans lui.",
-      "quiz_n": "Fichier {n} sur {t}",
-      "quiz_score": "Score : {n}",
-      "delete": "Supprimer",
-      "keep": "Garder",
-      "right": "Bien vu.",
-      "wrong": "Raté.",
-      "next": "Fichier suivant",
-      "again": "Rejouer",
-      "quiz": [
-        "Tu peux le supprimer. C'est l'ancienne version de Windows, gardée après une grosse mise à jour : sans elle, plus de retour en arrière. Passe par Kleaner ou les Paramètres, car l'Explorateur refuse.",
-        "À garder. C'est le magasin de composants de Windows : supprimer quoi que ce soit dedans casse Windows et ses mises à jour.",
-        "Tu peux le supprimer. C'est une copie de la mémoire écrite après un écran bleu.",
-        "À garder. Ce dossier contient tes mots de passe, ton historique, tes cookies et tes extensions. Seul son cache est sans risque.",
-        "À garder. C'est la mémoire virtuelle de Windows, utilisée quand la RAM est pleine.",
-        "Tu peux le supprimer. C'est un cache : npm retélécharge les paquets au besoin."
-      ],
       "sec_h": "Est-ce que Kleaner est sûr ?",
       "sec_p": "Oui. Le code est public, rien n'est coché d'avance et tes fichiers personnels passent par la Corbeille.",
       "sec": [
@@ -832,7 +751,6 @@
         ]
       ],
       "cmp_h": "Kleaner, CCleaner ou l'outil de Windows ?",
-      "cmp_p": "Les trois libèrent de la place. La différence est dans ce qu'ils t'expliquent et ce qu'ils font sans toi.",
       "cmp": [
         [
           "",
@@ -903,7 +821,7 @@
       ],
       "sha": "SHA-256",
       "verify": "Vérifier ton téléchargement",
-      "ss_h": "Windows va t'avertir : entraîne-toi",
+      "ss_h": "S'entraîner à passer l'avertissement Windows",
       "ss_p": "Kleaner n'est pas encore signé. Voici l'écran que tu verras, en simulation.",
       "ss_tag": "Simulation",
       "ss": [
@@ -924,7 +842,7 @@
         ]
       ],
       "guides_h": "Un dossier prend trop de place ?",
-      "guides_p": "Trouve-le dans la liste : chaque ligne ouvre son guide.",
+      "guides_p": "Choisis un dossier, son guide s'ouvre.",
       "guides": {
         "delete-windows-old": "Supprimable",
         "winsxs-temp-windows-bt": "Jamais à la main",
@@ -933,7 +851,9 @@
         "free-up-space-windows-11": "Par où commencer",
         "ccleaner-alternative": "À comparer"
       },
-      "stats_p": "{total} téléchargements, {stars} étoiles GitHub et {versions} versions publiées, dont {stable} stables, au {date}."
+      "stats_p": "{total} téléchargements, {stars} étoiles GitHub et {versions} versions publiées, dont {stable} stables, au {date}.",
+      "bar_dl": "Télécharger",
+      "charts": "Voir les graphiques"
     }
   },
   "demo": {
@@ -1015,32 +935,6 @@
       [
         "browsers",
         2.5
-      ]
-    ],
-    "quiz": [
-      [
-        "C:\\Windows.old",
-        "delete"
-      ],
-      [
-        "C:\\Windows\\WinSxS",
-        "keep"
-      ],
-      [
-        "C:\\Windows\\MEMORY.DMP",
-        "delete"
-      ],
-      [
-        "Google\\Chrome\\User Data",
-        "keep"
-      ],
-      [
-        "C:\\pagefile.sys",
-        "keep"
-      ],
-      [
-        "npm-cache",
-        "delete"
       ]
     ]
   },

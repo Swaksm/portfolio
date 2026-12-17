@@ -85,7 +85,7 @@ window.Laptop3D = function (stage, canvas, screen, opt) {
   var lid = new T.Group(); lid.position.set(0, .152, -D / 2 + .035); pc.add(lid);
   add(lid, slab(W, LH, .13, .05, .014), [alu, edge], 0, LH / 2, -.05);
   add(lid, slab(W - .05, LH - .05, .11, .006, .002), dark, 0, LH / 2, -.001);
-  var scr = add(lid, new T.PlaneGeometry(SW, SH), new T.MeshBasicMaterial({ color: 0x171412, toneMapped: false }), 0, SY + SH / 2 - .01, .0065); scr.castShadow = false;
+  var scr = add(lid, new T.PlaneGeometry(SW, SH), new T.MeshBasicMaterial({ color: 0x1c1917, toneMapped: false }), 0, SY + SH / 2 - .01, .0065); scr.castShadow = false;
   add(lid, new T.CircleGeometry(.012, 20), new T.MeshStandardMaterial({ color: 0x39465c, roughness: .1, metalness: .6 }), 0, LH - .05, .0066);
   // Logo au dos
   if (opt.logo && window.Path2D) {
