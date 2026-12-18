@@ -84,198 +84,292 @@ td.l { font-weight:600; }
 
 <!-- 1 -->
 <section class="dark cover">
-<p class="eyebrow">Data Gouvernance &amp; IA responsable · Session 3 · Contexte 2</p>
+<p class="eyebrow">Data Gouvernance &amp; IA responsable · Session 3 · Cas n°2</p>
 <h1>ASML<span>.</span></h1>
-<p class="sub">Partager les données de maintenance<br>sans exposer les secrets industriels.</p>
+<p class="sub">Protection des données industrielles stratégiques.</p>
 </section>
 
-<!-- 2 -->
+<!-- 2 contexte -->
+<section>
+<p class="eyebrow">Contexte</p>
+<h2>ASML, c’est quoi<span>?</span></h2>
+<div class="flow">
+<div class="node main" style="background:#1c1917;border-color:#1c1917"><p class="t" style="color:#D49DC8">L’entreprise</p><p class="v" style="color:#F1EEE7">Fabrique les machines de lithographie</p><p style="color:#c9bfb1">utilisées pour produire les semi-conducteurs.</p></div>
+<div class="arr">→</div>
+<div class="node"><p class="t">Les machines</p><p class="v">Génèrent des données</p><p>Télémétrie, capteurs, historiques d’intervention.</p></div>
+<div class="arr">→</div>
+<div class="node"><p class="t">Qui en a besoin</p><p class="v">Clients et prestataires</p><p>Pour assurer la maintenance.</p></div>
+</div>
+<div class="bar-note">Le dilemme : ces mêmes données peuvent <b>révéler des secrets industriels</b>.</div>
+</section>
+
+<!-- 3 question + idée -->
 <section class="dark">
 <p class="eyebrow">Question directrice</p>
-<p class="q" style="font-size:56px;max-width:1500px">Comment organiser les <b>habilitations</b> sans compromettre les <b>secrets industriels</b> ni la <b>continuité des opérations</b> ?</p>
-<div class="parts">
-<div class="card"><p class="t">Partie I</p><h3>Qui décide ?</h3><p>Rôles, RACI, comité, dérogation</p></div>
-<div class="card"><p class="t">Partie II</p><h3>Qui accède ?</h3><p>Droits, durées, traces, incidents</p></div>
-<div class="card"><p class="t">Partie III</p><h3>De qui dépend-on ?</h3><p>Fournisseurs, transferts, KPI</p></div>
+<p class="q" style="font-size:52px;max-width:1600px">Comment organiser les <b>habilitations</b> sans compromettre les <b>secrets industriels</b> ni la <b>continuité des opérations</b> ?</p>
+<p class="q" style="font-size:36px;margin-top:44px;color:#c9bfb1">Notre idée : partager avec l’extérieur des <b>indicateurs de maintenance</b> (état machine, alertes), <b>jamais les données de conception brutes</b>.</p>
+<div class="parts" style="margin-top:48px">
+<div class="card"><p class="t">Partie I</p><h3>Organisation</h3><p>Qui décide, qui fait</p></div>
+<div class="card"><p class="t">Partie II</p><h3>Conformité et sécurité</h3><p>Droits, durées, traces, incidents</p></div>
+<div class="card"><p class="t">Partie III</p><h3>Dépendances et pilotage</h3><p>Fournisseurs, transferts, KPI</p></div>
 </div>
 </section>
 
-<!-- 3 -->
+<!-- 4 diagnostic -->
 <section>
-<p class="eyebrow">Le diagnostic en 4 chiffres</p>
-<h2>Ce que révèle le fichier<span>.</span></h2>
+<p class="eyebrow">Ce que montre le fichier</p>
+<h2>Le diagnostic<span>.</span></h2>
 <div class="row">
-<div class="card"><p class="big">3/8</p><h3>secrets classés</h3><p>Plans, paramètres, schémas laser : 2 sont même « Public ».</p></div>
-<div class="card"><p class="big">4</p><h3>données sans Owner</h3><p>Et 3 autres confiées à un partenaire externe.</p></div>
-<div class="card"><p class="big">4</p><h3>droits expirés actifs</h3><p>Dont des droits de suppression pour des externes.</p></div>
-<div class="card"><p class="big">5</p><h3>flux vers les USA</h3><p>Seulement 1 avec une garantie documentée.</p></div>
+<div class="card"><p class="big">Public</p><h3>classement erroné</h3><p>Schémas laser, télémétrie et identifiants techniciens.</p></div>
+<div class="card"><p class="big">4</p><h3>droits expirés</h3><p>Toujours « Accordé » depuis le 31/01/2026.</p></div>
+<div class="card"><p class="big">3</p><h3>tiers peuvent supprimer</h3><p>Dont 2 sur les paramètres de lithographie.</p></div>
+<div class="card"><p class="big">7</p><h3>durées indéfinies</h3><p>Jeux de données sans durée de conservation.</p></div>
 </div>
-<div class="bar-note">Problème de fond : <b>personne n’a clairement l’autorité</b> pour décider.</div>
+<div class="bar-note">Méthode : pour chaque point, <b>constat</b> → <b>risque</b> → <b>information manquante</b>.</div>
 </section>
 
-<!-- 4 -->
+<!-- 5 organigramme -->
 <section>
-<p class="eyebrow">Partie I · Organisation</p>
-<h2>Un Owner, un Steward par domaine<span>.</span></h2>
+<p class="eyebrow">Partie I · Organigramme fonctionnel</p>
+<h2 style="margin-bottom:40px">12 fonctions remises à leur place<span>.</span></h2>
+<div class="card k" style="text-align:center;padding:28px;margin-bottom:24px"><h3 style="margin:0">Comité de gouvernance des données · présidé par la Direction générale</h3></div>
+<div class="row" style="margin-bottom:24px">
+<div class="card"><p class="t">Data Owners (métier)</p><p style="color:#3a3530">R&amp;D, Service client, Supply chain</p></div>
+<div class="card"><p class="t">Data Stewards</p><p style="color:#3a3530">Internes, un par domaine</p></div>
+<div class="card"><p class="t">Contrôle</p><p style="color:#3a3530">Auditeur, rattaché à la DG (indépendant)</p></div>
+</div>
 <div class="row">
-<div class="card k"><p class="t">Domaine 1 · critique</p><h3>Secrets industriels</h3><p>Paramètres litho, plans optiques, schémas laser</p><p style="margin-top:28px;color:#F1EEE7"><b>Owner</b> : Direction R&amp;D<br><b>Steward</b> : Référent données R&amp;D</p></div>
-<div class="card"><p class="t">Domaine 2</p><h3>Maintenance</h3><p>Télémétrie, capteurs vide, interventions, correctifs</p><p style="margin-top:28px;color:#3a3530"><b>Owner</b> : Direction service client<br><b>Steward</b> : Référent exploitation</p></div>
-<div class="card"><p class="t">Domaine 3 · perso</p><h3>Identifiants techniciens</h3><p>Données personnelles (RGPD)</p><p style="margin-top:28px;color:#3a3530"><b>Owner</b> : Direction RH / métier<br><b>Steward</b> : Analyste qualité, avis DPO</p></div>
+<div class="card"><p class="t">Technique</p><p style="color:#3a3530">DSI, administrateur système, responsable continuité</p></div>
+<div class="card"><p class="t">Sécurité et conformité</p><p style="color:#3a3530">RSSI, DPO, Direction juridique, Responsable achats</p></div>
 </div>
-<div class="bar-note">Fonctions impliquées : <b>Métier, DSI, RSSI, DPO, Juridique, Achats</b> · le RSSI ne doit plus être Owner.</div>
 </section>
 
-<!-- 5 -->
+<!-- 6 domaines -->
 <section>
-<p class="eyebrow">Partie I · RACI</p>
-<h2 style="margin-bottom:36px">Qui fait quoi<span>.</span></h2>
+<p class="eyebrow">Partie I · Trois domaines prioritaires</p>
+<h2 style="margin-bottom:36px">Un Owner, un Steward<span>.</span></h2>
 <table>
-<tr><th>Activité</th><th class="c">Owner</th><th class="c">Steward</th><th class="c">DSI</th><th class="c">RSSI</th><th class="c">DPO</th><th class="c">Juridique</th></tr>
-<tr><td class="l">Définition</td><td class="c A">A</td><td class="c R">R</td><td class="c C">I</td><td class="c C">C</td><td class="c C">C</td><td class="c I">I</td></tr>
-<tr><td class="l">Validation des usages</td><td class="c A">A/R</td><td class="c C">C</td><td class="c I">I</td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td></tr>
-<tr><td class="l">Accès</td><td class="c A">A</td><td class="c C">C</td><td class="c R">R</td><td class="c C">C</td><td class="c I">I</td><td class="c I">I</td></tr>
-<tr><td class="l">Qualité</td><td class="c A">A</td><td class="c R">R</td><td class="c C">C</td><td class="c I">I</td><td class="c I">I</td><td class="c I">I</td></tr>
-<tr><td class="l">Documentation</td><td class="c A">A</td><td class="c R">R</td><td class="c C">C</td><td class="c I">I</td><td class="c I">I</td><td class="c I">I</td></tr>
-<tr><td class="l">Partage externe</td><td class="c A">A</td><td class="c C">C</td><td class="c R">R</td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td></tr>
-<tr><td class="l">Conservation</td><td class="c A">A</td><td class="c R">R</td><td class="c R">R</td><td class="c I">I</td><td class="c C">C</td><td class="c C">C</td></tr>
-<tr><td class="l">Incidents</td><td class="c C">C</td><td class="c I">I</td><td class="c R">R</td><td class="c A">A</td><td class="c C">C</td><td class="c I">I</td></tr>
+<tr><th>Domaine</th><th>Données</th><th>Aujourd’hui</th><th>Owner proposé</th><th>Steward</th></tr>
+<tr><td class="l">Conception</td><td>Paramètres litho, plans optiques, schémas laser</td><td class="no">8 jeux, 6 owners différents, 1 sans owner</td><td class="A">Directeur R&amp;D</td><td>Interne R&amp;D</td></tr>
+<tr><td class="l">Maintenance</td><td>Télémétrie, capteurs vide, interventions, correctifs</td><td class="no">3 sans owner interne, 5 sans steward</td><td class="A">Directeur Service client</td><td>Interne Service client</td></tr>
+<tr><td class="l">Données partagées</td><td>Rapports rendement, référentiel pièces</td><td class="no">Juridique, RSSI, partenaire ou personne</td><td class="A">Directeur Supply chain</td><td>Interne Supply chain</td></tr>
 </table>
+<div class="bar-note">RSSI et DSI <b>protègent</b> les données, ils ne décident pas de l’usage. Un partenaire externe <b>ne peut pas</b> être owner.</div>
 </section>
 
-<!-- 6 -->
+<!-- 7 RACI -->
+<section>
+<p class="eyebrow">Partie I · Matrice RACI</p>
+<h2 style="margin-bottom:28px">Qui fait quoi<span>.</span></h2>
+<table style="font-size:30px">
+<tr><th>Activité</th><th class="c">DG</th><th class="c">Owner</th><th class="c">Steward</th><th class="c">DSI</th><th class="c">RSSI</th><th class="c">DPO</th><th class="c">Jurid.</th><th class="c">Achats</th><th class="c">Admin</th><th class="c">Audit</th></tr>
+<tr><td class="l">Définition</td><td class="c I">I</td><td class="c A">A</td><td class="c R">R</td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td><td></td><td></td><td class="c I">I</td></tr>
+<tr><td class="l">Validation usages</td><td class="c C">C</td><td class="c A">A,R</td><td class="c C">C</td><td></td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td><td></td><td></td><td class="c I">I</td></tr>
+<tr><td class="l">Accès</td><td></td><td class="c A">A</td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td><td></td><td></td><td></td><td class="c R">R</td><td class="c I">I</td></tr>
+<tr><td class="l">Qualité</td><td></td><td class="c A">A</td><td class="c R">R</td><td class="c C">C</td><td></td><td></td><td></td><td></td><td></td><td class="c I">I</td></tr>
+<tr><td class="l">Documentation</td><td></td><td class="c A">A</td><td class="c R">R</td><td class="c C">C</td><td></td><td></td><td></td><td></td><td></td><td class="c I">I</td></tr>
+<tr><td class="l">Partage externe</td><td class="c C">C</td><td class="c A">A</td><td class="c R">R</td><td></td><td class="c C">C</td><td class="c C">C</td><td class="c R">R</td><td class="c C">C</td><td></td><td class="c I">I</td></tr>
+<tr><td class="l">Conservation</td><td></td><td class="c A">A</td><td class="c R">R</td><td class="c R">R</td><td></td><td class="c C">C</td><td class="c C">C</td><td></td><td class="c R">R</td><td class="c I">I</td></tr>
+<tr><td class="l">Incidents</td><td class="c I">I</td><td class="c C">C</td><td class="c C">C</td><td class="c R">R</td><td class="c A">A</td><td class="c C">C</td><td class="c C">C</td><td></td><td class="c R">R</td><td class="c I">I</td></tr>
+</table>
+<p style="font-size:26px;color:#6f6557;margin:20px 0 0">Un seul A par ligne · Auditeur informé (indépendance) · DPO consulté (il conseille, ne décide pas).</p>
+</section>
+
+<!-- 8 conflits -->
 <section>
 <p class="eyebrow">Partie I · Conflits</p>
 <h2>Deux conflits à arbitrer<span>.</span></h2>
 <div class="row">
-<div class="card"><p class="t">Conflit 1</p><h3>Le Steward décide, l’Owner non</h3><p>Steward : autorité « oui » mais rattaché au <b>prestataire</b>. Owner : autorité « non défini ».</p><p style="color:#935683;margin-top:24px"><b>→ L’Owner interne décide, le Steward exécute.</b></p></div>
-<div class="card"><p class="t">Conflit 2</p><h3>Partager vs protéger</h3><p>La maintenance veut un accès rapide, la sécurité veut restreindre les secrets.</p><p style="color:#935683;margin-top:24px"><b>→ Critères : sensibilité, besoin réel, durée. Données minimales, accès temporaire.</b></p></div>
+<div class="card"><p class="t">Conflit 1</p><h3>Le prestataire est juge et partie</h3><p>Il est Data Steward, il utilise les données (A002) et il est fournisseur (P02, P07). Il contrôle ses propres accès.</p><p style="color:#935683;margin-top:24px"><b>→ Steward interne et non utilisateur. Le prestataire reste encadré par contrat.</b></p></div>
+<div class="card"><p class="t">Conflit 2</p><h3>Continuité vs secret industriel</h3><p>Des droits « Urgence opérationnelle » valables jusqu’au 31/03/2027 : ce n’est plus une urgence.</p><p style="color:#935683;margin-top:24px"><b>→ Critères : classification, impact réel de l’arrêt, alternative (indicateur), 72 h maximum.</b></p></div>
 </div>
 </section>
 
-<!-- 7 -->
+<!-- 9 comité + escalade -->
 <section>
-<p class="eyebrow">Partie I · Instance et dérogation</p>
-<h2>Comité et exceptions<span>.</span></h2>
+<p class="eyebrow">Partie I · Instance de décision</p>
+<h2 style="margin-bottom:40px">Comité et escalade<span>.</span></h2>
 <div class="row">
-<div class="card k"><p class="t">Comité de gouvernance · mensuel</p><h3>Qui ?</h3><p>Direction générale (sponsor), Data Owners, RSSI, DPO, DSI, Juridique.</p><h3 style="margin-top:20px">Pour quoi ?</h3><p>Valider les règles, arbitrer les conflits, accorder les dérogations.</p><h3 style="margin-top:20px">Saisi quand ?</h3><p>Conflit non résolu, incident grave, nouveau partage externe.</p></div>
-<div class="card"><p class="t">Procédure de dérogation</p><ul style="margin-top:12px"><li><b>Justification</b> écrite du besoin</li><li><b>Validation</b> Owner + avis RSSI / DPO</li><li><b>Durée</b> 90 jours maximum</li><li><b>Mesures compensatoires</b> : accès supervisé, logs renforcés</li><li><b>Registre</b> et date de réexamen</li></ul></div>
+<div class="card k"><p class="t">Comité · mensuel, 48 h si urgent</p><h3>Composition</h3><p>DG (présidente), 3 Data Owners, RSSI, DSI, DPO, Juridique, continuité. Auditeur sans vote.</p><h3 style="margin-top:20px">Mandat</h3><p>Classification et accès, conflits, dérogations sur la conception, indicateurs.</p><h3 style="margin-top:20px">Saisine</h3><p>Conflit entre owners, partage d’une donnée de conception, incident élevé, dérogation &gt; 30 j.</p></div>
+<div class="card"><p class="t">Circuit d’escalade</p>
+<table style="font-size:28px"><tr><td class="l">1 · Steward</td><td>Qualité, documentation</td><td>5 j</td></tr>
+<tr><td class="l">2 · Owner</td><td>Accès, partage, conflit</td><td>48 h</td></tr>
+<tr><td class="l">3 · RSSI / DPO</td><td>Incident sécurité ou perso</td><td>Immédiat</td></tr>
+<tr><td class="l">4 · Comité</td><td>Conception, incident élevé</td><td>24 h</td></tr></table></div>
 </div>
 </section>
 
-<!-- 8 -->
+<!-- 10 dérogation -->
 <section>
-<p class="eyebrow">Partie II · Habilitations</p>
-<h2 style="margin-bottom:36px">Qui peut faire quoi<span>.</span></h2>
-<table>
-<tr><th>Donnée</th><th>Sensibilité</th><th>Consulter</th><th>Modifier</th><th>Exporter</th><th>Supprimer</th></tr>
-<tr><td class="l">Paramètres litho</td><td class="no">Secret</td><td>Ingénieurs internes</td><td>Owner valide</td><td class="no">Interdit</td><td class="no">Interdit</td></tr>
-<tr><td class="l">Plans optiques</td><td class="no">Secret</td><td>R&amp;D interne</td><td>R&amp;D</td><td class="no">Interdit</td><td class="no">Interdit</td></tr>
-<tr><td class="l">Schémas laser</td><td class="no">Secret</td><td>R&amp;D interne</td><td>R&amp;D</td><td class="no">Interdit</td><td class="no">Interdit</td></tr>
-<tr><td class="l">Télémétrie machine</td><td class="mid">Restreint</td><td>Maintenance + client</td><td class="no">Non</td><td>Sur demande</td><td>DSI</td></tr>
-<tr><td class="l">Identifiants techniciens</td><td class="mid">Perso</td><td>RH, admin SI</td><td>Admin SI</td><td class="no">Interdit</td><td>Fin de contrat</td></tr>
-</table>
-<div class="bar-note">Règles : <b>moindre privilège</b>, droits <b>avec échéance</b>, revue tous les 6 mois · aucun externe ne supprime.</div>
+<p class="eyebrow">Partie I · Procédure de dérogation</p>
+<h2>Une exception encadrée<span>.</span></h2>
+<div class="steps" style="margin-bottom:32px">
+<div class="step"><div class="num">1</div><h3>Demande</h3><p>Ticket : règle, donnée, justification, durée</p></div>
+<div class="step"><div class="num">2</div><h3>Analyse</h3><p>Steward + RSSI (+ DPO si perso)</p></div>
+<div class="step"><div class="num">3</div><h3>Validation</h3><p>Owner, ou comité pour la conception</p></div>
+<div class="step"><div class="num">4</div><h3>Durée</h3><p>30 j conception, 90 j autres, sans renouvellement auto</p></div>
+<div class="step"><div class="num">5</div><h3>Suivi</h3><p>Accès journalisé, registre revu chaque trimestre</p></div>
+</div>
+<div class="bar-note"><b>Jamais de dérogation</b> pour : droit de suppression à un tiers, désactiver les logs, exporter une donnée de conception hors UE.</div>
 </section>
 
-<!-- 9 -->
+<!-- 11 familles -->
 <section>
-<p class="eyebrow">Partie II · Conservation et traces</p>
+<p class="eyebrow">Partie II · Sensibilité</p>
+<h2 style="margin-bottom:28px">Cinq familles de données<span>.</span></h2>
+<table style="font-size:30px">
+<tr><th>Famille</th><th>Sensibilité</th><th>Contraintes</th><th>Utilisateurs autorisés</th></tr>
+<tr><td class="l">Paramètres litho</td><td class="no">Très élevée</td><td>Secret des affaires, export</td><td>Ingénieurs R&amp;D ASML</td></tr>
+<tr><td class="l">Plans optiques</td><td class="no">Très élevée</td><td>Secret des affaires, export</td><td>Ingénieurs R&amp;D ASML</td></tr>
+<tr><td class="l">Télémétrie machine</td><td class="mid">Élevée</td><td>Data Act, secret des affaires</td><td>Service client, experts, client (indicateurs)</td></tr>
+<tr><td class="l">Historique interventions</td><td class="mid">Élevée + perso</td><td>RGPD, valeur de preuve</td><td>Service client, auditeur, prestataire</td></tr>
+<tr><td class="l">Identifiants techniciens</td><td class="mid">Perso</td><td>RGPD (minimisation)</td><td>Administrateur système, RSSI</td></tr>
+</table>
+<div class="bar-note">Dans le fichier : paramètres « Non classé », télémétrie et identifiants « Public » → on applique <b>le niveau le plus élevé</b> de la famille.</div>
+</section>
+
+<!-- 12 habilitations -->
+<section>
+<p class="eyebrow">Partie II · Matrice d’habilitations</p>
+<h2 style="margin-bottom:28px">Qui peut faire quoi<span>.</span></h2>
+<table style="font-size:29px">
+<tr><th>Profil</th><th>Consulter</th><th>Modifier</th><th>Exporter</th><th>Supprimer</th></tr>
+<tr><td class="l">Ingénieur R&amp;D (interne)</td><td>Toutes familles</td><td>Conception</td><td>Accord Owner</td><td class="no">Non</td></tr>
+<tr><td class="l">Ingénieur client (interne)</td><td>Maintenance</td><td>Interventions</td><td>Indicateurs</td><td class="no">Non</td></tr>
+<tr><td class="l">Expert maintenance (presta.)</td><td>Ses machines, 90 j</td><td>Urgence 72 h</td><td class="no">Non</td><td class="no">Non</td></tr>
+<tr><td class="l">Usine cliente (partenaire)</td><td>Ses indicateurs</td><td class="no">Non</td><td>Via API</td><td class="no">Non</td></tr>
+<tr><td class="l">Support fournisseur</td><td>Accompagné, 24 h</td><td class="no">Non</td><td class="no">Non</td><td class="no">Non</td></tr>
+<tr><td class="l">Administrateur système</td><td>Technique</td><td>Configuration</td><td class="no">Non</td><td>Purge validée</td></tr>
+</table>
+<div class="bar-note">À corriger : <b>A004</b> exporte les schémas laser sans motif ni fin · seuls <b>8 jeux sur 24</b> ont des habilitations (I006 : compte externe non inventorié).</div>
+</section>
+
+<!-- 13 conservation + logs -->
+<section>
+<p class="eyebrow">Partie II · Conservation et journalisation</p>
 <h2>Combien de temps, quelles traces<span>.</span></h2>
 <div class="row">
-<div class="card"><p class="t">Conservation</p>
-<table style="font-size:30px"><tr><th>Donnée</th><th>Durée</th></tr>
-<tr><td>Identifiants techniciens</td><td>Fin de contrat + 1 an <span class="mid">*</span></td></tr>
-<tr><td>Journal correctifs</td><td>Durée de vie machine <span class="mid">*</span></td></tr>
-<tr><td>Télémétrie</td><td>24 mois puis agrégée</td></tr></table>
-<p style="margin-top:20px;font-size:26px"><span class="mid">*</span> à vérifier par le juridique · 7 données ont une durée « indéfinie ».</p></div>
-<div class="card"><p class="t">4 événements à journaliser</p><ul style="margin-top:12px"><li><b>Export</b> : qui, quoi, vers où</li><li><b>Modification</b> d’un secret : avant / après</li><li><b>Octroi d’un droit</b> : demandeur, valideur</li><li><b>Suppression</b> : auteur, motif</li></ul></div>
+<div class="card" style="flex:1.3"><p class="t">Conservation · à vérifier par le juridique</p>
+<table style="font-size:28px"><tr><th>Catégorie</th><th>Fichier</th><th>Proposé</th></tr>
+<tr><td>Historique interventions</td><td>12 / 36 / 120 mois</td><td>Vie de la machine, noms pseudonymisés à 3 ans</td></tr>
+<tr><td>Identifiants techniciens</td><td>120 mois, non définie</td><td>Mission + 1 an</td></tr>
+<tr><td>Journal correctifs</td><td>3 mois, indéfinie</td><td>Vie du logiciel</td></tr></table></div>
+<div class="card"><p class="t">4 événements à journaliser</p><ul style="margin-top:8px"><li><b>Export</b> : qui, quoi, volume, vers où</li><li><b>Modification</b> : avant / après, ticket</li><li><b>Droit d’accès</b> : demandeur, valideur, fin</li><li><b>Suppression</b> : qui, quoi, pourquoi</li></ul><p style="margin-top:16px;font-size:26px">Logs horodatés et non modifiables (I003, I009 montrent que ce n’est pas le cas).</p></div>
 </div>
 </section>
 
-<!-- 10 -->
+<!-- 14 lineage -->
 <section>
-<p class="eyebrow">Partie II · Traçabilité</p>
+<p class="eyebrow">Partie II · Traçabilité · Capteurs vide</p>
 <h2>Le parcours d’une donnée<span>.</span></h2>
 <div class="flow">
-<div class="node"><p class="t">Source</p><p class="v">Base métier</p><p>Référentiel pièces (D008), confidentiel</p></div>
+<div class="node"><p class="t">Système temps réel</p><p class="v">D024</p><p>Restreint · owner : équipe opérationnelle</p></div>
 <div class="arr">→</div>
-<div class="node"><p class="t">Flux F003</p><p class="v">Console cloud</p><p>Garantie « à confirmer »</p></div>
+<div class="node"><p class="t">Base métier</p><p class="v">D014</p><p class="no">Non classé · owner : DSI</p></div>
 <div class="arr">→</div>
-<div class="node" style="background:#1c1917;border-color:#1c1917"><p class="t" style="color:#D49DC8">Destination</p><p class="v" style="color:#F1EEE7">Éditeur logiciel</p><p style="color:#c9bfb1">États-Unis</p></div>
+<div class="node"><p class="t">Portail partenaire</p><p class="v">D004</p><p>Restreint · owner : partenaire externe</p></div>
+<div class="arr">→</div>
+<div class="node" style="background:#1c1917;border-color:#1c1917"><p class="t" style="color:#D49DC8">Destinations</p><p class="v" style="color:#F1EEE7">France + USA</p><p style="color:#c9bfb1">Usine cliente (F001), éditeur (F013)</p></div>
 </div>
-<div class="bar-note">Lineage <b>absent</b>, jamais validé : impossible de dire qui a vu ou modifié la donnée. <b>7 flux sur 18</b> sont dans ce cas.</div>
+<div class="bar-note">La donnée <b>perd sa classification</b>, a <b>3 owners</b> et part aux USA par 2 chemins (F013, F018), alors que D004 est déclaré « sans accès externe ».</div>
 </section>
 
-<!-- 11 -->
+<!-- 15 incidents -->
 <section>
-<p class="eyebrow">Partie II · Incidents</p>
-<h2 style="margin-bottom:36px">Trois scénarios<span>.</span></h2>
-<table style="font-size:30px">
+<p class="eyebrow">Partie II · Trois fiches d’incident</p>
+<h2 style="margin-bottom:32px">Trois scénarios<span>.</span></h2>
+<table style="font-size:28px">
 <tr><th>Scénario</th><th>Alerte</th><th>Responsable</th><th>Preuves</th><th>Remédiation</th></tr>
-<tr><td class="l">Divulgation non autorisée<br><span style="font-weight:400;color:#756b5d;font-size:24px">ex. I004, clos sans preuve</span></td><td>Export hors périmètre</td><td>RSSI</td><td>Logs d’export</td><td>Couper l’accès, avis DPO</td></tr>
-<tr><td class="l">Modification incorrecte<br><span style="font-weight:400;color:#756b5d;font-size:24px">ex. I003, non tracée</span></td><td>Écart de contrôle qualité</td><td>Data Steward</td><td>Avant / après</td><td>Restaurer, corriger le droit</td></tr>
-<tr><td class="l">Indisponibilité critique<br><span style="font-weight:400;color:#756b5d;font-size:24px">ex. I002, I005</span></td><td>Supervision</td><td>DSI + continuité</td><td>Tickets, horaires</td><td>Bascule, test de restauration</td></tr>
+<tr><td class="l">Divulgation<br><span style="font-weight:400;color:#756b5d;font-size:22px">I001, I004</span></td><td>Export inhabituel dans les logs</td><td>RSSI + Owner</td><td>Journal d’export, destinataire</td><td>Couper l’accès, CNIL 72 h si perso</td></tr>
+<tr><td class="l">Modification incorrecte<br><span style="font-weight:400;color:#756b5d;font-size:22px">I003</span></td><td>Valeurs incohérentes, pas de ticket</td><td>Steward, DSI, Owner</td><td>Avant / après, auteur</td><td>Restaurer, double validation</td></tr>
+<tr><td class="l">Indisponibilité<br><span style="font-weight:400;color:#756b5d;font-size:22px">I002, I005</span></td><td>Supervision, client bloqué</td><td>Continuité + DSI</td><td>Horaires, tests restauration</td><td>Plan de reprise, tests réguliers</td></tr>
 </table>
+<div class="bar-note">I001 classé « Faible » alors qu’il touche un secret → <b>Élevé</b> · I004 clos sans pilote ni preuve → <b>à rouvrir</b>.</div>
 </section>
 
-<!-- 12 -->
+<!-- 16 dépendances -->
 <section>
-<p class="eyebrow">Partie III · Dépendances</p>
-<h2 style="margin-bottom:36px">Trois fournisseurs évalués<span>.</span></h2>
+<p class="eyebrow">Partie III · Cartographie des dépendances</p>
+<h2 style="margin-bottom:32px">De qui dépend-on<span>?</span></h2>
+<table style="font-size:29px">
+<tr><th>Dépendance</th><th>Localisation</th><th>Contrôle juridique</th><th>Continuité</th></tr>
+<tr><td class="l">Data lake</td><td>États-Unis</td><td>Droit américain</td><td class="mid">Moyenne</td></tr>
+<tr><td class="l">Portail partenaire</td><td class="no">Non documenté</td><td>Inconnu</td><td class="no">Élevée</td></tr>
+<tr><td class="l">Authentification (P04)</td><td>États-Unis</td><td>Droit américain</td><td class="no">Critique</td></tr>
+<tr><td class="l">Sauvegarde (P05)</td><td class="no">À vérifier</td><td>Inconnu</td><td class="no">Critique</td></tr>
+<tr><td class="l">Archivage (P08)</td><td>Suisse</td><td>Suisse</td><td class="mid">Moyenne</td></tr>
+<tr><td class="l">Supervision (P09)</td><td>États-Unis</td><td>Droit américain</td><td class="no">Élevée</td></tr>
+</table>
+<div class="bar-note">La localisation ne suffit pas : l’éditeur est déclaré en <b>Suisse</b> mais ses flux partent aux <b>États-Unis</b>.</div>
+</section>
+
+<!-- 17 fournisseurs -->
+<section>
+<p class="eyebrow">Partie III · Évaluation de trois fournisseurs</p>
+<h2 style="margin-bottom:32px">Cinq critères vérifiables<span>.</span></h2>
 <table>
-<tr><th>Critère</th><th>Éditeur logiciel</th><th>Sous-traitant métrologie</th><th>Prestataire maintenance</th></tr>
-<tr><td class="l">Lieu</td><td class="mid">Suisse… mais accès USA</td><td class="no">États-Unis</td><td class="ok">UE</td></tr>
-<tr><td class="l">Sous-traitants listés</td><td class="mid">À vérifier</td><td class="ok">Oui</td><td class="no">Non</td></tr>
-<tr><td class="l">Audit prévu</td><td class="mid">À vérifier</td><td class="ok">Oui</td><td class="no">Non</td></tr>
-<tr><td class="l">Format de sortie</td><td class="no">Non prévu</td><td class="no">Non prévu</td><td class="mid">API propriétaire</td></tr>
-<tr><td class="l">Réversibilité</td><td class="no">Non contractuelle</td><td class="ok">30 jours</td><td class="mid">90 jours</td></tr>
-<tr><td class="l">Risque</td><td class="no">Élevé</td><td class="no">Élevé</td><td class="mid">Moyen</td></tr>
+<tr><th>Critère</th><th class="c">P04 Authentification</th><th class="c">P05 Sauvegarde</th><th class="c">P08 Archivage</th></tr>
+<tr><td class="l">Lieu connu</td><td class="c ok">Oui (USA)</td><td class="c no">Non</td><td class="c ok">Oui (Suisse)</td></tr>
+<tr><td class="l">Sous-traitants listés</td><td class="c ok">Oui</td><td class="c no">Non</td><td class="c no">Non</td></tr>
+<tr><td class="l">Audit prévu</td><td class="c ok">Oui</td><td class="c no">Non</td><td class="c no">Non</td></tr>
+<tr><td class="l">Format de sortie ouvert</td><td class="c no">Non</td><td class="c ok">Oui (CSV)</td><td class="c no">Non</td></tr>
+<tr><td class="l">Réversibilité au contrat</td><td class="c ok">30 j</td><td class="c ok">90 j</td><td class="c ok">90 j</td></tr>
+<tr><td class="l">Score</td><td class="c A">4/5</td><td class="c A">2/5</td><td class="c A">2/5</td></tr>
 </table>
+<div class="bar-note">P04 a le meilleur score mais reste <b>le plus risqué</b> : authentification, droit américain, données non récupérables.</div>
 </section>
 
-<!-- 13 -->
+<!-- 18 transferts -->
 <section>
-<p class="eyebrow">Partie III · Transferts et réversibilité</p>
-<h2>Pouvoir partir à tout moment<span>.</span></h2>
-<div class="row" style="margin-bottom:32px">
-<div class="card"><p class="t">Transfert 1</p><h3>Éditeur via console cloud USA</h3><p>F003 / F013 : accès à distance aux données confidentielles.</p></div>
-<div class="card"><p class="t">Transfert 2</p><h3>Centre R&amp;D aux USA</h3><p>F005 : par VPN, sans garantie documentée.</p></div>
-</div>
-<div class="steps">
-<div class="step"><div class="num">1</div><h3>Export</h3><p>Format ouvert (CSV, JSON)</p></div>
-<div class="step"><div class="num">2</div><h3>Remplaçant</h3><p>Solution UE prête</p></div>
-<div class="step"><div class="num">3</div><h3>Double run</h3><p>Les deux en parallèle</p></div>
-<div class="step"><div class="num">4</div><h3>Bascule</h3><p>Tests validés</p></div>
-<div class="step"><div class="num">5</div><h3>Suppression</h3><p>Copies effacées, prouvé</p></div>
+<p class="eyebrow">Partie III · Transferts internationaux</p>
+<h2>Deux situations à traiter<span>.</span></h2>
+<div class="row">
+<div class="card"><p class="t">Situation 1 · Flux F005</p><h3>Interventions vers le Centre R&amp;D USA</h3><p>Noms des techniciens, par VPN, sans garantie ni lineage. Données perso : le RGPD (chapitre V) impose une garantie.</p><p style="color:#935683;margin-top:24px"><b>→ Suspendre le flux jusqu’à mise en conformité.</b></p></div>
+<div class="card"><p class="t">Situation 2 · Conception</p><h3>Secrets hébergés aux USA</h3><p>Paramètres litho (D011, D021), plans optiques (D003), référentiel pièces via F008 sans garantie. Secret industriel, contrôle des exportations possible.</p><p style="color:#935683;margin-top:24px"><b>→ Rapatrier dans l’UE.</b></p></div>
 </div>
 </section>
 
-<!-- 14 -->
+<!-- 19 réversibilité -->
 <section>
-<p class="eyebrow">Partie III · Pilotage</p>
+<p class="eyebrow">Partie III · Interopérabilité et réversibilité</p>
+<h2 style="margin-bottom:36px">Pouvoir quitter l’archivage (P08)<span>.</span></h2>
+<div class="steps" style="margin-bottom:28px">
+<div class="step"><div class="num">1</div><h3>Inventaire</h3><p>Données et durées</p></div>
+<div class="step"><div class="num">2</div><h3>Avenant</h3><p>Fixer un format de sortie</p></div>
+<div class="step"><div class="num">3</div><h3>Export test</h3><p>Échantillon lisible ?</p></div>
+<div class="step"><div class="num">4</div><h3>Archive UE</h3><p>Remplaçant prêt</p></div>
+<div class="step"><div class="num">5</div><h3>Migration</h3><p>Empreintes avant / après</p></div>
+<div class="step"><div class="num">6</div><h3>Bascule</h3><p>Destruction chez l’ancien</p></div>
+</div>
+<div class="card"><p class="t">Exigences minimales pour tout fournisseur</p><p style="color:#3a3530">Format ouvert (CSV, JSON) avec métadonnées · restitution sous 90 j au contrat · API documentée · destruction des copies attestée · sous-traitants listés et droit d’audit.</p></div>
+</section>
+
+<!-- 20 KPI -->
+<section>
+<p class="eyebrow">Partie III · Pilotage · valeurs calculées sur le fichier</p>
 <h2>Cinq indicateurs<span>.</span></h2>
 <div class="row kpi">
-<div class="card"><p class="t">Responsabilités</p><p class="big">50%</p><h3>12 / 24</h3><p>Données avec Owner et Steward internes</p></div>
-<div class="card"><p class="t">Habilitations</p><p class="big">47%</p><h3>7 / 15</h3><p>Droits accordés à jour et revus</p></div>
-<div class="card"><p class="t">Traçabilité</p><p class="big">28%</p><h3>5 / 18</h3><p>Flux avec lineage complet</p></div>
-<div class="card"><p class="t">Incidents</p><p class="big">70%</p><h3>7 / 10</h3><p>Avec un pilote et une preuve</p></div>
-<div class="card"><p class="t">Dépendances</p><p class="big">33%</p><h3>3 / 9</h3><p>Fournisseurs réversibles en format ouvert</p></div>
+<div class="card"><p class="t">Responsabilités</p><p class="big">21%</p><h3>5 / 24</h3><p>Owner métier + Steward interne</p><p style="color:#935683;margin-top:10px">Cible 100 % sous 3 mois</p></div>
+<div class="card"><p class="t">Habilitations</p><p class="big">40%</p><h3>6 / 15</h3><p>Droits valides, motivés, revus &lt; 3 mois</p><p style="color:#935683;margin-top:10px">Cible 95 %</p></div>
+<div class="card"><p class="t">Traçabilité</p><p class="big">0%</p><h3>0 / 18</h3><p>Lineage + garantie + responsable</p><p style="color:#935683;margin-top:10px">Cible 100 % sous 6 mois</p></div>
+<div class="card"><p class="t">Incidents</p><p class="big">0%</p><h3>0 / 5</h3><p>Clos avec pilote et vraie preuve</p><p style="color:#935683;margin-top:10px">Cible 100 %</p></div>
+<div class="card"><p class="t">Dépendances</p><p class="big">22%</p><h3>2 / 9</h3><p>Lieu, audit, format ouvert, réversibilité</p><p style="color:#935683;margin-top:10px">Cible 100 % sous 1 an</p></div>
 </div>
-<div class="bar-note">Cible : <b>100 %</b> pour chacun · suivi mensuel en comité.</div>
 </section>
 
-<!-- 15 -->
+<!-- 21 décisions -->
 <section class="dark">
 <p class="eyebrow">Conclusion</p>
 <h2>Trois décisions, dans l’ordre<span>.</span></h2>
 <div class="parts" style="margin-top:0">
-<div class="card"><div class="num">1</div><h3>Classer les secrets</h3><p>Et couper les accès externes expirés ou excessifs. Urgent, rapide.</p></div>
-<div class="card"><div class="num">2</div><h3>Nommer les responsables</h3><p>Un Owner interne par domaine, comité en place.</p></div>
-<div class="card"><div class="num">3</div><h3>Encadrer les fournisseurs</h3><p>Garanties de transfert, audit, clause de réversibilité.</p></div>
+<div class="card"><div class="num">1</div><h3>Protéger la conception</h3><p>Classer au plus haut, bloquer les accès externes, rapatrier dans l’UE.</p><p style="color:#D49DC8;margin-top:16px">Blocage en 30 jours</p></div>
+<div class="card"><div class="num">2</div><h3>Nommer et nettoyer</h3><p>Owners et stewards internes, suppression des droits expirés et des accès d’urgence permanents.</p><p style="color:#D49DC8;margin-top:16px">60 jours</p></div>
+<div class="card"><div class="num">3</div><h3>Un canal unique</h3><p>API d’indicateurs de maintenance et contrats fournisseurs mis à jour.</p><p style="color:#D49DC8;margin-top:16px">Projet de 6 mois</p></div>
 </div>
+<p class="q" style="margin-top:48px;font-size:36px;color:#c9bfb1">Les clients ont <b>leurs données</b>, sans voir <b>les secrets</b>.</p>
 </section>
 
-<!-- 16 -->
+<!-- 22 -->
 <section class="dark cover">
 <h1>Merci<span>.</span></h1>
 <p class="sub">Questions ?</p>
