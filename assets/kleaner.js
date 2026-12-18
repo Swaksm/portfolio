@@ -71,10 +71,12 @@
       const s = screens[at], next = screens[(at + 1) % screens.length];
       // Même page et rien à cliquer : on passe directement à l'écran suivant
       const target = s.hot || (next.nav !== s.nav || next.nav === 'more' ? nav[next.nav] : null);
+      // Sans zoom, rien à lire de près : on enchaîne plus vite (2,5 s de moins par écran)
+      const t0 = ZOOM ? 4300 : 1800;
       if (!close) later(700, () => aim(s.focus));
-      later(4300, () => { if (target) { aim(); cursor.hidden = false; spot([W * 0.6, H * 0.7, 0, 0]); } });
-      if (target) { later(4500, () => spot(target)); later(5500, () => cursor.classList.add('tap')); }
-      later(target ? 5800 : 4800, () => show(at + 1, !target));
+      later(t0, () => { if (target) { aim(); cursor.hidden = false; spot([W * 0.6, H * 0.7, 0, 0]); } });
+      if (target) { later(t0 + 200, () => spot(target)); later(t0 + 1200, () => cursor.classList.add('tap')); }
+      later(target ? t0 + 1500 : t0 + 500, () => show(at + 1, !target));
     }
     const take = () => { until = Date.now() + REST; };
 
