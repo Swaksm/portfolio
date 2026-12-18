@@ -65,7 +65,7 @@
       safe: 'Secure payment on Ko-fi, no account needed.',
       go: 'Donate on Ko-fi', close: 'Close', later: 'Maybe later',
     };
-    const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.3-8.6C1.2 8.6 2.7 5 6.2 5c2 0 3.2 1.1 3.8 2.2.6-1.1 1.8-2.2 3.8-2.2 3.5 0 5 3.6 3.5 6.4C19 15.6 12 20 12 20z"/></svg>';
+    const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6.2 16.3 2.5 13 2.5 8.9 2.5 6 4.7 3.8 7.5 3.8c1.9 0 3.5 1 4.5 2.6 1-1.6 2.6-2.6 4.5-2.6 2.8 0 5 2.2 5 5.1 0 4.1-3.7 7.4-9.5 11.6z"/></svg>';
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'donate-btn';

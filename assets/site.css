@@ -281,7 +281,7 @@ kbd {
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.08); opacity: 0.85; transition: opacity 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
 }
 .donate-btn:hover, .donate-btn:focus-visible { opacity: 1; color: var(--mauve-text); border-color: var(--mauve-text); transform: translateY(-1px); }
-.donate-btn svg, .donate-ico svg { width: 18px; height: 18px; fill: var(--mauve-text); }
+.donate-btn svg, .donate-ico svg { width: 18px; height: 18px; fill: var(--mauve-text); transform-origin: 50% 55%; }
 .donate-btn:hover svg { animation: donate-beat 0.9s ease-in-out infinite; }
 @keyframes donate-beat { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.18); } 60% { transform: scale(0.96); } }
 @media (max-width: 600px) { .donate-btn { right: 0.8rem; bottom: 0.8rem; padding: 0; width: 42px; justify-content: center; } .donate-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
