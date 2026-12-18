@@ -142,10 +142,18 @@
   /* ---------- Menu : partie affichée ---------- */
   const links = $$('.k-nav a');
   const spots = links.map((a) => document.getElementById(a.hash.slice(1)));
+  // Questions et Avis sont côte à côte sur grand écran (même hauteur) : à égalité, celui qu'on a cliqué, sinon le premier
+  let picked = -1;
+  links.forEach((a, n) => a.addEventListener('click', () => { picked = n; requestAnimationFrame(here); }));
   const here = () => {
     const y = innerHeight * 0.35;
-    let at = -1;
-    spots.forEach((el, n) => { if (el.getBoundingClientRect().top <= y && el.getBoundingClientRect().bottom > 0) at = n; });
+    let at = -1, top = -Infinity;
+    spots.forEach((el, n) => {
+      const r = el.getBoundingClientRect();
+      if (r.top > y || r.bottom <= 0) return;
+      const t = Math.round(r.top);
+      if (t > top || (t === top && n === picked)) { at = n; top = t; }
+    });
     links.forEach((a, n) => { if (n === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   };
   let wait = 0;
