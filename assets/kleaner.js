@@ -18,10 +18,13 @@
     const { size: [W, H], nav, screens } = JSON.parse(view.dataset.tour);
     const cam = $('.k-cam'), cursor = $('.k-cursor'), steps = $$('.k-legend li'), play = $('[data-tour-play]');
     const REST = 12000, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Zooms désactivés (plus immersif : l'écran reste entier). Passer à true pour les remettre.
+    const ZOOM = false;
     let imgs = $$('img', cam), at = 0, timers = [], seen = false, paused = still, until = 0, zoomed = false;
 
     const load = (n) => { const s = screens[n]; s.img = s.img || Object.assign(new Image(), { src: s.src }); return s.img.decode().catch(() => {}); };
     function aim(rect) {
+      if (!ZOOM) rect = null;
       const w = view.clientWidth, h = view.clientHeight, all = Math.max(w / W, h / H);
       let s = all, x = 0, y = 0;
       if (rect) {
