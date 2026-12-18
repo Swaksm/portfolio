@@ -40,7 +40,8 @@
     }
     function spot(r) { cursor.style.transform = `translate(${r[0] + r[2] / 2}px, ${r[1] + r[3] / 2}px)`; }
     const later = (ms, fn) => timers.push(setTimeout(fn, ms));
-    const stop = () => { timers.forEach(clearTimeout); timers = []; cursor.hidden = true; cursor.classList.remove('tap'); };
+    // Sans zoom, le curseur reste toujours affiché et va d'un bouton à l'autre
+    const stop = () => { timers.forEach(clearTimeout); timers = []; if (ZOOM) cursor.hidden = true; cursor.classList.remove('tap'); };
 
     async function show(n, close) {
       stop();
@@ -71,12 +72,12 @@
       const s = screens[at], next = screens[(at + 1) % screens.length];
       // Même page et rien à cliquer : on passe directement à l'écran suivant
       const target = s.hot || (next.nav !== s.nav || next.nav === 'more' ? nav[next.nav] : null);
-      // Sans zoom, rien à lire de près : on enchaîne plus vite (2,5 s de moins par écran)
-      const t0 = ZOOM ? 4300 : 1800;
+      // Sans zoom, rien à lire de près : le curseur file droit au bouton suivant, sans temps mort
+      const [t0, move, tap, go, idle] = ZOOM ? [4300, 200, 1200, 1500, 500] : [350, 0, 950, 1150, 1300];
       if (!close) later(700, () => aim(s.focus));
-      later(t0, () => { if (target) { aim(); cursor.hidden = false; spot([W * 0.6, H * 0.7, 0, 0]); } });
-      if (target) { later(t0 + 200, () => spot(target)); later(t0 + 1200, () => cursor.classList.add('tap')); }
-      later(target ? t0 + 1500 : t0 + 500, () => show(at + 1, !target));
+      later(t0, () => { if (target && ZOOM) { aim(); cursor.hidden = false; spot([W * 0.6, H * 0.7, 0, 0]); } });
+      if (target) { later(t0 + move, () => spot(target)); later(t0 + tap, () => cursor.classList.add('tap')); }
+      later(target ? t0 + go : t0 + idle, () => show(at + 1, !target));
     }
     const take = () => { until = Date.now() + REST; };
 
@@ -105,6 +106,7 @@
     const label = () => { play.setAttribute('aria-label', play.dataset[paused ? 'play' : 'pause']); play.classList.toggle('off', paused); };
 
     play.hidden = false;
+    if (!ZOOM) { cursor.hidden = false; spot([W * 0.6, H * 0.7, 0, 0]); }
     label();
     hot();
     aim(still ? screens[0].focus : null);
