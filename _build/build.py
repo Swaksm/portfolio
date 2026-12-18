@@ -455,10 +455,8 @@ def kleaner_demo(t: dict, lang: str) -> tuple[str, str]:
     first = me['screens'][0]['id']
     screen = (f'<div class="k-view" data-tour="{attr(json.dumps(tour))}" data-nosnippet><div class="k-cam">'
               f'<img class="on" src="{src(first)}" alt="" width="{w}" height="{h}" decoding="async" /><img alt="" width="{w}" height="{h}" decoding="async" /><i class="k-cursor" hidden></i></div></div>')
-    steps = ''.join(f'<li{" class=on" if n == 0 else ""}><strong>{text(t["steps"][x["id"]][0])}</strong> {text(t["steps"][x["id"]][1])}</li>' for n, x in enumerate(me['screens']))
     ico = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
     bar = f"""<div class="k-cap"><button type="button" data-tour-go="-1" aria-label="{attr(t['prev'])}">{ico('M15 5l-7 7 7 7')}</button>
-              <ol class="k-legend">{steps}</ol>
               <button type="button" data-tour-go="1" aria-label="{attr(t['next'])}">{ico('M9 5l7 7-7 7')}</button>
               <button type="button" data-tour-play aria-label="{attr(t['pause'])}" data-play="{attr(t['play'])}" data-pause="{attr(t['pause'])}" hidden>{ico('M9 5v14M15 5v14')}{ico('M8 5l11 7-11 7z')}</button></div>"""
     return screen, bar
@@ -497,7 +495,7 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
 
     head, *rows = p['cmp']
     th = ''.join(f'<th scope="col">{text(x)}</th>' if x else '<td></td>' for x in head)
-    tr = ''.join(f'<tr><th scope="row">{text(r[0])}</th>' + ''.join(f'<td>{text(x)}</td>' for x in r[1:]) + '</tr>' for r in rows)
+    tr = ''.join(f'<tr><th scope="row">{text(r[0])}</th>' + ''.join(f'<td data-col="{attr(h)}">{text(x)}</td>' for h, x in zip(head[1:], r[1:])) + '</tr>' for r in rows)
     sources = ', '.join(f'<a href="{attr(u)}" target="_blank" rel="noopener">{text(n)} ↗</a>' for n, u in data['compare_sources'])
 
     switch = ''.join(f'<button type="button" data-pick="{x[0]}" aria-pressed="{"true" if n == 0 else "false"}">{text(x[1])}</button>' for n, x in enumerate(p['dl']))
@@ -540,7 +538,7 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
             <h1>{text(p['h1'])}</h1>
             <p class="k-tag">{text(p['tagline'])}</p>
             {dl('setup', d['ui.dl.button'] + ' ↓', 'btn primary dl-big')}
-            {dl('portable', d['ui.dl.portable'], 'dl-alt')}
+            {dl('portable', d['ui.dl.portable'], 'k-go dl-alt')}
             <p class="dl-meta" data-dl="meta">{text(meta)}</p>
           </div>
           <div class="k-demo" role="region" aria-label="{attr(t['label'])}">
@@ -551,7 +549,6 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
               </div>
             </div>
             {bar}
-            <p class="k-note">{text(t['note'])}</p>
           </div>
         </div>
       </div>
@@ -580,24 +577,25 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
     <section id="compare"><div class="k-in">
       <h2>{text(p['cmp_h'])}</h2>
       <div class="k-table" tabindex="0" role="region" aria-label="{attr(p['cmp_h'])}"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>
-      <p class="k-small">{text(p['cmp_src'].format(date=fmt_day(data['compare_checked'], lang)))} {sources}.<br /><a href="{guide_url('ccleaner-alternative', lang)}">{text(p['cmp_more'])} →</a></p>
+      <p class="k-acts"><a class="k-go" href="{guide_url('ccleaner-alternative', lang)}">{text(p['cmp_more'])} →</a></p>
+      <p class="k-small">{text(p['cmp_src'].format(date=fmt_day(data['compare_checked'], lang)))} {sources}.</p>
     </div></section>
 
     <section class="k-dark" id="download"><div class="k-in k-split">
       <div class="k-dl">
         <h2>{text(p['dl_h'])}</h2>
         <div class="k-switch" role="group" aria-label="{attr(p['dl_switch'])}">{switch}</div>{panels}
-        <p class="k-small"><a href="{doc_url('install', lang)}#{'verifier-le-telechargement' if lang == 'fr' else 'check-the-download'}">{text(p['verify'])} →</a></p>
-        <div class="i-versions"><details>
+        <p class="k-acts"><a class="k-go" href="{doc_url('install', lang)}#{'verifier-le-telechargement' if lang == 'fr' else 'check-the-download'}">{text(p['verify'])} →</a></p>
+        <div class="i-versions"><details class="k-more">
           <summary>{text(c['versions'])}</summary>
           <ul data-dl="list"><li><a href="{rel}" target="_blank" rel="noopener">GitHub Releases ↗</a></li></ul>
         </details></div>
       </div>
       <div>
         <h3>{text(c['steps'])}</h3>
-        <ol class="k-legend">{steps}
+        <ol class="k-steps">{steps}
         </ol>
-        <details class="k-sim" data-nosnippet><summary>{text(p['ss_h'])}</summary><p>{text(p['ss_p'])}</p>
+        <details class="k-sim k-more" data-nosnippet><summary>{text(p['ss_h'])}</summary><p>{text(p['ss_p'])}</p>
           <div class="ss" aria-live="polite"><span>{text(p['ss_tag'])}</span>{sim}</div></details>
       </div>
     </div></section>
@@ -607,7 +605,7 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
       <p class="k-lead">{text(p['guides_p'])}</p>
       <ul class="k-guides">{glist}
       </ul>
-      <p class="k-small"><a href="{doc_url('index', lang)}">{text(c['docs'])}</a></p>
+      <p class="k-acts"><a class="k-go" href="{doc_url('index', lang)}">{text(c['docs'])}</a></p>
     </div></section>
 
     <section class="k-alt"><div class="k-in k-split">
@@ -646,7 +644,7 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
       <div class="i-stats" data-stats="/data/kleaner-downloads.json" data-s="{attr(json.dumps(st, ensure_ascii=False))}" hidden>
         <p class="st-note">{text(st['note'])} <span data-st="updated"></span></p>
         <div class="st-kpis" data-st="kpis"></div>
-        <details class="k-charts"><summary>{text(p['charts'])}</summary>{card('timeline', 't_timeline', 'timeline_note')}
+        <details class="k-charts k-more"><summary>{text(p['charts'])}</summary>{card('timeline', 't_timeline', 'timeline_note')}
         <div class="st-two">{card('versions', 't_versions', 'versions_note', legend)}{card('daily', 't_daily', 'daily_note')}</div>{card('stars', 't_stars', 'stars_note')}
         <details class="st-table">
           <summary>{text(st['table'])}</summary>
@@ -663,7 +661,7 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
         <li>{text(c['signing']['privacy'])} <a href="/kleaner/privacy/">{text(c['signing']['privacy_link'])}</a></li>
         <li>{text(c['signing']['status'])}</li>
       </ul></details>
-      <p class="k-small"><a href="{here('/projects/kleaner.html')}">{text(c['more'])}</a></p>
+      <p class="k-acts"><a class="k-go" href="{here('/projects/kleaner.html')}">{text(c['more'])}</a></p>
     </div></section>
   </main>"""
     url = SITE + here(en_path)

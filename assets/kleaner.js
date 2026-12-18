@@ -108,6 +108,16 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else plan(zoomed); });
   })();
 
+  /* ---------- Téléphone : l'ordinateur prend toute la largeur ---------- */
+  (function fit() {
+    const demo = $('.k-demo'), box = $('.k-hero .k-in'), small = matchMedia('(max-width: 699px)');
+    // Largeur du conteneur (pas de l'ordinateur, qui dépend de --k). L'ombre à droite peut déborder un peu.
+    const set = () => { if (small.matches) demo.style.setProperty('--k', Math.min(0.64, box.clientWidth / 960).toFixed(3)); else demo.style.removeProperty('--k'); };
+    new ResizeObserver(set).observe(box);
+    small.addEventListener('change', set);
+    set();
+  })();
+
   /* ---------- Carte du disque ---------- */
   const blocks = $$('[data-block]');
   blocks.forEach((b) => b.addEventListener('click', () => {
