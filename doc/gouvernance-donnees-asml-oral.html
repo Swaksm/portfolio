@@ -115,42 +115,67 @@ table.tight td, table.tight th { padding:9px 16px; }
 </section>
 
 <section>
-<p class="eyebrow">Partie I · Trois domaines prioritaires</p>
-<h2 style="margin-bottom:36px">Un Owner, un Steward<span>.</span></h2>
-<table>
-<tr><th>Domaine</th><th>Données</th><th>Aujourd’hui</th><th>Owner proposé</th><th>Steward</th></tr>
-<tr><td class="l">Conception</td><td>Paramètres litho, plans optiques, schémas laser</td><td class="no">8 jeux, 6 owners différents, 1 sans owner</td><td class="A">Directeur R&amp;D</td><td>Interne R&amp;D</td></tr>
-<tr><td class="l">Maintenance</td><td>Télémétrie, capteurs vide, interventions, correctifs</td><td class="no">3 sans owner interne, 5 sans steward</td><td class="A">Directeur Service client</td><td>Interne Service client</td></tr>
-<tr><td class="l">Données partagées</td><td>Rapports rendement, référentiel pièces</td><td class="no">Juridique, RSSI, partenaire ou personne</td><td class="A">Directeur Supply chain</td><td>Interne Supply chain</td></tr>
+<p class="eyebrow">Partie I · Organisation</p>
+<h2 style="margin-bottom:36px">Qui décide<span>?</span></h2>
+<div class="row" style="margin-bottom:28px">
+<div class="card k"><p class="t">Data Owner</p><h3>Le chef métier</h3><p>Il <b style="color:#F1EEE7">décide</b> des règles de ses données.</p></div>
+<div class="card"><p class="t">Data Steward</p><h3>Un interne</h3><p>Il <b style="color:#3a3530">applique</b> les règles au quotidien.</p></div>
+</div>
+<table style="font-size:34px">
+<tr><th>Domaine</th><th>Data Owner</th><th>Data Steward</th></tr>
+<tr><td class="l">Conception <span style="font-weight:400;color:#756b5d;font-size:26px">(secrets)</span></td><td class="A">Directeur R&amp;D</td><td>Steward R&amp;D</td></tr>
+<tr><td class="l">Maintenance</td><td class="A">Directeur Service client</td><td>Steward Service client</td></tr>
+<tr><td class="l">Données partagées</td><td class="A">Directeur Supply chain</td><td>Steward Supply chain</td></tr>
 </table>
-<div class="bar-note">RSSI et DSI <b>protègent</b> les données, ils ne décident pas de l’usage. Un partenaire externe <b>ne peut pas</b> être owner.</div>
+<div class="bar-note">Aujourd’hui : RSSI, DSI ou partenaire externe sont owners. <b>Eux protègent, ils ne décident pas.</b></div>
 </section>
 
 <section>
 <p class="eyebrow">Partie I · Matrice RACI</p>
-<h2 style="margin-bottom:28px">Qui fait quoi<span>.</span></h2>
-<table style="font-size:30px">
-<tr><th>Activité</th><th class="c">DG</th><th class="c">Owner</th><th class="c">Steward</th><th class="c">DSI</th><th class="c">RSSI</th><th class="c">DPO</th><th class="c">Jurid.</th><th class="c">Achats</th><th class="c">Admin</th><th class="c">Audit</th></tr>
-<tr><td class="l">Définition</td><td class="c I">I</td><td class="c A">A</td><td class="c R">R</td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td><td></td><td></td><td class="c I">I</td></tr>
-<tr><td class="l">Validation usages</td><td class="c C">C</td><td class="c A">A,R</td><td class="c C">C</td><td></td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td><td></td><td></td><td class="c I">I</td></tr>
-<tr><td class="l">Accès</td><td></td><td class="c A">A</td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td><td></td><td></td><td></td><td class="c R">R</td><td class="c I">I</td></tr>
-<tr><td class="l">Qualité</td><td></td><td class="c A">A</td><td class="c R">R</td><td class="c C">C</td><td></td><td></td><td></td><td></td><td></td><td class="c I">I</td></tr>
-<tr><td class="l">Documentation</td><td></td><td class="c A">A</td><td class="c R">R</td><td class="c C">C</td><td></td><td></td><td></td><td></td><td></td><td class="c I">I</td></tr>
-<tr><td class="l">Partage externe</td><td class="c C">C</td><td class="c A">A</td><td class="c R">R</td><td></td><td class="c C">C</td><td class="c C">C</td><td class="c R">R</td><td class="c C">C</td><td></td><td class="c I">I</td></tr>
-<tr><td class="l">Conservation</td><td></td><td class="c A">A</td><td class="c R">R</td><td class="c R">R</td><td></td><td class="c C">C</td><td class="c C">C</td><td></td><td class="c R">R</td><td class="c I">I</td></tr>
-<tr><td class="l">Incidents</td><td class="c I">I</td><td class="c C">C</td><td class="c C">C</td><td class="c R">R</td><td class="c A">A</td><td class="c C">C</td><td class="c C">C</td><td></td><td class="c R">R</td><td class="c I">I</td></tr>
+<h2 style="margin-bottom:20px">Qui fait quoi<span>.</span></h2>
+<p style="font-size:28px;margin:0 0 24px"><span style="display:inline-block;background:#935683;color:#F1EEE7;border-radius:8px;padding:4px 14px;margin-right:10px;font-weight:700">R</span>Réalise &nbsp; <span style="display:inline-block;background:#935683;color:#F1EEE7;border-radius:8px;padding:4px 14px;margin-right:10px;font-weight:700">A</span>Responsable final &nbsp; <span style="display:inline-block;background:#935683;color:#F1EEE7;border-radius:8px;padding:4px 14px;margin-right:10px;font-weight:700">C</span>Consulté &nbsp; <span style="display:inline-block;background:#935683;color:#F1EEE7;border-radius:8px;padding:4px 14px;margin-right:10px;font-weight:700">I</span>Informé</p>
+<table class="tight" style="font-size:30px">
+<tr><th>Activité</th><th class="c">Owner</th><th class="c">Steward</th><th class="c">DSI</th><th class="c">RSSI</th><th class="c">DPO</th><th class="c">Juridique</th><th class="c">Admin</th></tr>
+<tr><td class="l">Définir les données</td><td class="c A">A</td><td class="c R">R</td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td><td class="c "></td></tr>
+<tr><td class="l">Valider les usages</td><td class="c A">A,R</td><td class="c C">C</td><td class="c "></td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td><td class="c "></td></tr>
+<tr><td class="l">Donner les accès</td><td class="c A">A</td><td class="c C">C</td><td class="c C">C</td><td class="c C">C</td><td class="c "></td><td class="c "></td><td class="c R">R</td></tr>
+<tr><td class="l">Qualité</td><td class="c A">A</td><td class="c R">R</td><td class="c C">C</td><td class="c "></td><td class="c "></td><td class="c "></td><td class="c "></td></tr>
+<tr><td class="l">Documentation</td><td class="c A">A</td><td class="c R">R</td><td class="c C">C</td><td class="c "></td><td class="c "></td><td class="c "></td><td class="c "></td></tr>
+<tr><td class="l">Partager à l’extérieur</td><td class="c A">A</td><td class="c R">R</td><td class="c "></td><td class="c C">C</td><td class="c C">C</td><td class="c R">R</td><td class="c "></td></tr>
+<tr><td class="l">Conservation</td><td class="c A">A</td><td class="c R">R</td><td class="c R">R</td><td class="c "></td><td class="c C">C</td><td class="c C">C</td><td class="c R">R</td></tr>
+<tr><td class="l">Incidents</td><td class="c C">C</td><td class="c C">C</td><td class="c R">R</td><td class="c A">A</td><td class="c C">C</td><td class="c C">C</td><td class="c R">R</td></tr>
 </table>
-<p style="font-size:26px;color:#6f6557;margin:20px 0 0">Un seul A par ligne · Auditeur informé (indépendance) · DPO consulté (il conseille, ne décide pas).</p>
+<div class="bar-note">L’<b>Owner</b> a le dernier mot partout, sauf les <b>incidents</b> (RSSI) · l’<b>auditeur</b> est informé de tout.</div>
 </section>
 
 <section>
-<p class="eyebrow">Partie I · Arbitrer et décider</p>
-<h2>Conflits, comité, dérogation<span>.</span></h2>
+<p class="eyebrow">Partie I · Conflits</p>
+<h2>Deux conflits<span>.</span></h2>
 <div class="row">
-<div class="card"><p class="t">2 conflits</p><h3>Juge et partie</h3><p>Le prestataire est Steward, utilisateur et fournisseur.</p><p style="color:#935683;margin-top:12px"><b>→ Steward interne</b></p><h3 style="margin-top:24px">Continuité vs secret</h3><p>« Urgence » valable jusqu’en 2027.</p><p style="color:#935683;margin-top:12px"><b>→ 72 h maximum</b></p></div>
-<div class="card k"><p class="t">Comité · mensuel</p><h3>DG présidente</h3><p>3 Data Owners, RSSI, DSI, DPO, Juridique, continuité.</p><p style="margin-top:16px">Valide les règles, arbitre les conflits, accorde les dérogations sur la conception.</p></div>
-<div class="card"><p class="t">Dérogation</p><ul style="margin-top:8px"><li>Ticket justifié</li><li>Validée par l’Owner (comité si conception)</li><li>30 j conception, 90 j autres</li><li>Accès journalisé</li></ul><p style="color:#A8321F;margin-top:12px"><b>Jamais</b> : suppression par un tiers, logs coupés, conception hors UE.</p></div>
+<div class="card"><p class="t">Conflit 1</p><h3>Juge et partie</h3>
+<p style="margin-top:18px"><b style="color:#A8321F">Problème</b><br>Le prestataire est Steward, utilisateur et fournisseur : il contrôle ses propres accès.</p>
+<p style="margin-top:22px"><b style="color:#2E6B3E">Solution</b><br>Un Steward <b>interne</b>. Le prestataire est encadré par contrat.</p></div>
+<div class="card"><p class="t">Conflit 2</p><h3>Réparer vite vs protéger</h3>
+<p style="margin-top:18px"><b style="color:#A8321F">Problème</b><br>La maintenance veut un accès large. Des « urgences » durent jusqu’en 2027.</p>
+<p style="margin-top:22px"><b style="color:#2E6B3E">Solution</b><br>Accès d’urgence <b>72 h max</b>, un indicateur plutôt que la donnée brute.</p></div>
 </div>
+</section>
+
+<section>
+<p class="eyebrow">Partie I · Décider et gérer les exceptions</p>
+<h2>Comité et dérogation<span>.</span></h2>
+<div class="row">
+<div class="card k"><p class="t">Comité de gouvernance</p>
+<p style="margin-top:12px"><b style="color:#F1EEE7">Qui ?</b> La DG préside, avec les Owners, RSSI, DSI, DPO, Juridique.</p>
+<p style="margin-top:20px"><b style="color:#F1EEE7">Quand ?</b> Une fois par mois, sous 48 h si urgent.</p>
+<p style="margin-top:20px"><b style="color:#F1EEE7">Pour quoi ?</b> Trancher les conflits et valider les exceptions.</p></div>
+<div class="card"><p class="t">Dérogation = une exception à une règle</p>
+<p style="margin-top:12px;color:#3a3530"><b>1.</b> Demande justifiée</p>
+<p style="color:#3a3530"><b>2.</b> Avis RSSI (et DPO)</p>
+<p style="color:#3a3530"><b>3.</b> Validée par l’Owner</p>
+<p style="color:#3a3530"><b>4.</b> 30 j max (conception), 90 j (autres)</p></div>
+</div>
+<div class="bar-note"><b>Jamais</b> d’exception pour : supprimer par un tiers, couper les logs, envoyer un secret hors UE.</div>
 </section>
 
 <section>
@@ -259,11 +284,7 @@ table.tight td, table.tight th { padding:9px 16px; }
 <div class="card"><div class="num">3</div><h3>Un canal unique</h3><p>API d’indicateurs, contrats fournisseurs à jour.</p><p style="color:#D49DC8;margin-top:16px">6 mois</p></div>
 </div>
 <p class="q" style="margin-top:48px;font-size:36px;color:#c9bfb1">Les clients ont <b>leurs données</b>, sans voir <b>les secrets</b>.</p>
-</section>
-
-<section class="dark cover">
-<h1>Merci<span>.</span></h1>
-<p class="sub">Questions ?</p>
+<p class="sub" style="margin-top:40px">Merci · Questions ?</p>
 </section>
 
 </div>
