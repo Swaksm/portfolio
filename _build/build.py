@@ -496,6 +496,10 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
     head, *rows = p['cmp']
     th = ''.join(f'<th scope="col">{text(x)}</th>' if x else '<td></td>' for x in head)
     tr = ''.join(f'<tr><th scope="row">{text(r[0])}</th>' + ''.join(f'<td data-col="{attr(h)}">{text(x)}</td>' for h, x in zip(head[1:], r[1:])) + '</tr>' for r in rows)
+    # Téléphone : une carte par logiciel, à faire glisser (le tableau reste pour les grands écrans)
+    cards = ''.join(f'<li class="k-card{" me" if n == 0 else ""}"><h3>{text(name)}</h3><dl>'
+                    + ''.join(f'<div><dt>{text(r[0])}</dt><dd>{text(r[n + 1])}</dd></div>' for r in rows) + '</dl></li>'
+                    for n, name in enumerate(head[1:]))
     sources = ', '.join(f'<a href="{attr(u)}" target="_blank" rel="noopener">{text(n)} ↗</a>' for n, u in data['compare_sources'])
 
     switch = ''.join(f'<button type="button" data-pick="{x[0]}" aria-pressed="{"true" if n == 0 else "false"}">{text(x[1])}</button>' for n, x in enumerate(p['dl']))
@@ -577,6 +581,7 @@ def install_page(data: dict, lang: str, home_page: str, head_snippet: str, ui_di
     <section id="compare"><div class="k-in">
       <h2>{text(p['cmp_h'])}</h2>
       <div class="k-table" tabindex="0" role="region" aria-label="{attr(p['cmp_h'])}"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>
+      <ul class="k-cards">{cards}</ul>
       <p class="k-acts"><a class="k-go" href="{guide_url('ccleaner-alternative', lang)}">{text(p['cmp_more'])} →</a></p>
       <p class="k-small">{text(p['cmp_src'].format(date=fmt_day(data['compare_checked'], lang)))} {sources}.</p>
     </div></section>
