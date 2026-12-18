@@ -260,16 +260,26 @@ html:not(.js) .k-cap { display: none; }
   .kl .k-pitch .btn.dl-big { width: 100%; }
   .kl .k-go { width: 100%; justify-content: center; text-align: center; }
   .kl .k-pitch .k-go { width: auto; }
-  /* Comparatif : une carte par critère au lieu d'un tableau qui déborde */
-  .k-table { overflow: visible; border: 0; background: none; }
-  .k-table table { min-width: 0; table-layout: auto; }
-  .k-table thead { display: none; }
-  .k-table tbody, .k-table tr, .k-table th, .k-table td { display: block; width: auto !important; }
-  .k-table tr { margin-bottom: 0.7rem; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--mist); }
-  .k-table tbody th { padding: 0.6rem 1rem; background: var(--parchment); font-weight: 700; color: var(--text); }
-  .k-table td { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 1rem; text-align: right; }
-  .k-table td::before { content: attr(data-col); font-weight: 400; color: var(--muted); text-align: left; }
-  .k-table tbody tr:last-child > * { border-bottom: 1px solid var(--border); }
-  .k-table tr > :last-child { border-bottom: 0 !important; }
+  /* Guides : cartes plus serrées, sans l'étiquette */
+  .k-guides { gap: 0.5rem; }
+  .k-guides a { padding: 0.6rem 2.4rem 0.6rem 0.9rem; gap: 0.1rem; }
+  .k-guides span:nth-child(2) { display: none; }
+  .k-guides span:nth-child(3) { font-size: 0.95rem; }
+  /* Téléchargement : l'empreinte reste sur la page « Vérifier le téléchargement » */
+  .dl-sha { display: none !important; }
+  .k-dark .k-acts { margin-top: 0.4rem; }
+  .k-dark .k-split { gap: 1.2rem; }
+  .k-steps li + li { margin-top: 0.2rem; }
+  /* Comparatif : grille compacte, une ligne par critère (intitulé au-dessus, 3 valeurs côte à côte) */
+  .k-table { overflow: visible; border-radius: 12px; }
+  .k-table table, .k-table thead, .k-table tbody { display: block; min-width: 0; }
+  .k-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .k-table th, .k-table td { width: auto !important; padding: 0.35rem 0.6rem; font-size: 0.86rem; line-height: 1.3; }
+  .k-table thead tr { position: sticky; top: 3.1rem; z-index: 1; background: var(--parchment); border-radius: 12px 12px 0 0; }
+  .k-table thead td { display: none; }
+  .k-table thead th { font-weight: 700; }
+  .k-table tbody th { grid-column: 1 / -1; padding: 0.5rem 0.6rem 0; border: 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+  .k-table tr > :nth-child(2) { background: none; }
+  .k-table thead th:first-of-type, .k-table tbody td:nth-of-type(1) { background: color-mix(in srgb, var(--mauve-soft) 55%, transparent); font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) { .kl *, .kl *::before { transition: none !important; } }
