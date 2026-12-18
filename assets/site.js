@@ -47,6 +47,48 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
   }
 
+  /* ---------- Bouton « Me soutenir » (bas à droite) : une fenêtre explique, puis lien vers Ko-fi ---------- */
+  (function donate() {
+    const KOFI = 'https://ko-fi.com/swaks';
+    const T = LANG === 'fr' ? {
+      btn: 'Me soutenir', title: 'Me soutenir',
+      lead: 'Je crée des outils et des logiciels gratuits sur mon temps libre, sans pub et en open source quand je peux.',
+      why: 'Un don, même petit, m’aide à :',
+      list: ['payer l’hébergement, les noms de domaine et les licences ;', 'garder du temps pour créer, sans mettre de pub partout ;', 'tenir les soirées de dev avec quelques cafés.'],
+      safe: 'Paiement sécurisé sur Ko-fi, sans créer de compte.',
+      go: 'Faire un don sur Ko-fi', close: 'Fermer', later: 'Plus tard',
+    } : {
+      btn: 'Support me', title: 'Support my work',
+      lead: 'I build free tools and apps in my spare time, with no ads and open source whenever I can.',
+      why: 'A donation, even a small one, helps me:',
+      list: ['pay for hosting, domains and licenses;', 'keep time to build, without filling everything with ads;', 'get through late-night coding with a few coffees.'],
+      safe: 'Secure payment on Ko-fi, no account needed.',
+      go: 'Donate on Ko-fi', close: 'Close', later: 'Maybe later',
+    };
+    const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.3-8.6C1.2 8.6 2.7 5 6.2 5c2 0 3.2 1.1 3.8 2.2.6-1.1 1.8-2.2 3.8-2.2 3.5 0 5 3.6 3.5 6.4C19 15.6 12 20 12 20z"/></svg>';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'donate-btn';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.innerHTML = heart + '<span>' + T.btn + '</span>';
+    const dlg = document.createElement('dialog');
+    dlg.className = 'donate';
+    dlg.setAttribute('aria-labelledby', 'donate-title');
+    dlg.innerHTML = '<button type="button" class="donate-x" aria-label="' + T.close + '">×</button>'
+      + '<div class="donate-ico">' + heart + '</div>'
+      + '<h2 id="donate-title">' + T.title + '</h2><p>' + T.lead + '</p><p>' + T.why + '</p>'
+      + '<ul>' + T.list.map((x) => '<li>' + x + '</li>').join('') + '</ul>'
+      + '<a class="donate-go" href="' + KOFI + '" target="_blank" rel="noopener" data-umami-event="donate">' + T.go + ' ↗</a>'
+      + '<p class="donate-safe">' + T.safe + '</p>'
+      + '<button type="button" class="donate-later">' + T.later + '</button>';
+    document.body.append(btn, dlg);
+    btn.addEventListener('click', () => (dlg.showModal ? dlg.showModal() : window.open(KOFI, '_blank', 'noopener')));
+    const shut = () => dlg.close();
+    dlg.querySelector('.donate-x').addEventListener('click', shut);
+    dlg.querySelector('.donate-later').addEventListener('click', shut);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) shut(); });   // clic à côté de la fenêtre
+  })();
+
   /* ---------- Langue ---------- */
   function switchLang() {
     try { localStorage.setItem('swaks-lang', LANG === 'fr' ? 'en' : 'fr'); } catch (e) {}
