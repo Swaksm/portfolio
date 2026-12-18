@@ -92,14 +92,18 @@ table.tight td, table.tight th { padding:9px 16px; }
 <section>
 <p class="eyebrow">Contexte</p>
 <h2 style="margin-bottom:40px">ASML, c’est quoi<span>?</span></h2>
-<div class="flow">
-<div class="node" style="background:#1c1917;border-color:#1c1917;min-height:200px"><p class="t" style="color:#D49DC8">L’entreprise</p><p class="v" style="color:#F1EEE7">Machines de lithographie</p><p style="color:#c9bfb1">pour produire les semi-conducteurs</p></div>
-<div class="arr">→</div>
-<div class="node" style="min-height:200px"><p class="t">Les machines</p><p class="v">Génèrent des données</p><p>Télémétrie, capteurs, interventions</p></div>
-<div class="arr">→</div>
-<div class="node" style="min-height:200px"><p class="t">Utilisées par</p><p class="v">Clients et prestataires</p><p>Pour la maintenance</p></div>
+<div class="flow" style="margin-bottom:44px;align-items:stretch">
+<div class="node" style="min-height:0;padding:30px 34px;display:flex;gap:26px;align-items:center"><div style="flex:none"><svg viewBox="0 0 48 48" width="72" height="72" fill="none" stroke="#935683" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="26" rx="3"/><circle cx="24" cy="23" r="7"/><circle cx="24" cy="23" r="2.5"/><path d="M14 36v6M34 36v6M10 42h28"/></svg></div><div><p class="t">1 · L’entreprise</p><p class="v" style="font-size:36px">Fabrique des machines</p><p style="font-size:27px">de lithographie, pour produire les semi&#8209;conducteurs</p></div></div>
+<div class="arr" style="align-self:center">→</div>
+<div class="node" style="min-height:0;padding:30px 34px;display:flex;gap:26px;align-items:center"><div style="flex:none"><svg viewBox="0 0 48 48" width="72" height="72" fill="none" stroke="#935683" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40V28M18 40V18M28 40V24M38 40V10"/><path d="M6 44h36"/></svg></div><div><p class="t">2 · Les machines</p><p class="v" style="font-size:36px">Génèrent des données</p><p style="font-size:27px">Télémétrie, capteurs, interventions</p></div></div>
+<div class="arr" style="align-self:center">→</div>
+<div class="node" style="min-height:0;padding:30px 34px;display:flex;gap:26px;align-items:center"><div style="flex:none"><svg viewBox="0 0 48 48" width="72" height="72" fill="none" stroke="#935683" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 6a9 9 0 0 0-8 12L8 32a4 4 0 0 0 6 6l14-14a9 9 0 0 0 12-8l-6 2-4-4z"/></svg></div><div><p class="t">3 · Le besoin</p><p class="v" style="font-size:36px">Clients et prestataires</p><p style="font-size:27px">en ont besoin pour la maintenance</p></div></div>
 </div>
-<div class="bar-note" style="font-size:34px"><b>Question :</b> comment organiser les habilitations sans compromettre les secrets industriels ni la continuité des opérations ?<br><b>Notre idée :</b> partager des <b>indicateurs</b> de maintenance, jamais les <b>données de conception brutes</b>.</div>
+<p class="eyebrow" style="color:#935683">Le défi : partager pour réparer, sans dévoiler les secrets</p>
+<div class="row">
+<div class="card" style="display:flex;gap:30px;align-items:center;background:#E5EDDF;border-color:#C9D8BF"><div style="flex:none"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#2E6B3E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19"/><path d="M15 25l6 6 12-13"/></svg></div><div><h3 style="margin:0 0 6px">On partage</h3><p style="color:#3a3530">Des <b>indicateurs</b> : état de la machine, alertes</p></div></div>
+<div class="card" style="display:flex;gap:30px;align-items:center;background:#F3DDD8;border-color:#E6C2BA"><div style="flex:none"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#A8321F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="21" width="28" height="21" rx="3"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/><path d="M24 30v5"/></svg></div><div><h3 style="margin:0 0 6px">On garde secret</h3><p style="color:#3a3530">La <b>conception</b> : paramètres litho, plans optiques, schémas laser</p></div></div>
+</div>
 </section>
 
 <section>
