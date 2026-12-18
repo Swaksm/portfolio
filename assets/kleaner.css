@@ -103,6 +103,8 @@
 .k-cap [data-tour-play] svg + svg, .k-cap .off svg:first-child { display: none; }
 .k-cap .off svg + svg { display: block; }
 html:not(.js) .k-cap { display: none; }
+/* Ancienne page restée en cache (légende sous l'ordinateur) : on la masque */
+.k-cap .k-legend, .k-demo .k-note { display: none; }
 @media (min-width: 700px) { .k-demo { --k: 0.64; } }
 /* Dès 800 px : téléchargement à gauche, ordinateur à droite */
 @media (min-width: 800px) {
