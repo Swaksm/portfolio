@@ -332,7 +332,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="/assets/site.css?v=46f9d57553" />
+  <link rel="stylesheet" href="/assets/site.css?v=f3fc58356e" />
 
   <style>
     html, body {
@@ -405,7 +405,7 @@
     }
     #curves.ready { opacity: 1; }
 
-    #landing h1, #landing button, #tagline { position: relative; z-index: 1; }
+    #wordmark, #landing button, #tagline { position: relative; z-index: 1; }
     #tagline {
       margin-top: -0.9rem;
       font-size: clamp(11px, 1.1vw, 14px);
@@ -416,7 +416,9 @@
       padding: 0 1rem;
     }
 
-    h1 {
+    /* Le h1 regroupe le logo et le nom (SEO) sans changer la mise en page */
+    #landing h1 { display: contents; font-weight: 400; }
+    #wordmark {
       font-family: 'Roboto Condensed', sans-serif;
       font-size: clamp(40px, 10vw, 160px);
       font-weight: 900;
@@ -424,7 +426,7 @@
       letter-spacing: 0.2em;
       white-space: nowrap;
     }
-    .js #landing h1 span { display: inline-block; }
+    .js #wordmark span { display: inline-block; }
 
     .s { color: var(--mauve); }
     .w, .a, .k { color: var(--text); }
@@ -954,7 +956,8 @@
                   transform var(--dur-micro) var(--ease-smooth);
     }
     #dl-kleaner:hover { color: var(--mauve); border-color: var(--mauve); transform: translateY(-2px); }
-    @media (max-width: 600px) { #dl-kleaner { top: calc(1rem - 4px); left: 3rem; } }
+    @media (max-width: 600px) { #dl-kleaner { top: calc(1rem - 4px); left: 3rem; font-size: 0.75rem; } }
+    @media (max-width: 374px) { #dl-kleaner { left: 2.6rem; } #footer { max-width: calc(100vw - 5.5rem); } }
 
     /* ---- Easter egg : jeu Flux ---- */
     #game-btn {
@@ -1058,6 +1061,21 @@
       /* Sur mobile, le pied de page ne s'affiche qu'à l'accueil et au contact (sinon il recouvre le texte) */
       body:not([data-section="0"]):not([data-section="4"]) #footer { opacity: 0; pointer-events: none; }
       body:not([data-section="0"]):not([data-section="4"]) #footer a { pointer-events: none; }
+
+      /* Lisibilité : 12px minimum */
+      #tagline { font-size: 12px; letter-spacing: 0.2em; }
+      #acceder { font-size: 13px; padding: 0.9rem 1rem; }
+      .more-link, #home p.langs, .skills-group-label, .card-tag, .card-chip, .contact-label,
+      #contact button[type="submit"], .field-error, #footer { font-size: 0.75rem; }
+
+      /* Zones tactiles : agrandies sans déplacer le contenu */
+      #sidenav { right: 0; }
+      #sidenav .nav-item { width: 36px; height: 44px; padding: 0; justify-content: center; }
+      .more-link { padding: 0.9rem 0; margin-top: 0.5rem; }
+      .contact-item a, .contact-item .copy-email { padding: 0.8rem 0; margin: -0.8rem 0; }
+      .card-links a { padding: 0.8rem 0; margin: -0.8rem 0; }
+      #contact button[type="submit"] { padding: 0.9rem 0; }
+      #footer a { display: inline-block; padding: 0.9rem 0.3rem; margin: -0.9rem -0.3rem; }
     }
 
     /* ---- Accessibilité : mouvement réduit ---- */
@@ -1076,10 +1094,10 @@
   <main id="wrapper">
   <section id="landing">
     <canvas id="curves" aria-hidden="true"></canvas>
-    <h1 aria-label="SWAKS">
-      <span class="s" data-reveal style="--i:0">S</span><span class="w" data-reveal style="--i:1">W</span><span class="a" data-reveal style="--i:2">A</span><span class="k" data-reveal style="--i:3">K</span><span class="s" data-reveal style="--i:4">S</span>
+    <h1 aria-label="SWAKS — Matthieu Izac">
+      <span id="wordmark"><span class="s" data-reveal style="--i:0">S</span><span class="w" data-reveal style="--i:1">W</span><span class="a" data-reveal style="--i:2">A</span><span class="k" data-reveal style="--i:3">K</span><span class="s" data-reveal style="--i:4">S</span></span>
+      <span id="tagline" data-reveal style="--i:5" data-i18n="tagline">Matthieu Izac · Développeur · Nantes</span>
     </h1>
-    <p id="tagline" data-reveal style="--i:5" data-i18n="tagline">Matthieu Izac · Développeur · Nantes</p>
     <button id="acceder" data-reveal style="--i:6" data-i18n="enter">Accéder</button>
   </section>
 
@@ -1768,7 +1786,7 @@
       }
 
       /* ---------- SWAKS : effet « décodage » au survol ---------- */
-      const bigTitle = document.querySelector('#landing h1');
+      const bigTitle = document.querySelector('#wordmark');
       if (!reduce && bigTitle) {
         const letters = Array.from(bigTitle.querySelectorAll('span'));
         const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+=<>/';

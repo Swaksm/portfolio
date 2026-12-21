@@ -106,8 +106,13 @@
   :root:not([data-theme="light"]) #theme-toggle .moon { display: block; }
 }
 @media (max-width: 600px) {
-  #socials { top: 1rem; right: 1.2rem; gap: 0.9rem; }
+  /* Zones tactiles 36 × 44 px, icônes toujours à 18px */
+  #socials { top: 0.2rem; right: 0.65rem; gap: 0; }
+  #socials a, #socials button { min-width: 36px; height: 44px; justify-content: center; }
+  #lang-toggle { font-size: 0.75rem; }
+  .page #socials { margin: -13px -9px -13px 0; } /* en-tête des pages internes : hauteur inchangée */
 }
+@media (max-width: 374px) { #socials a, #socials button { min-width: 31px; } }
 
 /* ---- Curseur : point mauve natif (souris uniquement), suit la souris sans décalage ;
         anneau mauve sur ce qui est cliquable (règles « cursor: var(--pointer) ») ---- */
@@ -266,6 +271,7 @@ kbd {
 }
 .copy-email:hover .copy-hint, .copy-email:focus-visible .copy-hint { opacity: 1; }
 @media (hover: none) { .copy-hint { opacity: 1; } }
+@media (max-width: 600px) { .gh-stats, .copy-hint { font-size: 0.75rem; } }
 
 /* ---- Accessibilité : mouvement réduit ---- */
 @media (prefers-reduced-motion: reduce) {
