@@ -71,7 +71,7 @@
       if (wait > 0) return later(wait, () => show(at + 1));
       const s = screens[at], next = screens[(at + 1) % screens.length];
       // Même page et rien à cliquer : on passe directement à l'écran suivant
-      const target = s.hot || (next.nav !== s.nav || next.nav === 'more' ? nav[next.nav] : null);
+      const target = s.hot || (next.nav !== s.nav ? nav[next.nav] : null);
       // Sans zoom, rien à lire de près : le curseur file droit au bouton suivant, sans temps mort
       const [t0, move, tap, go, idle] = ZOOM ? [4300, 200, 1200, 1500, 500] : [350, 0, 950, 1150, 1300];
       if (!close) later(700, () => aim(s.focus));
@@ -91,9 +91,9 @@
       return b;
     };
     Object.keys(nav).forEach((k) => zone(nav[k], () => {
-      // « Plus d'outils » : un outil de plus à chaque clic
+      // Un espace a plusieurs onglets : l'écran suivant de cet espace à chaque clic
       const list = screens.map((s, i) => i).filter((i) => screens[i].nav === k);
-      show(list[k === 'more' ? (list.indexOf(at) + 1) % list.length : 0]);
+      if (list.length) show(list[(list.indexOf(at) + 1) % list.length]);
     }));
     let button = null;
     function hot() {
