@@ -66,7 +66,7 @@ def shoot(page, lang):
 
     # L'essentiel : nettoyer sans risque
     open_('home')
-    navs = {k: box(f'[data-tour="nav-{k}"]') for k in 'home files cleanup pc'.split()}   # pas « auto » : dans la version stable dès la 2.0.0, à ajouter à ce moment-là
+    navs = {k: box(f'[data-tour="nav-{k}"]') for k in 'home files cleanup auto pc'.split()}
     navs['journal'] = box('.nav-footer > :nth-last-child(2)')
     snap('home', 'home', [246, 122, 690, 330], box('main .btn-primary'))
     page.locator('main .btn-primary:visible').first.click()
@@ -98,7 +98,7 @@ def shoot(page, lang):
     snap('verdict', 'files', box('dialog[open]'))
     # Les autres pages
     for name, nav, key in (('media', 'files', 'media.images'), ('duplicates', 'cleanup', 'dups.search'), ('advice', 'cleanup', None),
-                           ('projects', 'cleanup', None), ('programs', 'pc', None), ('startup', 'pc', None), ('health', 'pc', None),
+                           ('projects', 'cleanup', None), ('auto', 'auto', None), ('programs', 'pc', None), ('startup', 'pc', None), ('health', 'pc', None),
                            ('updates', 'pc', 'updates.checkApps'), ('journal', 'journal', None)):
         tab_to(name)
         open_(name)

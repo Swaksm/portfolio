@@ -222,6 +222,10 @@
             "Photos and videos",
             "Heaviest first, so sorting is quick."
           ],
+          "auto": [
+            "Automation",
+            "Risk-free cleanups that run on their own, once you turn them on."
+          ],
           "programs": [
             "Programs",
             "Their real size and when you last used them."
@@ -620,6 +624,10 @@
           "media": [
             "Photos et vidéos",
             "Les plus lourdes d'abord, pour trier vite."
+          ],
+          "auto": [
+            "Automatisation",
+            "Des nettoyages sans risque qui se lancent seuls, une fois activés."
           ],
           "programs": [
             "Programmes",
